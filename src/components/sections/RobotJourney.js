@@ -111,14 +111,14 @@ export default function RobotJourney() {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    // Load even frames first for instant scrubbing, then odd frames
+    // Stream every 3rd frame (~100 frames instead of 299) to cut network payload by ~66%
+    const STEP = 3;
     const order = [];
-    for (let i = 0; i < TOTAL_ROBOT_FRAMES; i += 2) order.push(i);
-    for (let i = 1; i < TOTAL_ROBOT_FRAMES; i += 2) order.push(i);
+    for (let i = 0; i < TOTAL_ROBOT_FRAMES; i += STEP) order.push(i);
 
     // Load frame 1 immediately, then stream remaining frames after initial hero paint
     let next = 0;
-    const CONCURRENCY = 2;
+    const CONCURRENCY = 3;
     const pump = () => {
       if (cancelled || next >= order.length) return;
       const idx = order[next++];
@@ -126,15 +126,17 @@ export default function RobotJourney() {
       im.decoding = 'async';
       im.onload = () => {
         if (cancelled) return;
+        for (let k = 0; k < STEP && idx + k < TOTAL_ROBOT_FRAMES; k++) {
+          imgs[idx + k] = im;
+        }
         const curIdx = Math.round(progress.current * (TOTAL_ROBOT_FRAMES - 1));
-        if (idx === 0 || Math.abs(idx - curIdx) <= 2 || lastDrawn === -1) {
+        if (idx === 0 || Math.abs(idx - curIdx) <= STEP || lastDrawn === -1) {
           scheduleDraw(true);
         }
         pump();
       };
       im.onerror = () => { if (!cancelled) pump(); };
       im.src = robotFrameSrc(idx + 1);
-      imgs[idx] = im;
     };
     // Load first frame immediately; delay bulk sequence so it doesn't starve the Hero EXR
     pump();
@@ -142,7 +144,7 @@ export default function RobotJourney() {
       if (!cancelled) {
         for (let k = 1; k < CONCURRENCY; k++) pump();
       }
-    }, 1200);
+    }, 900);
 
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { setMount(true); io.disconnect(); }

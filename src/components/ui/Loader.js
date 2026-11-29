@@ -23,7 +23,7 @@ export default function Loader() {
       if (finished) return;
       finished = true;
       gsap.to(root.current, {
-        xPercent: 100, duration: 1, ease: 'power4.inOut', delay: 0.35,
+        xPercent: 100, duration: 0.65, ease: 'power4.inOut', delay: 0.1,
         onStart: () => {
           delete document.documentElement.dataset.loading;
           window.__lenis?.start();
@@ -33,14 +33,14 @@ export default function Loader() {
     };
 
     if (path === '/') {
-      // Kick off EXR panorama load immediately, but never block first paint longer than 1.8s
+      // Kick off EXR panorama load immediately, but never block first paint longer than 700ms
       import('@/lib/hdr').then(({ loadPanorama }) => {
         loadPanorama().then(finish);
       });
-      const maxWait = setTimeout(finish, 1800);
+      const maxWait = setTimeout(finish, 700);
       return () => clearTimeout(maxWait);
     } else {
-      const t = setTimeout(finish, 500);
+      const t = setTimeout(finish, 250);
       return () => clearTimeout(t);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

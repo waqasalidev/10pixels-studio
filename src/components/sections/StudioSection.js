@@ -29,7 +29,7 @@ export default function StudioSection() {
           preloadIo.disconnect();
         }
       },
-      { rootMargin: '1800px 0px' }
+      { rootMargin: '1000px 0px' }
     );
     preloadIo.observe(ref.current);
 
