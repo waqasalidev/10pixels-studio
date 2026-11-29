@@ -104,6 +104,7 @@ function drawClockFace(ctx, size) {
 
 function StudioWallClock({ active }) {
   const meshRef = useRef(null);
+  const { invalidate } = useThree();
 
   const { tex, canvas, ctx } = useMemo(() => {
     const c = document.createElement('canvas');
@@ -129,12 +130,14 @@ function StudioWallClock({ active }) {
     if (!active) return;
     drawClockFace(ctx, canvas.width);
     tex.needsUpdate = true;
+    invalidate();
     const id = setInterval(() => {
       drawClockFace(ctx, canvas.width);
       tex.needsUpdate = true;
+      invalidate();
     }, 1000);
     return () => clearInterval(id);
-  }, [active, ctx, canvas, tex]);
+  }, [active, ctx, canvas, tex, invalidate]);
 
   return (
     <mesh ref={meshRef} position={CLOCK_POS} scale={[0.96, 1, 1]}>
@@ -149,37 +152,51 @@ function StudioWallClock({ active }) {
  * scroll progress (0..1) turns it through a full revolution, and the pointer adds a slight look-around.
  */
 function Panorama({ progress }) {
-  const { scene, camera } = useThree();
+  const { scene, camera, invalidate } = useThree();
   const yaw = useRef(0);
   const look = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
 
   useEffect(() => {
     let alive = true;
     loadPanorama().then((tex) => {
-      if (alive && tex) scene.background = tex;
+      if (alive && tex) {
+        scene.background = tex;
+        invalidate();
+      }
     });
     const move = (e) => {
       look.current.tx = e.clientX / window.innerWidth - 0.5;
       look.current.ty = e.clientY / window.innerHeight - 0.5;
+      invalidate();
     };
+    const onScroll = () => invalidate();
     window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       alive = false;
       scene.background = null;
       window.removeEventListener('pointermove', move);
+      window.removeEventListener('scroll', onScroll);
     };
-  }, [scene]);
+  }, [scene, invalidate]);
 
   useFrame((_, dt) => {
     const k = Math.min(1, dt * 5);
-    // Sweep across the main studio (curtains, cameras, AC/clock, 10PIXELS wall) and skip the balcony/purple-ring corner
-    yaw.current += (progress.current * (Math.PI * 0.85) - yaw.current) * k;
+    const targetYaw = progress.current * (Math.PI * 0.85);
+    const dy = targetYaw - yaw.current;
+    yaw.current += dy * k;
     const l = look.current;
-    l.x += (l.tx - l.x) * k * 0.6;
-    l.y += (l.ty - l.y) * k * 0.6;
+    const dx = l.tx - l.x;
+    const dvy = l.ty - l.y;
+    l.x += dx * k * 0.6;
+    l.y += dvy * k * 0.6;
     camera.rotation.order = 'YXZ';
     camera.rotation.y = -yaw.current - l.x * 0.14 - 0.55;
     camera.rotation.x = -l.y * 0.07;
+
+    if (Math.abs(dy) > 0.0005 || Math.abs(dx) > 0.0005 || Math.abs(dvy) > 0.0005) {
+      invalidate();
+    }
   });
 
   return null;
@@ -189,7 +206,7 @@ export default function HeroPanorama({ progress, active }) {
   return (
     <Canvas
       dpr={1}
-      frameloop={active ? 'always' : 'never'}
+      frameloop={active ? 'demand' : 'never'}
       camera={{ fov: 62, near: 0.1, far: 100, position: [0, 0, 0] }}
       gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.95, powerPreference: 'high-performance' }}
       style={{ position: 'absolute', inset: 0 }}

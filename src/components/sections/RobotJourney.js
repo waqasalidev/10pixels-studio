@@ -111,8 +111,8 @@ export default function RobotJourney() {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    // Stream every 4th frame (~75 frames instead of 299) to cut network payload by ~75%
-    const STEP = 4;
+    // Stream every 2nd frame (~150 frames instead of 299) for smooth scrubbing with ~50% less bandwidth
+    const STEP = 2;
     const order = [];
     for (let i = 0; i < TOTAL_ROBOT_FRAMES; i += STEP) order.push(i);
 

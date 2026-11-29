@@ -2,23 +2,30 @@ import { STUDIO_FRAMES } from './asset-manifest';
 
 let cache = null;
 let progress = 0;
+let liveFrames = [];
 const subs = new Set();
 
 export const frameSrc = (i) =>
   `${STUDIO_FRAMES.basePath}/ezgif-frame-${String(i).padStart(STUDIO_FRAMES.padLength, '0')}.jpg`;
 
-/** Preloads every 3rd frame of the scroll sequence in controlled batches (~66% less bandwidth). */
+/** Returns the live array of frames (populated progressively as images load). */
+export function getFrames() {
+  return liveFrames;
+}
+
+/** Preloads every 2nd frame of the scroll sequence progressively (~50% less bandwidth). */
 export function loadFrames() {
   if (cache) return cache;
   const n = STUDIO_FRAMES.count;
-  const STEP = 3;
+  const STEP = 2;
   const order = [];
   for (let i = 0; i < n; i += STEP) order.push(i);
   const total = order.length;
   const imgs = new Array(n);
+  liveFrames = imgs;
   let done = 0;
   let next = 0;
-  const CONCURRENCY = 3;
+  const CONCURRENCY = 4;
 
   cache = new Promise((resolve) => {
     const pump = () => {
@@ -35,7 +42,7 @@ export function loadFrames() {
         }
         done += 1;
         progress = done / total;
-        subs.forEach((fn) => fn(progress));
+        subs.forEach((fn) => fn(progress, idx));
         if (done === total) resolve(imgs);
         else pump();
       };

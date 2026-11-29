@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gsap from 'gsap';
-import { loadFrames } from '@/lib/frames';
+import { getFrames, loadFrames, onFrameProgress } from '@/lib/frames';
 import { STUDIO_FRAMES } from '@/lib/asset-manifest';
 import ReelButton from '@/components/ui/ReelButton';
 
@@ -23,8 +23,20 @@ export default function Showreel() {
     let raf = 0;
 
     const draw = (i) => {
-      const im = frames[i];
-      if (!im || !im.naturalWidth) return;
+      let im = frames[i];
+      if (!im || !im.complete || !im.naturalWidth) {
+        for (let offset = 1; offset < 30; offset++) {
+          if (i - offset >= 0 && frames[i - offset]?.complete && frames[i - offset]?.naturalWidth) {
+            im = frames[i - offset];
+            break;
+          }
+          if (i + offset < frames.length && frames[i + offset]?.complete && frames[i + offset]?.naturalWidth) {
+            im = frames[i + offset];
+            break;
+          }
+        }
+      }
+      if (!im || !im.complete || !im.naturalWidth) return;
       g.imageSmoothingEnabled = true;
       g.imageSmoothingQuality = 'low';
       const s = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight);
@@ -46,13 +58,20 @@ export default function Showreel() {
     resize();
     window.addEventListener('resize', resize);
 
+    let unsubProgress = null;
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        loadFrames().then((imgs) => { frames = imgs; draw(current); });
+        loadFrames();
+        frames = getFrames();
+        scheduleDraw();
+        unsubProgress = onFrameProgress(() => {
+          frames = getFrames();
+          scheduleDraw();
+        });
       },
-      { rootMargin: '350px 0px' }
+      { rootMargin: '800px 0px' }
     );
     io.observe(section.current);
 
@@ -67,6 +86,7 @@ export default function Showreel() {
     });
     return () => {
       io.disconnect();
+      if (unsubProgress) unsubProgress();
       st.kill();
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
