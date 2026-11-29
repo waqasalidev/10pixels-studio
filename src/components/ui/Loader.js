@@ -32,8 +32,26 @@ export default function Loader() {
       });
     };
 
-    const t = setTimeout(finish, path === '/' ? 250 : 150);
-    return () => clearTimeout(t);
+    if (path === '/') {
+      // Wait for Hero panorama (up to 4s max) so Hero + Robot don't pop in late,
+      // then warm Showreel & 3D Studio models in the background.
+      import('@/lib/hdr').then(({ loadPanorama }) => {
+        loadPanorama().then(() => {
+          finish();
+          import('@/lib/frames').then((m) => m.loadFrames());
+          import('@/lib/model-loader').then((m) => m.prefetchStudioModels());
+        });
+      });
+      const maxWait = setTimeout(() => {
+        finish();
+        import('@/lib/frames').then((m) => m.loadFrames());
+        import('@/lib/model-loader').then((m) => m.prefetchStudioModels());
+      }, 4000);
+      return () => clearTimeout(maxWait);
+    } else {
+      const t = setTimeout(finish, 250);
+      return () => clearTimeout(t);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
