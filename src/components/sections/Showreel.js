@@ -52,7 +52,7 @@ export default function Showreel() {
         io.disconnect();
         loadFrames().then((imgs) => { frames = imgs; draw(current); });
       },
-      { rootMargin: '600px 0px' }
+      { rootMargin: '350px 0px' }
     );
     io.observe(section.current);
 

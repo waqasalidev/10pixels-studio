@@ -161,7 +161,7 @@ export default function StudioScene() {
           scale={14}
           blur={1.8}
           far={4.0}
-          resolution={512}
+          resolution={256}
           frames={1}
           color="#050504"
         />

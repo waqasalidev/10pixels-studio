@@ -111,14 +111,14 @@ export default function RobotJourney() {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    // Stream every 3rd frame (~100 frames instead of 299) to cut network payload by ~66%
-    const STEP = 3;
+    // Stream every 4th frame (~75 frames instead of 299) to cut network payload by ~75%
+    const STEP = 4;
     const order = [];
     for (let i = 0; i < TOTAL_ROBOT_FRAMES; i += STEP) order.push(i);
 
     // Load frame 1 immediately, then stream remaining frames after initial hero paint
     let next = 0;
-    const CONCURRENCY = 3;
+    const CONCURRENCY = 4;
     const pump = () => {
       if (cancelled || next >= order.length) return;
       const idx = order[next++];

@@ -7,11 +7,11 @@ const subs = new Set();
 export const frameSrc = (i) =>
   `${STUDIO_FRAMES.basePath}/ezgif-frame-${String(i).padStart(STUDIO_FRAMES.padLength, '0')}.jpg`;
 
-/** Preloads every 2nd frame of the scroll sequence in controlled batches (~50% less bandwidth). */
+/** Preloads every 3rd frame of the scroll sequence in controlled batches (~66% less bandwidth). */
 export function loadFrames() {
   if (cache) return cache;
   const n = STUDIO_FRAMES.count;
-  const STEP = 2;
+  const STEP = 3;
   const order = [];
   for (let i = 0; i < n; i += STEP) order.push(i);
   const total = order.length;
