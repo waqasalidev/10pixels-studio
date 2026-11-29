@@ -461,7 +461,7 @@ function Backdrop() {
 export default function RobotScene({ progress, active }) {
   return (
     <Canvas
-      dpr={1}
+      dpr={0.8}
       frameloop={active ? 'always' : 'never'}
       camera={{ fov: 48, near: 0.1, far: 450, position: [4.8, 17.8, 21.8] }}
       gl={{ alpha: true, antialias: false, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05, powerPreference: 'high-performance' }}

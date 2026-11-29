@@ -209,7 +209,7 @@ function Panorama({ progress, active }) {
 export default function HeroPanorama({ progress, active }) {
   return (
     <Canvas
-      dpr={1}
+      dpr={0.85}
       frameloop={active ? 'demand' : 'never'}
       camera={{ fov: 62, near: 0.1, far: 100, position: [0, 0, 0] }}
       gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.95, powerPreference: 'high-performance' }}

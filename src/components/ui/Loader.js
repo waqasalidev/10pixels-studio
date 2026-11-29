@@ -33,20 +33,11 @@ export default function Loader() {
     };
 
     if (path === '/') {
-      // Wait for Hero panorama (up to 4s max) so Hero + Robot don't pop in late,
-      // then warm Showreel & 3D Studio models in the background.
+      // Wait for Hero panorama (up to 3s max) without pre-decoding Showreel/Studio during RobotJourney
       import('@/lib/hdr').then(({ loadPanorama }) => {
-        loadPanorama().then(() => {
-          finish();
-          import('@/lib/frames').then((m) => m.loadFrames());
-          import('@/lib/model-loader').then((m) => m.prefetchStudioModels());
-        });
+        loadPanorama().then(finish);
       });
-      const maxWait = setTimeout(() => {
-        finish();
-        import('@/lib/frames').then((m) => m.loadFrames());
-        import('@/lib/model-loader').then((m) => m.prefetchStudioModels());
-      }, 4000);
+      const maxWait = setTimeout(finish, 3000);
       return () => clearTimeout(maxWait);
     } else {
       const t = setTimeout(finish, 250);

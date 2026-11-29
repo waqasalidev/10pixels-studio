@@ -640,11 +640,9 @@ html[data-theme="light"] .contact__mark {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   border-radius: 999px;
-  background: rgba(12, 11, 10, 0.72);
+  background: rgba(12, 11, 10, 0.86);
   color: #f3efe8;
   border: 1.5px solid rgba(243, 239, 232, 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
   display: inline-flex;
   align-items: center;
@@ -692,11 +690,9 @@ html[data-theme="light"] .contact__mark {
   height: 42px;
   padding: 0;
   border-radius: 50%;
-  background: rgba(12, 11, 10, 0.72);
+  background: rgba(12, 11, 10, 0.86);
   color: #f3efe8;
   border: 1.5px solid rgba(243, 239, 232, 0.45);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
   transition: border-color 0.3s, background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
 }

@@ -226,7 +226,7 @@ export default function StudioCanvas({ active = true, progress = null }) {
 
       <CanvasErrorBoundary>
         <Canvas
-          dpr={1}
+          dpr={0.85}
           frameloop={active ? 'demand' : 'never'}
           gl={{
             antialias: false,
