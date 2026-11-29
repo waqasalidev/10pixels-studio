@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { loadPanorama } from '@/lib/hdr';
+import { getResponsiveFov } from '@/lib/responsiveFov';
 
 // Exact equirectangular position of the wall clock under the AC in studio_merged_4k.exr (4096x2048)
 const CLOCK_U = 2376.5 / 4096;
@@ -152,9 +153,19 @@ function StudioWallClock({ active }) {
  * scroll progress (0..1) turns it through a full revolution, and the pointer adds a slight look-around.
  */
 function Panorama({ progress, active }) {
-  const { scene, camera, invalidate } = useThree();
+  const { scene, camera, size, invalidate } = useThree();
   const yaw = useRef(0);
   const look = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+
+  useEffect(() => {
+    const aspect = size.width / Math.max(1, size.height);
+    const nextFov = getResponsiveFov(62, aspect, 90);
+    if (Math.abs(camera.fov - nextFov) > 0.1) {
+      camera.fov = nextFov;
+      camera.updateProjectionMatrix();
+      invalidate();
+    }
+  }, [camera, size.width, size.height, invalidate]);
 
   useEffect(() => {
     if (active) invalidate();

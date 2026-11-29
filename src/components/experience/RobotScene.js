@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { loadPanorama } from '@/lib/hdr';
 import { audio } from '@/lib/audio';
 import { robotZ, robotY, divePitch, WINDOW_Z, SHARD_RUN, DIVE_END, TRAVEL_END } from '@/lib/robotPath';
+import { getResponsiveFov } from '@/lib/responsiveFov';
 import RobotModel from './Robot';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -393,11 +394,22 @@ function JourneyRobot({ p }) {
 function CameraRig({ p }) {
   const pos = useMemo(() => new THREE.Vector3(), []);
   const look = useMemo(() => new THREE.Vector3(), []);
+  const { camera, size } = useThree();
 
-  useFrame(({ camera }) => {
+  useEffect(() => {
+    const aspect = size.width / Math.max(1, size.height);
+    const nextFov = getResponsiveFov(48, aspect, 76);
+    if (Math.abs(camera.fov - nextFov) > 0.1) {
+      camera.fov = nextFov;
+      camera.updateProjectionMatrix();
+    }
+  }, [camera, size.width, size.height]);
+
+  useFrame(({ camera: cam, size: sz }) => {
     const pv = p.current;
     const rz = robotZ(pv);
     const ry = robotY(pv);
+    const isPortrait = sz.width < sz.height;
 
     const approachBlend = smooth(clamp((pv - (DIVE_END - 0.1)) / 0.2));
     const frontBlend = smooth(clamp((pv - TRAVEL_END) / 0.13));
@@ -406,9 +418,9 @@ function CameraRig({ p }) {
     const orbitY = ry + lerp(2.8, 1.3, approachBlend);
     const orbitZ = rz + lerp(9.8, 6.8, approachBlend);
 
-    const frontX = 1.45;
-    const frontY = ry + 0.95;
-    const frontZ = rz + 5.1;
+    const frontX = isPortrait ? 0.55 : 1.45;
+    const frontY = ry + (isPortrait ? 0.85 : 0.95);
+    const frontZ = rz + (isPortrait ? 6.6 : 5.1);
 
     pos.set(
       lerp(orbitX, frontX, frontBlend),
@@ -423,7 +435,7 @@ function CameraRig({ p }) {
       pos.y += shake * 0.4;
     }
 
-    camera.position.copy(pos);
+    cam.position.copy(pos);
 
     const diveLookY = lerp(ry - 3.6, ry + 0.3, approachBlend);
     const diveLookZ = rz - 18 * (1 - approachBlend) - 4 * approachBlend;
@@ -432,11 +444,11 @@ function CameraRig({ p }) {
     const frontLookZ = rz;
 
     look.set(
-      lerp(0, 1.15, frontBlend),
+      lerp(0, isPortrait ? 0.2 : 1.15, frontBlend),
       lerp(diveLookY, frontLookY, frontBlend),
       lerp(diveLookZ, frontLookZ, frontBlend)
     );
-    camera.lookAt(look);
+    cam.lookAt(look);
   });
 
   return null;

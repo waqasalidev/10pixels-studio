@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, useProgress } from '@react-three/drei';
 import * as THREE from 'three';
 import StudioScene from '@/components/studio/StudioScene';
+import { getResponsiveFov } from '@/lib/responsiveFov';
 
 /**
  * React Error Boundary for 3D Viewport
@@ -160,7 +161,17 @@ function StudioLoaderOverlay() {
  */
 function ScrollCameraRig({ progress, controlsRef }) {
   const prev = useRef(-1);
-  const { invalidate } = useThree();
+  const { camera, size, invalidate } = useThree();
+
+  useEffect(() => {
+    const aspect = size.width / Math.max(1, size.height);
+    const nextFov = getResponsiveFov(44, aspect, 72);
+    if (Math.abs(camera.fov - nextFov) > 0.1) {
+      camera.fov = nextFov;
+      camera.updateProjectionMatrix();
+      invalidate();
+    }
+  }, [camera, size.width, size.height, invalidate]);
 
   useEffect(() => {
     if (!progress) return;
