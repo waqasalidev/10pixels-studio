@@ -24,7 +24,22 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
 .env*.local
+
+# sanity
+.sanity/
+
+# debug screenshots & logs
+diagnose_screenshot*.png
+screenshot_*.png
+*.log
+
+# OS & editor
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
 
 # vercel
 .vercel
