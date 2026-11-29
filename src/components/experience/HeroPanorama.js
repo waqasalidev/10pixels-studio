@@ -151,10 +151,14 @@ function StudioWallClock({ active }) {
  * The 4K studio EXR as a true 360° panorama. The camera sits at the centre of the sphere;
  * scroll progress (0..1) turns it through a full revolution, and the pointer adds a slight look-around.
  */
-function Panorama({ progress }) {
+function Panorama({ progress, active }) {
   const { scene, camera, invalidate } = useThree();
   const yaw = useRef(0);
   const look = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+
+  useEffect(() => {
+    if (active) invalidate();
+  }, [active, invalidate]);
 
   useEffect(() => {
     let alive = true;
@@ -211,7 +215,7 @@ export default function HeroPanorama({ progress, active }) {
       gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.95, powerPreference: 'high-performance' }}
       style={{ position: 'absolute', inset: 0 }}
     >
-      <Panorama progress={progress} />
+      <Panorama progress={progress} active={active} />
       <StudioWallClock active={active} />
     </Canvas>
   );

@@ -111,10 +111,10 @@ export default function RobotJourney() {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    // 4-pass coarse-to-fine order so 0%-100% works in ~2s even on slow internet, then refines to 100%
+    // Load every 2nd frame in 3 coarse-to-fine passes (~150 frames total = ~4MB) and pause when scrolled past
     const order = [];
     const seen = new Set();
-    for (const step of [12, 4, 2, 1]) {
+    for (const step of [12, 4, 2]) {
       for (let i = 0; i < TOTAL_ROBOT_FRAMES; i += step) {
         if (!seen.has(i)) {
           seen.add(i);
@@ -123,14 +123,22 @@ export default function RobotJourney() {
       }
     }
 
-    // Load frame 1 immediately, then stream remaining frames with retry
     let next = 0;
+    let inFlight = 0;
     const CONCURRENCY = 3;
+    const pump = () => {
+      if (cancelled || !activeRef.current) return;
+      while (inFlight < CONCURRENCY && next < order.length) {
+        inFlight += 1;
+        loadAt(order[next++]);
+      }
+    };
     const loadAt = (idx, attempt = 0) => {
-      if (cancelled) return;
+      if (cancelled) { inFlight = Math.max(0, inFlight - 1); return; }
       const im = new Image();
       im.decoding = 'async';
       im.onload = () => {
+        inFlight = Math.max(0, inFlight - 1);
         if (cancelled) return;
         imgs[idx] = im;
         const curIdx = Math.round(progress.current * (TOTAL_ROBOT_FRAMES - 1));
@@ -140,25 +148,27 @@ export default function RobotJourney() {
         pump();
       };
       im.onerror = () => {
+        inFlight = Math.max(0, inFlight - 1);
         if (cancelled) return;
         if (attempt < 2) {
-          setTimeout(() => loadAt(idx, attempt + 1), 600);
+          setTimeout(() => {
+            if (!cancelled && activeRef.current) {
+              inFlight += 1;
+              loadAt(idx, attempt + 1);
+            }
+          }, 600);
         } else {
           pump();
         }
       };
       im.src = robotFrameSrc(idx + 1);
     };
-    const pump = () => {
-      if (cancelled || next >= order.length) return;
-      loadAt(order[next++]);
-    };
-    pump();
+    activeRef.current = true;
+    inFlight = 1;
+    loadAt(order[next++]);
     const bulkTimer = setTimeout(() => {
-      if (!cancelled) {
-        for (let k = 1; k < CONCURRENCY; k++) pump();
-      }
-    }, 350);
+      if (!cancelled) pump();
+    }, 450);
 
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { setMount(true); io.disconnect(); }
@@ -166,8 +176,12 @@ export default function RobotJourney() {
     io.observe(section.current);
 
     const live = ScrollTrigger.create({
-      trigger: section.current, start: 'top bottom', end: 'bottom top',
-      onToggle: (self) => setSceneActive(self.isActive && progress.current < 0.99),
+      trigger: section.current, start: 'top 85%', end: 'bottom 15%',
+      onToggle: (self) => {
+        const isNow = self.isActive && progress.current < 0.99;
+        setSceneActive(isNow);
+        if (isNow) pump();
+      },
     });
     const st = ScrollTrigger.create({
       trigger: section.current, start: 'top top', end: 'bottom bottom',
