@@ -13,30 +13,32 @@ export function getFrames() {
   return liveFrames;
 }
 
-/** Preloads even frames first for instant scrubbing, then odd frames so all frames load. */
+/** Preloads frames in 4 coarse-to-fine passes with retry so slow networks cover 0%-100% fast. */
 export function loadFrames() {
   if (cache) return cache;
   const n = STUDIO_FRAMES.count;
   const order = [];
-  for (let i = 0; i < n; i += 2) order.push(i);
-  for (let i = 1; i < n; i += 2) order.push(i);
+  const seen = new Set();
+  for (const step of [12, 4, 2, 1]) {
+    for (let i = 0; i < n; i += step) {
+      if (!seen.has(i)) {
+        seen.add(i);
+        order.push(i);
+      }
+    }
+  }
   const total = order.length;
   const imgs = new Array(n);
   liveFrames = imgs;
   let done = 0;
   let next = 0;
-  const CONCURRENCY = 4;
+  const CONCURRENCY = 3;
 
   cache = new Promise((resolve) => {
-    const pump = () => {
-      if (next >= total) {
-        if (done === total) resolve(imgs);
-        return;
-      }
-      const idx = order[next++];
+    const loadAt = (idx, attempt = 0) => {
       const im = new Image();
       im.decoding = 'async';
-      im.onload = im.onerror = () => {
+      im.onload = () => {
         imgs[idx] = im;
         done += 1;
         progress = done / total;
@@ -44,7 +46,22 @@ export function loadFrames() {
         if (done === total) resolve(imgs);
         else pump();
       };
+      im.onerror = () => {
+        if (attempt < 2) {
+          setTimeout(() => loadAt(idx, attempt + 1), 600);
+        } else {
+          done += 1;
+          progress = done / total;
+          subs.forEach((fn) => fn(progress, idx));
+          if (done === total) resolve(imgs);
+          else pump();
+        }
+      };
       im.src = frameSrc(idx + 1);
+    };
+    const pump = () => {
+      if (next >= total) return;
+      loadAt(order[next++]);
     };
     for (let k = 0; k < Math.min(CONCURRENCY, total); k++) pump();
   });

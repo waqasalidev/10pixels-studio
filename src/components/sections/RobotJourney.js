@@ -111,37 +111,54 @@ export default function RobotJourney() {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    // Load even frames first for instant scrubbing, then odd frames so all 299 frames load
+    // 4-pass coarse-to-fine order so 0%-100% works in ~2s even on slow internet, then refines to 100%
     const order = [];
-    for (let i = 0; i < TOTAL_ROBOT_FRAMES; i += 2) order.push(i);
-    for (let i = 1; i < TOTAL_ROBOT_FRAMES; i += 2) order.push(i);
+    const seen = new Set();
+    for (const step of [12, 4, 2, 1]) {
+      for (let i = 0; i < TOTAL_ROBOT_FRAMES; i += step) {
+        if (!seen.has(i)) {
+          seen.add(i);
+          order.push(i);
+        }
+      }
+    }
 
-    // Load frame 1 immediately, then stream remaining frames
+    // Load frame 1 immediately, then stream remaining frames with retry
     let next = 0;
-    const CONCURRENCY = 4;
-    const pump = () => {
-      if (cancelled || next >= order.length) return;
-      const idx = order[next++];
+    const CONCURRENCY = 3;
+    const loadAt = (idx, attempt = 0) => {
+      if (cancelled) return;
       const im = new Image();
       im.decoding = 'async';
       im.onload = () => {
         if (cancelled) return;
         imgs[idx] = im;
         const curIdx = Math.round(progress.current * (TOTAL_ROBOT_FRAMES - 1));
-        if (idx === 0 || Math.abs(idx - curIdx) <= 2 || lastDrawn === -1) {
+        if (idx === 0 || Math.abs(idx - curIdx) <= 12 || lastDrawn === -1) {
           scheduleDraw(true);
         }
         pump();
       };
-      im.onerror = () => { if (!cancelled) pump(); };
+      im.onerror = () => {
+        if (cancelled) return;
+        if (attempt < 2) {
+          setTimeout(() => loadAt(idx, attempt + 1), 600);
+        } else {
+          pump();
+        }
+      };
       im.src = robotFrameSrc(idx + 1);
+    };
+    const pump = () => {
+      if (cancelled || next >= order.length) return;
+      loadAt(order[next++]);
     };
     pump();
     const bulkTimer = setTimeout(() => {
       if (!cancelled) {
         for (let k = 1; k < CONCURRENCY; k++) pump();
       }
-    }, 400);
+    }, 350);
 
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { setMount(true); io.disconnect(); }
