@@ -13,13 +13,13 @@ export function getFrames() {
   return liveFrames;
 }
 
-/** Preloads every 2nd frame of the scroll sequence progressively (~50% less bandwidth). */
+/** Preloads even frames first for instant scrubbing, then odd frames so all frames load. */
 export function loadFrames() {
   if (cache) return cache;
   const n = STUDIO_FRAMES.count;
-  const STEP = 2;
   const order = [];
-  for (let i = 0; i < n; i += STEP) order.push(i);
+  for (let i = 0; i < n; i += 2) order.push(i);
+  for (let i = 1; i < n; i += 2) order.push(i);
   const total = order.length;
   const imgs = new Array(n);
   liveFrames = imgs;
@@ -37,9 +37,7 @@ export function loadFrames() {
       const im = new Image();
       im.decoding = 'async';
       im.onload = im.onerror = () => {
-        for (let k = 0; k < STEP && idx + k < n; k++) {
-          imgs[idx + k] = im;
-        }
+        imgs[idx] = im;
         done += 1;
         progress = done / total;
         subs.forEach((fn) => fn(progress, idx));

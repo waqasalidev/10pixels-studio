@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { loadFrames } from '@/lib/frames';
+import { getFrames, loadFrames, onFrameProgress } from '@/lib/frames';
 import { STUDIO_FRAMES } from '@/lib/asset-manifest';
 import { audio } from '@/lib/audio';
 
@@ -34,8 +34,20 @@ export default function ReelPlayer() {
     let raf = 0;
 
     const draw = () => {
-      const im = st.frames[st.i];
-      if (!im || !im.naturalWidth) return;
+      let im = st.frames[st.i];
+      if (!im || !im.complete || !im.naturalWidth) {
+        for (let offset = 1; offset < 30; offset++) {
+          if (st.i - offset >= 0 && st.frames[st.i - offset]?.complete && st.frames[st.i - offset]?.naturalWidth) {
+            im = st.frames[st.i - offset];
+            break;
+          }
+          if (st.i + offset < st.frames.length && st.frames[st.i + offset]?.complete && st.frames[st.i + offset]?.naturalWidth) {
+            im = st.frames[st.i + offset];
+            break;
+          }
+        }
+      }
+      if (!im || !im.complete || !im.naturalWidth) return;
       g.imageSmoothingEnabled = true;
       g.imageSmoothingQuality = 'high';
       const k = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight);
@@ -55,7 +67,12 @@ export default function ReelPlayer() {
     };
     size();
     window.addEventListener('resize', size);
-    loadFrames().then((imgs) => { st.frames = imgs; draw(); });
+    loadFrames();
+    st.frames = getFrames();
+    draw();
+    const unsubProgress = onFrameProgress(() => {
+      st.frames = getFrames();
+    });
 
     const loop = (t) => {
       raf = requestAnimationFrame(loop);
@@ -71,6 +88,7 @@ export default function ReelPlayer() {
     window.addEventListener('keydown', key);
     return () => {
       cancelAnimationFrame(raf);
+      unsubProgress();
       window.removeEventListener('resize', size);
       window.removeEventListener('keydown', key);
       if (document.documentElement.dataset.loading !== '1') window.__lenis?.start();
