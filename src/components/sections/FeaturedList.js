@@ -9,12 +9,18 @@ import { PROJECTS } from '@/lib/content';
 export default function FeaturedList() {
   const prev = useRef(null);
   const [hover, setHover] = useState(-1);
+  const hoverRef = useRef(-1);
+  hoverRef.current = hover;
 
   useEffect(() => {
     if (window.matchMedia('(pointer: coarse)').matches) return;
     const x = gsap.quickTo(prev.current, 'x', { duration: 0.6, ease: 'power3' });
     const y = gsap.quickTo(prev.current, 'y', { duration: 0.6, ease: 'power3' });
-    const move = (e) => { x(e.clientX); y(e.clientY); };
+    const move = (e) => {
+      if (hoverRef.current === -1) return;
+      x(e.clientX);
+      y(e.clientY);
+    };
     window.addEventListener('pointermove', move, { passive: true });
     return () => window.removeEventListener('pointermove', move);
   }, []);

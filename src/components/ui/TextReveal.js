@@ -122,114 +122,105 @@ export default function TextReveal() {
       });
     }
 
-    let rafId = 0;
-    let remainingNodes = nodes;
-    let remainingClips = clips;
-    let remainingWords = wordBlocks;
-    let remainingCounters = counters;
-
-    const revealInView = () => {
-      rafId = 0;
-      const vh = window.innerHeight || 900;
-      const thresholdY = vh + 120;
-
-      let stagger = 0;
-      remainingNodes = remainingNodes.filter((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top <= thresholdY) {
-          el.style.transitionDelay = `${Math.min(stagger * 40, 160)}ms`;
-          el.classList.add('is-in');
-          stagger += 1;
-          return false;
-        }
-        return true;
-      });
-
-      remainingClips = remainingClips.filter((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top <= thresholdY) {
-          el.classList.add('is-in');
-          return false;
-        }
-        return true;
-      });
-
-      remainingWords = remainingWords.filter((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top <= thresholdY) {
-          el.classList.add('is-in');
-          return false;
-        }
-        return true;
-      });
-
-      remainingCounters = remainingCounters.filter((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top <= thresholdY) {
-          const raw = el.textContent || '';
-          const match = raw.match(/^(\d+)(.*)$/);
-          if (!match) return false;
-          const end = parseInt(match[1], 10);
-          const suffix = match[2] || '';
-          const start = performance.now();
-          const dur = 850;
-          const step = (now) => {
-            const t = Math.min(1, (now - start) / dur);
-            const eased = 1 - Math.pow(1 - t, 3);
-            el.textContent = `${Math.round(end * eased)}${suffix}`;
-            if (t < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-          return false;
-        }
-        return true;
-      });
+    const animateCounter = (el) => {
+      const raw = el.textContent || '';
+      const match = raw.match(/^(\d+)(.*)$/);
+      if (!match) return;
+      const end = parseInt(match[1], 10);
+      const suffix = match[2] || '';
+      const start = performance.now();
+      const dur = 850;
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = `${Math.round(end * eased)}${suffix}`;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
     };
 
-    const onScroll = () => {
-      if (barRef.current && isSubpage) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-        barRef.current.style.transform = `scaleX(${p})`;
-      }
-      if (!reduced && !rafId && (remainingNodes.length || remainingClips.length || remainingWords.length || remainingCounters.length)) {
-        rafId = requestAnimationFrame(revealInView);
-      }
-    };
+    const nodeSet = new Set(nodes);
+    const clipSet = new Set(clips);
+    const wordSet = new Set(wordBlocks);
+    const counterSet = new Set(counters);
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    const t1 = setTimeout(revealInView, 140);
-    const t2 = setTimeout(revealInView, 480);
+    let io = null;
+    if (!reduced && (nodes.length || clips.length || wordBlocks.length || counters.length)) {
+      io = new IntersectionObserver(
+        (entries) => {
+          let stagger = 0;
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target;
+            io.unobserve(el);
+            if (nodeSet.has(el)) {
+              el.style.transitionDelay = `${Math.min(stagger * 40, 160)}ms`;
+              el.classList.add('is-in');
+              stagger += 1;
+            } else if (clipSet.has(el) || wordSet.has(el)) {
+              el.classList.add('is-in');
+            } else if (counterSet.has(el)) {
+              animateCounter(el);
+            }
+          }
+        },
+        { rootMargin: '0px 0px 120px 0px', threshold: 0.01 }
+      );
+      nodes.forEach((el) => io.observe(el));
+      clips.forEach((el) => io.observe(el));
+      wordBlocks.forEach((el) => io.observe(el));
+      counters.forEach((el) => io.observe(el));
+    }
 
-    // Subtle 3D tilt on .nf-pc cards
+    let onScroll = null;
+    if (isSubpage) {
+      let barRaf = 0;
+      onScroll = () => {
+        if (barRaf) return;
+        barRaf = requestAnimationFrame(() => {
+          barRaf = 0;
+          if (!barRef.current) return;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          barRef.current.style.transform = `scaleX(${p})`;
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    // Subtle 3D tilt on .nf-pc cards (cache rect on pointerenter to avoid layout thrashing)
     const cards = reduced ? [] : Array.from(document.querySelectorAll('.nf-pc'));
     const cleanTilts = cards.map((card) => {
       const art = card.querySelector('.nf-art');
       if (!art) return () => {};
+      let rect = null;
+      const onEnter = () => { rect = art.getBoundingClientRect(); };
       const onMove = (e) => {
-        const r = art.getBoundingClientRect();
-        const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
-        const ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
+        if (!rect) rect = art.getBoundingClientRect();
+        const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -7;
+        const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
         art.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
         art.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
       };
       const onLeave = () => {
+        rect = null;
         art.style.setProperty('--rx', '0deg');
         art.style.setProperty('--ry', '0deg');
       };
+      card.addEventListener('pointerenter', onEnter, { passive: true });
       card.addEventListener('pointermove', onMove, { passive: true });
       card.addEventListener('pointerleave', onLeave);
       return () => {
+        card.removeEventListener('pointerenter', onEnter);
         card.removeEventListener('pointermove', onMove);
         card.removeEventListener('pointerleave', onLeave);
       };
     });
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      window.removeEventListener('scroll', onScroll);
+      if (io) io.disconnect();
+      if (onScroll) window.removeEventListener('scroll', onScroll);
       cleanTilts.forEach((fn) => fn());
       originals.forEach(([el, html]) => {
         el.innerHTML = html;
