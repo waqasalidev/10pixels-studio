@@ -145,6 +145,36 @@ export default function TextReveal() {
     const counterSet = new Set(counters);
 
     let io = null;
+    const revealVisible = () => {
+      const vh = window.innerHeight || 900;
+      const limit = vh + 200;
+      nodes.forEach((el) => {
+        if (!el.classList.contains('is-in') && el.getBoundingClientRect().top <= limit) {
+          el.classList.add('is-in');
+          io?.unobserve(el);
+        }
+      });
+      clips.forEach((el) => {
+        if (!el.classList.contains('is-in') && el.getBoundingClientRect().top <= limit) {
+          el.classList.add('is-in');
+          io?.unobserve(el);
+        }
+      });
+      wordBlocks.forEach((el) => {
+        if (!el.classList.contains('is-in') && el.getBoundingClientRect().top <= limit) {
+          el.classList.add('is-in');
+          io?.unobserve(el);
+        }
+      });
+      counters.forEach((el) => {
+        if (!el.dataset.counted && el.getBoundingClientRect().top <= limit) {
+          el.dataset.counted = '1';
+          animateCounter(el);
+          io?.unobserve(el);
+        }
+      });
+    };
+
     if (!reduced && (nodes.length || clips.length || wordBlocks.length || counters.length)) {
       io = new IntersectionObserver(
         (entries) => {
@@ -159,18 +189,22 @@ export default function TextReveal() {
               stagger += 1;
             } else if (clipSet.has(el) || wordSet.has(el)) {
               el.classList.add('is-in');
-            } else if (counterSet.has(el)) {
+            } else if (counterSet.has(el) && !el.dataset.counted) {
+              el.dataset.counted = '1';
               animateCounter(el);
             }
           }
         },
-        { rootMargin: '0px 0px 120px 0px', threshold: 0.01 }
+        { rootMargin: '200px 0px 200px 0px', threshold: 0 }
       );
       nodes.forEach((el) => io.observe(el));
       clips.forEach((el) => io.observe(el));
       wordBlocks.forEach((el) => io.observe(el));
       counters.forEach((el) => io.observe(el));
     }
+
+    const t1 = !reduced ? setTimeout(revealVisible, 60) : 0;
+    const t2 = !reduced ? setTimeout(revealVisible, 360) : 0;
 
     let onScroll = null;
     if (isSubpage) {
@@ -219,6 +253,8 @@ export default function TextReveal() {
     });
 
     return () => {
+      if (t1) clearTimeout(t1);
+      if (t2) clearTimeout(t2);
       if (io) io.disconnect();
       if (onScroll) window.removeEventListener('scroll', onScroll);
       cleanTilts.forEach((fn) => fn());
