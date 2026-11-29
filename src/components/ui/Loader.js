@@ -33,17 +33,16 @@ export default function Loader() {
     };
 
     if (path === '/') {
+      // Kick off EXR panorama load immediately, but never block first paint longer than 1.8s
       import('@/lib/hdr').then(({ loadPanorama }) => {
-        loadPanorama().then(() => {
-          finish();
-          import('@/lib/frames').then((m) => m.loadFrames());
-        });
+        loadPanorama().then(finish);
       });
+      const maxWait = setTimeout(finish, 1800);
+      return () => clearTimeout(maxWait);
     } else {
-      setTimeout(finish, 700);
+      const t = setTimeout(finish, 500);
+      return () => clearTimeout(t);
     }
-    const safety = setTimeout(finish, 20000); // never trap the visitor
-    return () => { clearTimeout(safety); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

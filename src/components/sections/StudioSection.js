@@ -21,11 +21,6 @@ export default function StudioSection() {
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    // Prefetch 3D studio models during browser idle time so #studio is ready before scroll arrives
-    const idleId = typeof window.requestIdleCallback === 'function'
-      ? window.requestIdleCallback(() => prefetchStudioModels(), { timeout: 2500 })
-      : setTimeout(() => prefetchStudioModels(), 1500);
-
     const preloadIo = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -57,8 +52,6 @@ export default function StudioSection() {
     });
 
     return () => {
-      if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idleId);
-      else clearTimeout(idleId);
       preloadIo.disconnect();
       io.disconnect();
       st.kill();

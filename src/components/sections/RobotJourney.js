@@ -116,6 +116,7 @@ export default function RobotJourney() {
     for (let i = 0; i < TOTAL_ROBOT_FRAMES; i += 2) order.push(i);
     for (let i = 1; i < TOTAL_ROBOT_FRAMES; i += 2) order.push(i);
 
+    // Load frame 1 immediately, then stream remaining frames after initial hero paint
     let next = 0;
     const CONCURRENCY = 2;
     const pump = () => {
@@ -135,7 +136,13 @@ export default function RobotJourney() {
       im.src = robotFrameSrc(idx + 1);
       imgs[idx] = im;
     };
-    for (let k = 0; k < CONCURRENCY; k++) pump();
+    // Load first frame immediately; delay bulk sequence so it doesn't starve the Hero EXR
+    pump();
+    const bulkTimer = setTimeout(() => {
+      if (!cancelled) {
+        for (let k = 1; k < CONCURRENCY; k++) pump();
+      }
+    }, 1200);
 
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { setMount(true); io.disconnect(); }
@@ -162,6 +169,7 @@ export default function RobotJourney() {
     });
     return () => {
       cancelled = true;
+      clearTimeout(bulkTimer);
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('resize', resizeCanvas);
       io.disconnect();
