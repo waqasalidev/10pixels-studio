@@ -33,25 +33,29 @@ export default function ReelPlayer() {
     const g = c.getContext('2d', { alpha: false });
     let raf = 0;
 
+    const isReady = (im) => Boolean(im && (im.naturalWidth || im.width));
+
     const draw = () => {
       let im = st.frames[st.i];
-      if (!im || !im.complete || !im.naturalWidth) {
+      if (!isReady(im)) {
         for (let offset = 1; offset < 30; offset++) {
-          if (st.i - offset >= 0 && st.frames[st.i - offset]?.complete && st.frames[st.i - offset]?.naturalWidth) {
+          if (st.i - offset >= 0 && isReady(st.frames[st.i - offset])) {
             im = st.frames[st.i - offset];
             break;
           }
-          if (st.i + offset < st.frames.length && st.frames[st.i + offset]?.complete && st.frames[st.i + offset]?.naturalWidth) {
+          if (st.i + offset < st.frames.length && isReady(st.frames[st.i + offset])) {
             im = st.frames[st.i + offset];
             break;
           }
         }
       }
-      if (!im || !im.complete || !im.naturalWidth) return;
+      if (!isReady(im)) return;
+      const iw = im.naturalWidth || im.width;
+      const ih = im.naturalHeight || im.height;
       g.imageSmoothingEnabled = true;
       g.imageSmoothingQuality = 'high';
-      const k = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight);
-      const w = im.naturalWidth * k, h = im.naturalHeight * k;
+      const k = Math.max(c.width / iw, c.height / ih);
+      const w = iw * k, h = ih * k;
       g.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h);
     };
     const ui = () => {

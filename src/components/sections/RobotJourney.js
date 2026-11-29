@@ -18,9 +18,15 @@ class Guard extends Component {
 const TOTAL_ROBOT_FRAMES = 299;
 const robotFrameSrc = (i) => `/robot-frames/ezgif-frame-${String(i).padStart(3, '0')}.jpg`;
 
+function isReady(im) {
+  return Boolean(im && (im.naturalWidth || im.width));
+}
+
 function drawCover(ctx, img, w, h) {
-  if (!img || !img.complete || !img.naturalWidth) return;
-  const ir = img.naturalWidth / img.naturalHeight;
+  if (!isReady(img)) return;
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  const ir = iw / ih;
   const cr = w / h;
   let dw = w, dh = h, dx = 0, dy = 0;
   if (ir > cr) {
@@ -75,19 +81,19 @@ export default function RobotJourney() {
       const idx = Math.min(TOTAL_ROBOT_FRAMES - 1, Math.max(0, Math.round(p * (TOTAL_ROBOT_FRAMES - 1))));
       if (!force && idx === lastDrawn) return;
       let target = imgs[idx];
-      if (!target || !target.complete || !target.naturalWidth) {
+      if (!isReady(target)) {
         for (let offset = 1; offset < 25; offset++) {
-          if (idx - offset >= 0 && imgs[idx - offset]?.complete && imgs[idx - offset]?.naturalWidth) {
+          if (idx - offset >= 0 && isReady(imgs[idx - offset])) {
             target = imgs[idx - offset];
             break;
           }
-          if (idx + offset < TOTAL_ROBOT_FRAMES && imgs[idx + offset]?.complete && imgs[idx + offset]?.naturalWidth) {
+          if (idx + offset < TOTAL_ROBOT_FRAMES && isReady(imgs[idx + offset])) {
             target = imgs[idx + offset];
             break;
           }
         }
       }
-      if (target && target.complete && target.naturalWidth) {
+      if (isReady(target)) {
         drawCover(ctx, target, canvasEl.width, canvasEl.height);
         lastDrawn = idx;
       }
@@ -103,7 +109,7 @@ export default function RobotJourney() {
 
     const resizeCanvas = () => {
       if (!canvasEl) return;
-      const scale = Math.min(1, 960 / Math.max(1, window.innerWidth));
+      const scale = Math.min(1, 800 / Math.max(1, window.innerWidth));
       canvasEl.width = Math.round(window.innerWidth * scale);
       canvasEl.height = Math.round(window.innerHeight * scale);
       renderFrame(progress.current, true);
@@ -140,12 +146,20 @@ export default function RobotJourney() {
       im.onload = () => {
         inFlight = Math.max(0, inFlight - 1);
         if (cancelled) return;
-        imgs[idx] = im;
-        const curIdx = Math.round(progress.current * (TOTAL_ROBOT_FRAMES - 1));
-        if (idx === 0 || Math.abs(idx - curIdx) <= 12 || lastDrawn === -1) {
-          scheduleDraw(true);
+        const finishLoad = (decoded) => {
+          if (cancelled) return;
+          imgs[idx] = decoded;
+          const curIdx = Math.round(progress.current * (TOTAL_ROBOT_FRAMES - 1));
+          if (idx === 0 || Math.abs(idx - curIdx) <= 2 || lastDrawn === -1) {
+            scheduleDraw(true);
+          }
+          pump();
+        };
+        if (typeof createImageBitmap === 'function') {
+          createImageBitmap(im).then(finishLoad).catch(() => finishLoad(im));
+        } else {
+          finishLoad(im);
         }
-        pump();
       };
       im.onerror = () => {
         inFlight = Math.max(0, inFlight - 1);

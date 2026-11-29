@@ -22,25 +22,29 @@ export default function Showreel() {
     let current = 0;
     let raf = 0;
 
+    const isReady = (im) => Boolean(im && (im.naturalWidth || im.width));
+
     const draw = (i) => {
       let im = frames[i];
-      if (!im || !im.complete || !im.naturalWidth) {
+      if (!isReady(im)) {
         for (let offset = 1; offset < 30; offset++) {
-          if (i - offset >= 0 && frames[i - offset]?.complete && frames[i - offset]?.naturalWidth) {
+          if (i - offset >= 0 && isReady(frames[i - offset])) {
             im = frames[i - offset];
             break;
           }
-          if (i + offset < frames.length && frames[i + offset]?.complete && frames[i + offset]?.naturalWidth) {
+          if (i + offset < frames.length && isReady(frames[i + offset])) {
             im = frames[i + offset];
             break;
           }
         }
       }
-      if (!im || !im.complete || !im.naturalWidth) return;
+      if (!isReady(im)) return;
+      const iw = im.naturalWidth || im.width;
+      const ih = im.naturalHeight || im.height;
       g.imageSmoothingEnabled = true;
       g.imageSmoothingQuality = 'low';
-      const s = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight);
-      const w = im.naturalWidth * s, h = im.naturalHeight * s;
+      const s = Math.max(c.width / iw, c.height / ih);
+      const w = iw * s, h = ih * s;
       g.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h);
     };
     const scheduleDraw = () => {
@@ -51,7 +55,7 @@ export default function Showreel() {
       });
     };
     const resize = () => {
-      c.width = Math.min(960, c.clientWidth || window.innerWidth);
+      c.width = Math.min(800, c.clientWidth || window.innerWidth);
       c.height = Math.round(c.width * ((c.clientHeight || window.innerHeight) / Math.max(1, c.clientWidth || window.innerWidth)));
       draw(current);
     };

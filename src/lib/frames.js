@@ -35,17 +35,31 @@ export function loadFrames() {
   const CONCURRENCY = 3;
 
   cache = new Promise((resolve) => {
-    const loadAt = (idx, attempt = 0) => {
-      const im = new Image();
-      im.decoding = 'async';
-      im.onload = () => {
+    const storeBitmap = (idx, im) => {
+      if (typeof createImageBitmap === 'function') {
+        createImageBitmap(im)
+          .then((bmp) => { imgs[idx] = bmp; })
+          .catch(() => { imgs[idx] = im; })
+          .finally(() => {
+            done += 1;
+            progress = done / total;
+            subs.forEach((fn) => fn(progress, idx));
+            if (done === total) resolve(imgs);
+            else pump();
+          });
+      } else {
         imgs[idx] = im;
         done += 1;
         progress = done / total;
         subs.forEach((fn) => fn(progress, idx));
         if (done === total) resolve(imgs);
         else pump();
-      };
+      }
+    };
+    const loadAt = (idx, attempt = 0) => {
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => storeBitmap(idx, im);
       im.onerror = () => {
         if (attempt < 2) {
           setTimeout(() => loadAt(idx, attempt + 1), 600);
