@@ -131,9 +131,10 @@ export default function RobotJourney() {
 
     let next = 0;
     let inFlight = 0;
+    let downloading = true;
     const CONCURRENCY = 3;
     const pump = () => {
-      if (cancelled || !activeRef.current) return;
+      if (cancelled || !downloading) return;
       while (inFlight < CONCURRENCY && next < order.length) {
         inFlight += 1;
         loadAt(order[next++]);
@@ -166,7 +167,7 @@ export default function RobotJourney() {
         if (cancelled) return;
         if (attempt < 2) {
           setTimeout(() => {
-            if (!cancelled && activeRef.current) {
+            if (!cancelled && downloading) {
               inFlight += 1;
               loadAt(idx, attempt + 1);
             }
@@ -177,7 +178,6 @@ export default function RobotJourney() {
       };
       im.src = robotFrameSrc(idx + 1);
     };
-    activeRef.current = true;
     inFlight = 1;
     loadAt(order[next++]);
     const bulkTimer = setTimeout(() => {
@@ -190,13 +190,16 @@ export default function RobotJourney() {
     io.observe(section.current);
 
     const live = ScrollTrigger.create({
-      trigger: section.current, start: 'top 85%', end: 'bottom 15%',
+      trigger: section.current, start: 'top bottom', end: 'bottom 15%',
       onToggle: (self) => {
         const isNow = self.isActive && progress.current < 0.99;
+        downloading = isNow;
         setSceneActive(isNow);
         if (isNow) pump();
       },
     });
+    // Ensure RobotScene renders immediately on initial page load at top
+    setSceneActive(true);
     const st = ScrollTrigger.create({
       trigger: section.current, start: 'top top', end: 'bottom bottom',
       onUpdate: ({ progress: p }) => {
