@@ -57,7 +57,7 @@ export default function RobotJourney() {
     activeRef.current = next;
     setActive(next);
   };
-  const [mount, setMount] = useState(false);
+  const [mount, setMount] = useState(true);
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -132,7 +132,7 @@ export default function RobotJourney() {
     let next = 0;
     let inFlight = 0;
     let downloading = true;
-    const CONCURRENCY = 3;
+    const CONCURRENCY = 4;
     const pump = () => {
       if (cancelled || !downloading) return;
       while (inFlight < CONCURRENCY && next < order.length) {
@@ -178,16 +178,7 @@ export default function RobotJourney() {
       };
       im.src = robotFrameSrc(idx + 1);
     };
-    inFlight = 1;
-    loadAt(order[next++]);
-    const bulkTimer = setTimeout(() => {
-      if (!cancelled) pump();
-    }, 450);
-
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setMount(true); io.disconnect(); }
-    }, { rootMargin: '600px 0px' });
-    io.observe(section.current);
+    pump();
 
     const live = ScrollTrigger.create({
       trigger: section.current, start: 'top bottom', end: 'bottom 15%',
@@ -216,10 +207,8 @@ export default function RobotJourney() {
     });
     return () => {
       cancelled = true;
-      clearTimeout(bulkTimer);
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('resize', resizeCanvas);
-      io.disconnect();
       live.kill();
       st.kill();
     };
