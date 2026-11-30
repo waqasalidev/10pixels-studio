@@ -44,8 +44,8 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
     const n = cards.length, step = 360 / n;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const st = {
-      rot: 0, vel: 0, auto: 9, hover: false, drag: false,
-      lx: 0, moved: 0, sy: window.scrollY, visible: true, last: 0,
+      rot: 0, scrollRot: 0, autoRot: 0, vel: 0, auto: 6, hover: false, drag: false,
+      lx: 0, moved: 0, visible: true, last: 0,
       front: -1, R: 600, cw: 300, w: 1200, h: 800, morph: reduced ? 1 : 0,
       gridSlots: [],
     };
@@ -84,19 +84,25 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
       });
     };
 
-    const getScrollMorph = () => {
-      if (reduced) return 1;
+    const getScrollState = () => {
+      if (reduced) return { scrollRot: 0, morph: 1 };
       const r = el.getBoundingClientRect();
       const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
       const p = clamp(-r.top / scrollable, 0, 1);
-      return smooth(clamp((p - 0.34) / 0.44, 0, 1));
+      // 0..0.60 = full 360° rotation; 0.60..0.88 = smooth morph into 3x2 grid
+      const orbitP = clamp(p / 0.60, 0, 1);
+      const morph = smooth(clamp((p - 0.60) / 0.28, 0, 1));
+      return { scrollRot: -orbitP * 360, morph };
     };
 
     const paint = () => {
-      const t = getScrollMorph();
+      const { scrollRot, morph: t } = getScrollState();
+      st.scrollRot = scrollRot;
       st.morph = t;
+      const totalRot = st.scrollRot + st.autoRot;
+      st.rot = totalRot;
 
-      const baseRot = normDeg(st.rot);
+      const baseRot = normDeg(totalRot);
       const ringTz = lerp(-st.R, 0, t);
       const ringRz = lerp(-13, 0, t);
       const ringRx = lerp(11, 0, t);
@@ -109,7 +115,7 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
       let best = 0, bi = 0;
       for (let i = 0; i < n; i++) {
         const orbitAngle = i * step;
-        const a = normDeg(orbitAngle + st.rot);
+        const a = normDeg(orbitAngle + totalRot);
         const f = (Math.cos((a * Math.PI) / 180) + 1) / 2;
 
         const slot = st.gridSlots[i];
@@ -120,16 +126,16 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
           const cardTy = lerp(0, slot.ty, t);
           const cardScale = lerp(1, slot.scale, t);
           cards[i].style.transform = `translate3d(${cardTx.toFixed(1)}px, ${cardTy.toFixed(1)}px, ${cardTz.toFixed(1)}px) rotateY(${cardRy.toFixed(2)}deg) scale(${cardScale.toFixed(3)})`;
-          const op = lerp(0.18 + 0.82 * f, 1, t);
+          const op = lerp(0.48 + 0.52 * f, 1, t);
           cards[i].style.opacity = op.toFixed(2);
           cards[i].style.pointerEvents = 'auto';
-          cards[i].style.filter = (f > 0.97 || t > 0.6) ? 'none' : `brightness(${lerp(0.45 + 0.55 * f, 1, t).toFixed(2)})`;
+          cards[i].style.filter = (f > 0.97 || t > 0.6) ? 'none' : `brightness(${lerp(0.68 + 0.32 * f, 1, t).toFixed(2)})`;
         } else {
           cards[i].style.transform = `rotateY(${orbitAngle}deg) translateZ(${st.R}px)`;
-          const op = (0.18 + 0.82 * f) * (1 - t);
+          const op = (0.48 + 0.52 * f) * (1 - t);
           cards[i].style.opacity = op.toFixed(2);
           cards[i].style.pointerEvents = t > 0.5 ? 'none' : 'auto';
-          cards[i].style.filter = f > 0.97 ? 'none' : `brightness(${(0.45 + 0.55 * f).toFixed(2)})`;
+          cards[i].style.filter = f > 0.97 ? 'none' : `brightness(${(0.68 + 0.32 * f).toFixed(2)})`;
         }
 
         if (f > best) { best = f; bi = i; }
@@ -148,12 +154,9 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
       const dt = Math.min(0.05, (t - st.last) / 1000 || 0.016);
       st.last = t;
       if (!st.visible) return;
-      const sy = window.scrollY;
-      st.vel += (sy - st.sy) * 0.06;
-      st.sy = sy;
       if (!st.drag && st.morph < 0.85) {
         st.vel *= Math.exp(-3 * dt);
-        st.rot += (st.hover ? st.auto * 0.25 : st.auto) * dt + st.vel * dt * 10;
+        st.autoRot += (st.hover ? st.auto * 0.25 : st.auto) * dt + st.vel * dt * 10;
       }
       paint();
     };
@@ -174,7 +177,7 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
       st.lx = e.clientX;
       st.moved += Math.abs(dx);
       if (st.moved > 6) draggedRef.current = true;
-      st.rot += dx * 0.22;
+      st.autoRot += dx * 0.22;
       st.vel = dx * 3.2;
     };
     const up = () => {
@@ -236,7 +239,7 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
                 }}
               >
                 {p.src || p.image ? (
-                  <img src={p.src || p.image} alt={p.title} draggable={false} loading="lazy" />
+                  <img src={p.src || p.image} alt={p.title} draggable={false} />
                 ) : (
                   <span className="po__ph" style={{ '--h': i * (360 / items.length) }} />
                 )}

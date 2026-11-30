@@ -4557,7 +4557,7 @@ html.lb-blasting {
 /* ---------- Projects Orbit 3D Ring -> 3x2 Showcase Grid ---------- */
 .po {
   position: relative;
-  height: 240vh;
+  height: 300vh;
   background: #07070a;
   color: #f3efe8;
   cursor: grab;
