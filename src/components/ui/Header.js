@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import MenuOverlay from './MenuOverlay';
-import SoundToggle from './SoundToggle';
 import { SITE } from '@/lib/content';
 import { openBooking } from '@/lib/ui';
 
@@ -71,7 +70,6 @@ export default function Header() {
           </span>
         </Link>
         <div className="header__right">
-          <SoundToggle />
           <button
             type="button"
             className="pill pill--ghost header__cta"

@@ -3,13 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { getFrames, loadFrames, onFrameProgress } from '@/lib/frames';
 import { STUDIO_FRAMES } from '@/lib/asset-manifest';
-import { audio } from '@/lib/audio';
 
 /** Fullscreen "Play reel": the studio film plays at 24 fps. Esc closes, Space pauses. */
 export default function ReelPlayer() {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(true);
-  const [sound, setSound] = useState(false);
   const canvas = useRef(null);
   const bar = useRef(null);
   const count = useRef(null);
@@ -25,8 +23,6 @@ export default function ReelPlayer() {
   useEffect(() => {
     if (!open) return;
     window.__lenis?.stop();
-    audio.whoosh(true);
-    setSound(audio.enabled);
     const st = s.current;
     st.i = 0; st.last = 0; st.playing = true;
     const c = canvas.current;
@@ -61,7 +57,6 @@ export default function ReelPlayer() {
     const ui = () => {
       bar.current.style.transform = `scaleX(${st.i / (N - 1)})`;
       count.current.textContent = `${String(st.i + 1).padStart(3, '0')} / ${N}`;
-      audio.intensity(st.i / N);
     };
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
@@ -105,9 +100,6 @@ export default function ReelPlayer() {
     const r = e.currentTarget.getBoundingClientRect();
     s.current.i = Math.round(((e.clientX - r.left) / r.width) * (N - 1));
   };
-  const toggleSound = async () => {
-    if (audio.enabled) { audio.disable(); setSound(false); } else { await audio.enable(); setSound(true); }
-  };
 
   return (
     <div className="reelplayer" role="dialog" aria-modal="true" aria-label="Studio reel">
@@ -120,7 +112,6 @@ export default function ReelPlayer() {
         </button>
         <div className="reelplayer__track" onClick={scrub}><i ref={bar} /></div>
         <span ref={count} className="label">001 / {N}</span>
-        <button className="reelplayer__btn" onClick={toggleSound}>{sound ? 'Mute' : 'Sound'}</button>
       </div>
     </div>
   );
