@@ -4553,3 +4553,118 @@ html.lb-blasting {
   opacity: 0.96;
   transform: translateX(-50%) translateY(0) scale(1);
 }
+
+/* ---------- Projects Orbit 3D Ring ---------- */
+.po {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #07070a;
+  color: #f3efe8;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  --gold: var(--lb-gold, #d9b27c);
+}
+
+.po.is-drag {
+  cursor: grabbing;
+}
+
+.po__title {
+  position: absolute;
+  left: var(--pad, 48px);
+  top: clamp(72px, 11vh, 120px);
+  margin: 0;
+  font-size: clamp(2.2rem, 6.5vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.po__stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+  display: grid;
+  place-items: center;
+}
+
+.po__ring {
+  position: relative;
+  width: var(--card-w, 260px);
+  aspect-ratio: 3 / 4;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.po__card {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #111;
+  backface-visibility: visible;
+  will-change: opacity, filter;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.po__card img,
+.po__ph {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.po__ph {
+  background: linear-gradient(160deg, hsl(calc(var(--h) * 1deg) 18% 22%), hsl(calc(var(--h) * 1deg + 40deg) 22% 10%));
+}
+
+.po__tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  font: 11px/1 var(--font-mono, monospace);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #07070a;
+  background: var(--gold);
+  border-radius: 99px;
+}
+
+.po__label {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(20px, 5vh, 50px);
+  text-align: center;
+  color: var(--gold);
+  pointer-events: none;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .po {
+    min-height: 520px;
+  }
+
+  .po__title {
+    top: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .po {
+    cursor: auto;
+  }
+}
