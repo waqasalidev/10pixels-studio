@@ -429,34 +429,49 @@ export default function StudioPackShell({ children }) {
           );
         });
 
-        // 4. Trionn-style alternating slide & aperture ring spin on /services
-        $$('.svc').forEach((row) => {
-          const textCol = row.firstElementChild;
-          const imgCol = $('.img', row);
+        // 4. Trionn-style alternating slide & aperture ring spin on /services & auto rows
+        $$('.trionn-row--auto').forEach((row, idx) => {
+          const media = $('.trionn-media', row);
+          const img = $('.trionn-media img', row);
+          const info = $('.trionn-info', row);
           const ring = $('.ring', row);
-          if (textCol) {
+          const flip = idx % 2 === 1;
+          if (media) {
             gsap.fromTo(
-              textCol,
-              { x: -36, opacity: 0 },
+              media,
+              { y: 56, scale: 0.88, rotate: flip ? 3.5 : -3.5, opacity: 0.35 },
+              {
+                y: 0,
+                scale: 1,
+                rotate: 0,
+                opacity: 1,
+                ease: 'power2.out',
+                scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 38%', scrub: 1 },
+              }
+            );
+          }
+          if (img) {
+            gsap.fromTo(
+              img,
+              { yPercent: -7, scale: 1.14 },
+              {
+                yPercent: 7,
+                scale: 1.04,
+                ease: 'none',
+                scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: 1.1 },
+              }
+            );
+          }
+          if (info) {
+            gsap.fromTo(
+              info,
+              { x: flip ? -42 : 42, opacity: 0 },
               {
                 x: 0,
                 opacity: 1,
                 duration: 0.9,
                 ease: 'power3.out',
-                scrollTrigger: { trigger: row, start: 'top 84%', once: true },
-              }
-            );
-          }
-          if (imgCol) {
-            gsap.fromTo(
-              imgCol,
-              { scale: 0.9, opacity: 0 },
-              {
-                scale: 1,
-                opacity: 1,
-                duration: 0.95,
-                ease: 'power3.out',
-                scrollTrigger: { trigger: row, start: 'top 84%', once: true },
+                scrollTrigger: { trigger: row, start: 'top 80%', once: true },
               }
             );
           }

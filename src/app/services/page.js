@@ -37,24 +37,21 @@ export default async function ServicesPage() {
 
   return (
     <StudioPackShell>
-      <section className="hero">
+      <section className="hero trionn-hero">
         <canvas className="gl" />
         <div className="blob" />
-        <h1 data-split="">Studio services</h1>
+        <div className="trionn-hero__words">
+          <div className="sw" style={{ padding: 0 }}><span>CAPABILITIES — STAGE —</span></div>
+          <h1 data-split="">Studio services</h1>
+        </div>
       </section>
 
-      <LightSculptor3D />
+      <ServicesInteractive blocks={blocks} />
 
       <div className="sw"><span>Portrait — Fashion —</span></div>
       <div className="sw"><span>Still Life — Campaigns —</span></div>
 
-      <div className="mq">
-        <div>
-          Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦{' '}
-        </div>
-      </div>
-
-      <ServicesInteractive blocks={blocks} />
+      <LightSculptor3D />
 
       <section style={{ background: 'var(--bg)', position: 'relative' }}>
         <h2 data-split="">Studio equipment</h2>

@@ -12,10 +12,13 @@ export default async function InsightsPage() {
 
   return (
     <StudioPackShell>
-      <section className="hero">
+      <section className="hero trionn-hero">
         <canvas className="gl" />
         <div className="blob" />
-        <h1 data-split="">Studio notes &amp; insights.</h1>
+        <div className="trionn-hero__words">
+          <div className="sw" style={{ padding: 0 }}><span>FIELD NOTES — LIGHT —</span></div>
+          <h1 data-split="">Studio notes &amp; insights.</h1>
+        </div>
       </section>
 
       <div className="mq">

@@ -50,13 +50,18 @@ export default async function AboutPage() {
 
   return (
     <StudioPackShell>
-      <section className="hero">
+      <section className="hero trionn-hero">
         <canvas className="gl" />
         <div className="blob" />
-        <h1 data-split="">{studio.aboutHeadline}</h1>
+        <div className="trionn-hero__words">
+          <div className="sw" style={{ padding: 0 }}><span>STUDIO — CRAFT — LIGHT —</span></div>
+          <h1 data-split="">{studio.aboutHeadline}</h1>
+        </div>
       </section>
 
       <DarkroomTable prints={studio.darkroomPrints} />
+
+      <div className="sw"><span>14+ YEARS — BEHIND THE LENS —</span></div>
 
       <section>
         <h2 data-split="">{studio.aboutYears}+ years behind the lens.</h2>

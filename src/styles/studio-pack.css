@@ -2257,3 +2257,28 @@ html[data-theme="light"] .sp-root .trionn-pill {
     display: none;
   }
 }
+
+.sp-root .trionn-deliverables {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sp-root .trionn-deliverables li {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ln);
+  color: var(--mut);
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.sp-root .trionn-deliverables li:hover {
+  border-color: var(--ac);
+  color: var(--fg);
+}

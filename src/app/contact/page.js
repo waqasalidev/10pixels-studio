@@ -12,11 +12,14 @@ export default async function ContactPage() {
 
   return (
     <StudioPackShell>
-      <section className="hero">
+      <section className="hero trionn-hero">
         <canvas className="gl" />
         <div className="vbg" />
         <div className="lion" />
-        <h1 data-split="">Book a shoot.</h1>
+        <div className="trionn-hero__words">
+          <div className="sw" style={{ padding: 0 }}><span>BOOKINGS — STAGE 01 —</span></div>
+          <h1 data-split="">Book a shoot.</h1>
+        </div>
       </section>
 
       <ContactStagePlanner />
