@@ -551,10 +551,14 @@ html.has-cursor .cursor-wrap.is-down .cursor__circle {
   }
 }
 
-html[data-theme="light"] .header__logo-img,
 html[data-theme="light"] .loader__logo,
 html[data-theme="light"] .contact__mark {
   filter: invert(1) hue-rotate(180deg);
+}
+
+.header.is-glass .header__logo-img,
+.header.is-hero .header__logo-img {
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.45));
 }
 
 .header__status {
