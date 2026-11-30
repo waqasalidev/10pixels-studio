@@ -49,7 +49,7 @@
   --ease-spring: cubic-bezier(0.625, 0.05, 0, 1);
 }
 
-body:not(:has(.sp-admin)) * {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -97,16 +97,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-html[data-loading="1"] body:not(:has(.sp-admin)) {
+html[data-loading="1"] body {
   overflow: hidden;
 }
 
-body:not(:has(.sp-admin)) a {
+a {
   color: inherit;
   text-decoration: none;
 }
 
-body:not(:has(.sp-admin)) button {
+button {
   font: inherit;
   color: inherit;
   background: none;
@@ -114,7 +114,7 @@ body:not(:has(.sp-admin)) button {
   cursor: pointer;
 }
 
-body:not(:has(.sp-admin)) ul {
+ul {
   list-style: none;
 }
 
@@ -1389,67 +1389,10 @@ html:not([data-loading]) .w {
   gap: clamp(28px, 4vw, 56px);
 }
 
-.studio-footer__logo-wrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-width: 140px;
-  height: 40px;
-}
-
 .studio-footer__logo {
-  height: 30px;
-  width: auto;
-  display: block;
-  filter: drop-shadow(0 2px 14px rgba(217, 178, 124, 0.25));
-  transition: opacity 0.3s var(--ease), transform 0.35s var(--ease);
-}
-
-.studio-footer__logo-reveal {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.studio-footer__logo-fav {
   height: 28px;
   width: auto;
   display: block;
-  opacity: 0;
-  transform: scale(0.7) rotate(-10deg);
-  filter: drop-shadow(0 2px 12px rgba(217, 178, 124, 0.45));
-  transition: opacity 0.3s var(--ease), transform 0.45s var(--ease);
-}
-
-.studio-footer__logo-type {
-  display: inline-block;
-  max-width: 0;
-  overflow: hidden;
-  opacity: 0;
-  padding-right: 4px;
-  border-right: 2px solid var(--accent);
-  color: #f3efe8;
-}
-
-.studio-footer__logo-wrap:hover .studio-footer__logo {
-  opacity: 0;
-  transform: translateY(-10px) scale(0.92);
-}
-
-.studio-footer__logo-wrap:hover .studio-footer__logo-fav {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
-}
-
-.studio-footer__logo-wrap:hover .studio-footer__logo-type {
-  opacity: 1;
-  animation: logo-typing 0.55s steps(6, end) 0.1s forwards, logo-caret 0.6s step-end infinite;
 }
 
 .studio-footer__desc {

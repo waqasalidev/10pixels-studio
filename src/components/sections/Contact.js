@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { MENU } from '@/lib/content';
 import { getSiteSettings } from '@/lib/cms';
 import Marquee from '@/components/ui/Marquee';
-import PixelsWordmark from '@/components/ui/PixelsWordmark';
 import EnquiryForm from './EnquiryForm';
 import Newsletter from './Newsletter';
 
@@ -30,14 +29,8 @@ export default async function Contact() {
       <div className="studio-footer">
         <div className="studio-footer__grid">
           <div className="studio-footer__brand">
-            <Link href="/" className="studio-footer__logo-wrap" aria-label={site.name}>
+            <Link href="/" aria-label={site.name}>
               <img src="/10pixels logo.png" alt={site.name} className="studio-footer__logo" />
-              <span className="studio-footer__logo-reveal" aria-hidden="true">
-                <img src="/10pixels Favicon.png" alt="" className="studio-footer__logo-fav" />
-                <span className="studio-footer__logo-type">
-                  <PixelsWordmark className="header__logo-wordmark" />
-                </span>
-              </span>
             </Link>
             <p className="studio-footer__desc">
               {site.description}
