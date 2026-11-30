@@ -75,7 +75,7 @@ export default async function Contact() {
         </div>
 
         <div className="studio-footer__giant" aria-hidden="true">
-          <span>{site.name}</span>
+          <img src="/10pixels logo.png" alt="" className="studio-footer__giant-img" />
         </div>
 
         <div className="contact__legal label">

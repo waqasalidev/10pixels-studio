@@ -77,7 +77,7 @@ export default function WorksSection({ works = DEMO, title = 'Our works', allHre
   return (
     <section ref={wrap} id="work" className={`ws ${className}`} aria-label={title}>
       <header className="ws__head">
-        <h2 className="ws__title">{title}<sup>({String(works.length).padStart(2, '0')})</sup></h2>
+        <h2 className="ws__title">{title}</h2>
         <Link className="ws__all" href={allHref}>{allLabel}</Link>
       </header>
       <ul className="ws__list">

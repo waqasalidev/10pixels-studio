@@ -1453,20 +1453,22 @@ html:not([data-loading]) .w {
   margin-top: clamp(40px, 6vw, 80px);
   overflow: hidden;
   user-select: none;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.studio-footer__giant span {
+.studio-footer__giant-img {
+  width: min(820px, 86%);
+  height: auto;
   display: block;
-  font-size: clamp(3.8rem, 16vw, 17rem);
-  font-weight: 600;
-  letter-spacing: -0.06em;
-  line-height: 0.84;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(217, 178, 124, 0.2);
-  background: linear-gradient(180deg, rgba(243, 239, 232, 0.14) 0%, rgba(243, 239, 232, 0.02) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+  opacity: 0.24;
+  filter: drop-shadow(0 0 24px rgba(217, 178, 124, 0.14));
+  transition: opacity 0.4s var(--ease);
+}
+
+.studio-footer__giant:hover .studio-footer__giant-img {
+  opacity: 0.48;
 }
 
 @media (max-width: 900px) {
