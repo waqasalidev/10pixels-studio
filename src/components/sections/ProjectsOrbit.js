@@ -46,8 +46,8 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
 
     const layout = () => {
       const w = el.clientWidth;
-      const cw = Math.min(300, Math.max(150, w * 0.26));
-      st.R = Math.round((cw / 2) / Math.tan(Math.PI / n) * 1.12);
+      const cw = w < 640 ? Math.max(190, w * 0.56) : Math.min(420, Math.max(230, w * 0.28));
+      st.R = Math.round((cw / 2) / Math.tan(Math.PI / n) * 1.18);
       el.style.setProperty('--card-w', `${cw}px`);
       cards.forEach((c, i) => {
         c.style.transform = `rotateY(${i * step}deg) translateZ(${st.R}px)`;
@@ -55,7 +55,7 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
     };
 
     const paint = () => {
-      rg.style.transform = `translateZ(${-st.R}px) rotateY(${st.rot}deg)`;
+      rg.style.transform = `translateZ(${-st.R}px) rotateZ(-13deg) rotateX(11deg) rotateY(${st.rot}deg)`;
       let best = 0, bi = 0;
       for (let i = 0; i < n; i++) {
         const a = (((i * step + st.rot) % 360) + 540) % 360 - 180;
@@ -142,7 +142,13 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
 
   return (
     <section ref={wrap} className={`po ${className}`} data-cursor="Drag" aria-label="Selected projects">
-      <h2 className="po__title" data-blast>{title}</h2>
+      <div className="po__bg" aria-hidden="true">
+        <span className="po__orbit" />
+        <h2 className="po__title" data-blast>
+          <span>Selected</span>
+          <span>Work</span>
+        </h2>
+      </div>
       <div className="po__stage">
         <div ref={ring} className="po__ring">
           {items.map((p, i) => (

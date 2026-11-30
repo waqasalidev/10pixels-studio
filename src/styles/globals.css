@@ -4572,32 +4572,57 @@ html.lb-blasting {
   cursor: grabbing;
 }
 
-.po__title {
+.po__bg {
   position: absolute;
-  left: var(--pad, 48px);
-  top: clamp(72px, 11vh, 120px);
-  margin: 0;
-  font-size: clamp(2.2rem, 6.5vw, 6rem);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
+  inset: 0;
+  display: grid;
+  place-items: center;
   pointer-events: none;
   z-index: 0;
+  overflow: hidden;
+}
+
+.po__orbit {
+  position: absolute;
+  width: min(125vw, 1480px);
+  height: min(46vw, 520px);
+  border-radius: 50%;
+  border: 1px solid rgba(243, 239, 232, 0.14);
+  transform: rotate(-13deg);
+}
+
+.po__title {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  font-size: clamp(3.4rem, 11.5vw, 11rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: rgba(243, 239, 232, 0.14);
+  user-select: none;
+}
+
+.po__title span {
+  display: block;
 }
 
 .po__stage {
   position: absolute;
   inset: 0;
   perspective: 1400px;
-  perspective-origin: 50% 45%;
+  perspective-origin: 50% 48%;
   display: grid;
   place-items: center;
+  z-index: 1;
 }
 
 .po__ring {
   position: relative;
-  width: var(--card-w, 260px);
-  aspect-ratio: 3 / 4;
+  width: var(--card-w, 340px);
+  aspect-ratio: 16 / 10;
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -4658,8 +4683,9 @@ html.lb-blasting {
     min-height: 520px;
   }
 
-  .po__title {
-    top: 56px;
+  .po__orbit {
+    width: 140vw;
+    height: 58vw;
   }
 }
 
