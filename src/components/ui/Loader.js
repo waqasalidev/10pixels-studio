@@ -32,17 +32,8 @@ export default function Loader() {
       });
     };
 
-    if (path === '/') {
-      // Kick off EXR panorama load, but reveal Robot + Hero within 1.2s max
-      import('@/lib/hdr').then(({ loadPanorama }) => {
-        loadPanorama().then(finish);
-      });
-      const maxWait = setTimeout(finish, 1200);
-      return () => clearTimeout(maxWait);
-    } else {
-      const t = setTimeout(finish, 250);
-      return () => clearTimeout(t);
-    }
+    const t = setTimeout(finish, path === '/' ? 250 : 200);
+    return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

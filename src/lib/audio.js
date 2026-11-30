@@ -234,6 +234,34 @@ export const audio = {
   },
 
 
+  /** deep boom with a noise crack. power ~ 0.5 .. 1.5 */
+  blast(power = 1) {
+    if (!on || !ctx) return;
+    const t = ctx.currentTime;
+    const o = ctx.createOscillator();
+    const og = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(38, t + 0.6);
+    env(og, t, 0.55 * Math.min(1.3, power), 0.01, 0.8);
+    o.connect(og); og.connect(master);
+    o.start(t); o.stop(t + 1);
+    const len = Math.floor(ctx.sampleRate * 0.7);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    const n = ctx.createBufferSource();
+    n.buffer = buf;
+    const f = ctx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(5000, t);
+    f.frequency.exponentialRampToValueAtTime(300, t + 0.6);
+    const g = ctx.createGain();
+    g.gain.value = 0.3 * Math.min(1.3, power);
+    n.connect(f); f.connect(g); g.connect(master);
+    n.start(t);
+  },
+
   /** 0..1: opens the pad's filter as the hero rotates through 360° */
   intensity(p) {
     if (!on || !ctx || !filter) return;

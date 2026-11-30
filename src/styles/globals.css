@@ -4308,3 +4308,214 @@ html:not([data-loading]) .w {
     font-size: clamp(2.8rem, 15vw, 4.5rem);
   }
 }
+
+/* ---------- Logo Blast Hero (Trionn-style collective responsive) ---------- */
+.lb {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #07070a;
+  color: #f3efe8;
+  --muted: rgba(243, 239, 232, 0.62);
+}
+
+.lb__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  outline: none;
+  cursor: crosshair;
+}
+
+.lb__canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.lb__flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.95), rgba(230, 50, 31, 0.55) 40%, transparent 70%);
+}
+
+.lb__top {
+  position: absolute;
+  top: clamp(82px, 11vh, 108px);
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.lb__tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lb__count b {
+  font-weight: 500;
+  color: #f3efe8;
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb__content {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(112px, 16vh, 150px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.lb__copy {
+  max-width: 540px;
+}
+
+.lb__title {
+  font-size: clamp(2.1rem, 4.4vw, 4.1rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.lb__line {
+  display: block;
+}
+
+.lb__sub {
+  margin-top: 12px;
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 36ch;
+}
+
+.lb__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+
+.lb__hud {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(20px, 4vh, 42px);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.lb__hold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(1.25rem, 2.5vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  transition: color 0.2s;
+}
+
+.lb__hold svg {
+  color: var(--accent);
+  transition: transform 0.3s;
+}
+
+.lb__hud.is-hold .lb__hold {
+  color: var(--accent);
+}
+
+.lb__hud.is-hold .lb__hold svg {
+  transform: scale(1.35) rotate(-8deg);
+}
+
+.lb__pct {
+  min-width: 3.2ch;
+  text-align: left;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.55em;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.lb__dare {
+  font-size: clamp(1.15rem, 2vw, 1.75rem);
+  color: var(--muted);
+  transform: rotate(-2deg);
+}
+
+@media (max-width: 900px) {
+  .lb__content {
+    flex-direction: column;
+    align-items: flex-start;
+    bottom: clamp(104px, 15vh, 134px);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .lb {
+    min-height: 560px;
+  }
+
+  .lb__top {
+    top: 74px;
+  }
+
+  .lb__content {
+    bottom: 94px;
+    gap: 12px;
+  }
+
+  .lb__title {
+    font-size: clamp(1.85rem, 8.2vw, 2.5rem);
+  }
+
+  .lb__sub {
+    margin-top: 8px;
+    font-size: 0.88rem;
+  }
+
+  .lb__actions .pill {
+    padding: 10px 16px;
+    font-size: 0.82rem;
+  }
+
+  .lb__hud {
+    bottom: 16px;
+    gap: 4px;
+  }
+
+  .lb__hold {
+    font-size: 1.15rem;
+  }
+
+  .lb__dare {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb__flash {
+    display: none;
+  }
+}

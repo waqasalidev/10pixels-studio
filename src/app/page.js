@@ -1,5 +1,4 @@
-import Hero from '@/components/sections/Hero';
-import RobotJourney from '@/components/sections/RobotJourney';
+import LogoBlast from '@/components/sections/LogoBlast';
 import Intro from '@/components/sections/Intro';
 import Showreel from '@/components/sections/Showreel';
 import Shutter from '@/components/sections/Shutter';
@@ -13,8 +12,7 @@ import NextPage from '@/components/sections/NextPage';
 export default function HomePage() {
   return (
     <>
-      <RobotJourney />
-      <Hero />
+      <LogoBlast />
       <Intro />
       <Showreel />
       <Shutter />
