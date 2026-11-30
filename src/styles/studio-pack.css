@@ -1975,3 +1975,83 @@
     height: 460px;
   }
 }
+
+
+/* ---------- Full Light Theme Support for Sub-pages (/work, /services, /about, /contact) ---------- */
+html[data-theme="light"] .sp-root {
+  --bg: #f7f5f0;
+  --fg: #121110;
+  --mut: rgba(18, 17, 16, 0.58);
+  --ac: #b8883e;
+  --ln: rgba(18, 17, 16, 0.12);
+  --surface: #ffffff;
+}
+
+html[data-theme="light"] .sp-root .thumb,
+html[data-theme="light"] .sp-root .pj,
+html[data-theme="light"] .sp-root .sp-pass-view,
+html[data-theme="light"] .sp-root .sp-loupe__img {
+  background: #eae7e0;
+}
+
+html[data-theme="light"] .sp-root .sp-filter {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme="light"] .sp-root .sp-filter.is-on,
+html[data-theme="light"] .sp-root .sp-view-btn.is-on,
+html[data-theme="light"] .sp-root .sp-strobe-btn {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .sp-root .sp-light-bar {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+html[data-theme="light"] .sp-root .sw {
+  -webkit-text-stroke: 1px rgba(18, 17, 16, 0.45);
+}
+
+html[data-theme="light"] .sp-root .sp-table {
+  background: #edeae2;
+}
+
+html[data-theme="light"] .sp-root .sp-table__grid {
+  background-image:
+    linear-gradient(rgba(18, 17, 16, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 17, 16, 0.06) 1px, transparent 1px);
+}
+
+html[data-theme="light"] .sp-root .sp-print {
+  background: #ffffff;
+  border-color: rgba(18, 17, 16, 0.14);
+  box-shadow: 0 18px 40px rgba(18, 17, 16, 0.14);
+}
+
+html[data-theme="light"] .sp-root .sp-sculptor__stage {
+  background: radial-gradient(circle at 50% 45%, #ebe6dc 0%, #dcd6ca 75%);
+}
+
+html[data-theme="light"] .sp-root .sp-stage__tag,
+html[data-theme="light"] .sp-root .card__tag,
+html[data-theme="light"] .sp-root .card__num,
+html[data-theme="light"] .sp-root .tile__frame {
+  background: rgba(255, 255, 255, 0.88);
+  color: #121110;
+  border-color: rgba(18, 17, 16, 0.16);
+}
+
+html[data-theme="light"] .sp-root .vid {
+  background: #e6e2d8;
+}
+
+html[data-theme="light"] .sp-root .vid h2 {
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="light"] .sp-root .strip span,
+html[data-theme="light"] .sp-root .mem span,
+html[data-theme="light"] .sp-root .tile span {
+  color: #f7f5f0;
+}

@@ -257,7 +257,7 @@ export default function StudioPackShell({ children }) {
       const g = cv.getContext('webgl');
       if (!g) return;
       const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-      const fs = 'precision mediump float;uniform vec2 r,m;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){vec2 u=gl_FragCoord.xy/r;vec2 q=u*3.;float d=distance(u*vec2(r.x/r.y,1.),m*vec2(r.x/r.y,1.));q+=.35*sin(12.*d-t*2.)*exp(-3.*d);float v=n(q+t*.2)*.6+n(q*2.-t*.3)*.4;vec3 c=mix(vec3(.027,.027,.039),vec3(.85,.70,.49),smoothstep(.48,.92,v));c+=vec3(.24,.17,.10)*n(q*.5+t*.1)*.45;gl_FragColor=vec4(c,1.);}';
+      const fs = 'precision mediump float;uniform vec2 r,m;uniform float t,l;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){vec2 u=gl_FragCoord.xy/r;vec2 q=u*3.;float d=distance(u*vec2(r.x/r.y,1.),m*vec2(r.x/r.y,1.));q+=.35*sin(12.*d-t*2.)*exp(-3.*d);float v=n(q+t*.2)*.6+n(q*2.-t*.3)*.4;vec3 dark=mix(vec3(.027,.027,.039),vec3(.85,.70,.49),smoothstep(.48,.92,v))+vec3(.24,.17,.10)*n(q*.5+t*.1)*.45;vec3 light=mix(vec3(.968,.960,.941),vec3(.86,.74,.56),smoothstep(.48,.92,v));gl_FragColor=vec4(mix(dark,light,l),1.);}';
       const mk = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); return o; };
       const pr = g.createProgram();
       g.attachShader(pr, mk(g.VERTEX_SHADER, vs));
@@ -282,6 +282,7 @@ export default function StudioPackShell({ children }) {
         g.uniform2f(U('r'), w, hh);
         g.uniform2f(U('m'), sx, sy);
         g.uniform1f(U('t'), t / 1000);
+        g.uniform1f(U('l'), document.documentElement.dataset.theme === 'light' ? 1 : 0);
         g.drawArrays(g.TRIANGLES, 0, 3);
         glRaf = requestAnimationFrame(f);
       };
