@@ -1,7 +1,7 @@
 import StudioPackShell from '@/components/studio-pack/StudioPackShell';
 import DarkroomTable from '@/components/studio-pack/DarkroomTable';
 import AboutContactSheet from '@/components/studio-pack/AboutContactSheet';
-import { getSiteSettings, getTeam } from '@/lib/cms';
+import { getSiteSettings } from '@/lib/cms';
 
 export async function generateMetadata() {
   const { site } = await getSiteSettings();
@@ -17,17 +17,6 @@ const STRIPS = [
   { label: 'Colour Proof', bg: 'linear-gradient(135deg,#2d1f18,#08080b)', img: '/frames/ezgif-frame-130.jpg' },
 ];
 
-const DEFAULT_TEAM_IMGS = [
-  '/assets/work/window-light-portraits.jpg',
-  '/assets/work/studio-fashion-editorial.jpg',
-  '/assets/work/chrome-and-glass.jpg',
-  '/assets/environments/hero-studio-backdrop.jpg',
-  '/frames/ezgif-frame-040.jpg',
-  '/frames/ezgif-frame-080.jpg',
-  '/frames/ezgif-frame-110.jpg',
-  '/frames/ezgif-frame-165.jpg',
-];
-
 const DEFAULT_GALLERY = [
   { label: 'Portrait session', img: '/assets/work/window-light-portraits.jpg' },
   { label: 'Editorial lookbook', img: '/assets/work/studio-fashion-editorial.jpg' },
@@ -40,7 +29,7 @@ const DEFAULT_GALLERY = [
 ];
 
 export default async function AboutPage() {
-  const [team, { studio }] = await Promise.all([getTeam(), getSiteSettings()]);
+  const { studio } = await getSiteSettings();
   const gallery = studio.aboutGallery
     ? studio.aboutGallery.map((g, i) => ({
         label: g.label || DEFAULT_GALLERY[i % DEFAULT_GALLERY.length].label,
@@ -86,24 +75,6 @@ export default async function AboutPage() {
             </div>
           ))}
         </div>
-      </section>
-
-      <section>
-        <h2 data-split="">Studio team</h2>
-        <div className="team">
-          {team.map((m, idx) => (
-            <div
-              key={`${m.name}-${idx}`}
-              className="mem"
-              data-n={`${m.name} — ${m.role}`}
-              style={{ background: 'linear-gradient(135deg,#241c14,#0b0a0e)' }}
-            >
-              <img src={m.image || DEFAULT_TEAM_IMGS[idx % DEFAULT_TEAM_IMGS.length]} alt={m.name} />
-              <span>{m.name} — {m.role}</span>
-            </div>
-          ))}
-        </div>
-        <p id="idn" />
       </section>
 
       <section>
