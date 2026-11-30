@@ -16,6 +16,12 @@ export const teamMemberType = {
       validation: (Rule) => Rule.required(),
     },
     {
+      name: 'image',
+      title: 'Portrait Image',
+      type: 'image',
+      options: { hotspot: true },
+    },
+    {
       name: 'sortOrder',
       title: 'Display Order',
       type: 'number',

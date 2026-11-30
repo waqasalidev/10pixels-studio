@@ -20,6 +20,7 @@ import {
   SITE,
   TEAM,
 } from '@/lib/content';
+import { STUDIO_PACK_PROJECTS } from '@/lib/studioPackProjects';
 
 const FETCH_OPTS = { next: { tags: ['cms'], revalidate: 3600 } };
 
@@ -75,9 +76,74 @@ export async function getTeam() {
   return data && data.length > 0 ? data : TEAM;
 }
 
+export async function getWorkProjects() {
+  const data = await safeFetch(PROJECTS_QUERY);
+  if (data && data.length > 0) {
+    return data.map((p) => [
+      p.slug,
+      p.title,
+      p.summary || '',
+      p.tag || p.services?.[0] || 'Studio',
+      p.image || '/assets/work/window-light-portraits.jpg',
+      p.gallery || [],
+      p.year || '2026',
+    ]);
+  }
+  return STUDIO_PACK_PROJECTS;
+}
+
+export async function getWorkProjectBySlug(slug) {
+  const data = await safeFetch(PROJECT_BY_SLUG_QUERY, { slug });
+  if (data) {
+    return [
+      data.slug,
+      data.title,
+      data.summary || '',
+      data.tag || data.services?.[0] || 'Studio',
+      data.image || '/assets/work/window-light-portraits.jpg',
+      data.gallery || [],
+      data.year || '2026',
+    ];
+  }
+  return STUDIO_PACK_PROJECTS.find(([s]) => s === slug) || null;
+}
+
 export async function getSiteSettings() {
   const data = await safeFetch(SITE_SETTINGS_QUERY);
-  if (!data) return { site: SITE, intro: INTRO };
+  const defaults = {
+    studioLocation: `${SITE.name} Daylight & Blackout Stage`,
+    studioHours: 'Mon – Sat · 09:00 – 19:00',
+    aboutHeadline: 'Built around light and craft.',
+    aboutYears: 14,
+    aboutValues: [
+      'Light comes first',
+      'Honest textures',
+      'Images that endure',
+      'Calm on set',
+      'Precision retouching',
+      'Print-level care',
+    ],
+    aboutBrands: [
+      'Atelier Horology',
+      'Nordic Form',
+      'Velvet Ceramics',
+      'Botanical Lab',
+      'Sculpted Eyewear',
+      'Artisan Roast',
+      'Silk & Tailoring',
+      'Acoustic Objects',
+    ],
+    aboutTestimonials: [
+      { quote: '“The lighting plan was dialled in before we even unpacked.”', author: 'Fashion Director' },
+      { quote: '“Every chrome and glass frame came back tack-sharp.”', author: 'Head of Brand' },
+      { quote: '“Calibrated monitors on set and colour-matched finals.”', author: 'Creative Producer' },
+    ],
+  };
+
+  if (!data) {
+    return { site: SITE, intro: INTRO, studio: defaults };
+  }
+
   return {
     site: {
       ...SITE,
@@ -92,6 +158,17 @@ export async function getSiteSettings() {
     intro: {
       ...INTRO,
       ...(data.introStatement && { statement: data.introStatement }),
+    },
+    studio: {
+      studioLocation: data.studioLocation || defaults.studioLocation,
+      studioHours: data.studioHours || defaults.studioHours,
+      aboutHeadline: data.aboutHeadline || defaults.aboutHeadline,
+      aboutYears: data.aboutYears ?? defaults.aboutYears,
+      aboutValues: data.aboutValues?.length ? data.aboutValues : defaults.aboutValues,
+      aboutBrands: data.aboutBrands?.length ? data.aboutBrands : defaults.aboutBrands,
+      aboutTestimonials: data.aboutTestimonials?.length ? data.aboutTestimonials : defaults.aboutTestimonials,
+      darkroomPrints: data.darkroomPrints?.filter((p) => p?.image)?.length ? data.darkroomPrints.filter((p) => p?.image) : null,
+      aboutGallery: data.aboutGallery?.filter((g) => g?.image)?.length ? data.aboutGallery.filter((g) => g?.image) : null,
     },
   };
 }

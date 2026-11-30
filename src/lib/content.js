@@ -8,7 +8,7 @@ export const SITE = {
   title: '10PIXELS — Photography Studio',
   description:
     'A photography studio built around light. Portrait, fashion, product and campaign photography, plus studio hire.',
-  email: 'hello@10pixels.studio', // PLACEHOLDER
+  email: 'info@10pixels.studio',
   currency: 'USD', // PLACEHOLDER: used for the budget ranges on the enquiry form
   headline: ['Images', 'that move', 'people.'],
   subline: 'A photography studio where light is the first thing we build.',
@@ -201,10 +201,9 @@ export const BUDGETS = ['Under 500', '500 to 1,500', '1,500 to 5,000', '5,000+',
 
 export const MENU = [
   { label: 'Home', href: '/' },
-  { label: 'Work', href: '/projects' },
+  { label: 'Work', href: '/work' },
   { label: 'Services', href: '/services' },
-  { label: 'Recognition', href: '/recognition' },
-  { label: 'About', href: '/studio' },
+  { label: 'About', href: '/about' },
   { label: 'Insights', href: '/insights' },
   { label: 'Contact', href: '/contact' },
 ];

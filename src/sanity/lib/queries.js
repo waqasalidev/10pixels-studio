@@ -54,7 +54,8 @@ export const SERVICES_QUERY = `*[_type == "service"] | order(sortOrder asc, n as
   stage,
   title,
   text,
-  deliverables
+  deliverables,
+  "image": image.asset->url
 }`;
 
 export const RECOGNITION_QUERY = `*[_type == "recognition"] | order(year desc, _createdAt desc) {
@@ -71,7 +72,8 @@ export const FAQ_QUERY = `*[_type == "faq"] | order(sortOrder asc) {
 
 export const TEAM_QUERY = `*[_type == "teamMember"] | order(sortOrder asc) {
   name,
-  role
+  role,
+  "image": image.asset->url
 }`;
 
 export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"][0] {
@@ -82,5 +84,20 @@ export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"][0] {
   currency,
   headline,
   subline,
-  introStatement
+  introStatement,
+  studioLocation,
+  studioHours,
+  aboutHeadline,
+  aboutYears,
+  aboutValues,
+  aboutBrands,
+  aboutTestimonials,
+  darkroomPrints[]{
+    title,
+    "image": image.asset->url
+  },
+  aboutGallery[]{
+    label,
+    "image": image.asset->url
+  }
 }`;

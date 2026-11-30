@@ -1,44 +1,56 @@
-import Faq from '@/components/sections/Faq';
-import { SITE } from '@/lib/content';
+import StudioPackShell from '@/components/studio-pack/StudioPackShell';
+import ContactStagePlanner from '@/components/studio-pack/ContactStagePlanner';
+import { getFaqs, getSiteSettings } from '@/lib/cms';
 
-export const metadata = { title: 'Contact — 10PIXELS' };
+export async function generateMetadata() {
+  const { site } = await getSiteSettings();
+  return { title: `Contact · ${site.name}` };
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [faqs, { site, studio }] = await Promise.all([getFaqs(), getSiteSettings()]);
+
   return (
-    <div className="nf-page">
-      <section className="nf-hero">
-        <h1 className="nf-hl">
-          <span className="l"><i style={{ '--i': 0 }}>Let’s start</i></span>
-          <span className="l"><i style={{ '--i': 1 }}>something.</i></span>
-        </h1>
-        <p className="nf-intro">
-          We collaborate with teams who value clarity, craft, and intentional lighting.
-        </p>
+    <StudioPackShell>
+      <section className="hero">
+        <canvas className="gl" />
+        <div className="vbg" />
+        <div className="lion" />
+        <h1 data-split="">Book a shoot.</h1>
       </section>
 
-      <section className="nf-wrap nf-split">
-        <div>
-          <h2>Location</h2>
-          <p className="nf-m">
-            10Pixels Studio<br />
-            360° Controlled Stage<br />
-            Available worldwide
-          </p>
-        </div>
-        <div>
-          <h2>Join us</h2>
-          <p className="nf-m">
-            We work with photographers, retouchers, and producers who care about craft. Send a short note and your portfolio.
-          </p>
-          <a className="nf-ul" href={`mailto:${SITE.email}`} style={{ marginTop: '14px' }}>
-            {SITE.email}
-          </a>
+      <ContactStagePlanner />
+
+      <section>
+        <div className="two">
+          <div>
+            <h2 data-split="">Studio</h2>
+            <p className="rv" style={{ marginTop: '2.5vh' }}>
+              {studio.studioLocation}<br />
+              {studio.studioHours}<br />
+              <a href={`mailto:${site.email}`} style={{ color: 'var(--ac)' }}>{site.email}</a>
+            </p>
+          </div>
+          <div>
+            <h2 data-split="">Crew</h2>
+            <p className="rv" style={{ marginTop: '2.5vh' }}>
+              Lighting assistants, stylists &amp; retouchers: <a href={`mailto:${site.email}`} style={{ color: 'var(--ac)' }}>{site.email}</a>
+            </p>
+          </div>
         </div>
       </section>
 
-      <div className="nf-wrap">
-        <Faq />
-      </div>
-    </div>
+      <section>
+        <h2 data-split="">Questions</h2>
+        <div style={{ marginTop: '3vh' }}>
+          {faqs.map((item) => (
+            <div key={item.q} className="faq">
+              <button type="button">{item.q}</button>
+              <div><p>{item.a}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </StudioPackShell>
   );
 }

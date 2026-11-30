@@ -19,29 +19,23 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    const inEl = (el, y) => {
+    const inEl = (el) => {
       if (!el) return false;
       const r = el.getBoundingClientRect();
-      return r.top <= 74 && r.bottom >= 20;
+      return r.top <= 74 && r.bottom >= 74;
     };
 
     const onScroll = () => {
       const y = window.scrollY;
-      const rj = document.querySelector('.rj');
-      const hero = document.getElementById('top');
-      const studio = document.getElementById('studio');
-      const overVisual =
-        pathname === '/studio' ||
-        inEl(rj, y) ||
-        inEl(hero, y) ||
-        inEl(studio, y);
+      const mainHero = pathname === '/' ? document.getElementById('top') : null;
+      const inMainHero = Boolean(mainHero && inEl(mainHero));
 
-      if (overVisual) {
+      if (inMainHero) {
         setOverHero(true);
         setScrolled(false);
       } else {
         setOverHero(false);
-        setScrolled(y > 40);
+        setScrolled(y > 0 || pathname !== '/' || Boolean(mainHero));
       }
     };
     onScroll();
@@ -55,7 +49,7 @@ export default function Header() {
 
   const cls = [
     'header',
-    scrolled && 'is-scrolled',
+    (!overHero || open) && scrolled && 'is-glass',
     overHero && !open && 'is-hero',
     open && 'is-menu-open',
   ].filter(Boolean).join(' ');

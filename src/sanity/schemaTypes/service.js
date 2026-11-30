@@ -43,6 +43,12 @@ export const serviceType = {
       of: [{ type: 'string' }],
     },
     {
+      name: 'image',
+      title: 'Service Image',
+      type: 'image',
+      options: { hotspot: true },
+    },
+    {
       name: 'sortOrder',
       title: 'Display Order',
       type: 'number',

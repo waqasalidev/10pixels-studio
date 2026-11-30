@@ -63,14 +63,14 @@ export default function StudioLighting() {
         color="#ffd7a3"
       />
 
-      {/* 4. Subtle Red/Warm Back-Panel Bounce */}
+      {/* 4. Subtle Gold/Warm Back-Panel Bounce */}
       <pointLight
         ref={galleryLightRef}
         position={[0.0, 1.9, -1.8]}
         intensity={1.4}
         distance={4.8}
         decay={2}
-        color="#ff6b4a"
+        color="#d9b27c"
       />
 
       {/* 5. Cool Rim Separation */}

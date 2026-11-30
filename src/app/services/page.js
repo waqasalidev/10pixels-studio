@@ -1,81 +1,107 @@
-import Link from 'next/link';
-import Faq from '@/components/sections/Faq';
-import { SERVICES, PROCESS } from '@/lib/content';
+import StudioPackShell from '@/components/studio-pack/StudioPackShell';
+import LightSculptor3D from '@/components/studio-pack/LightSculptor3D';
+import ServicesInteractive from '@/components/studio-pack/ServicesInteractive';
+import { getServices, getSiteSettings } from '@/lib/cms';
 
-export const metadata = { title: 'Services — 10PIXELS' };
+export async function generateMetadata() {
+  const { site } = await getSiteSettings();
+  return { title: `Services · ${site.name}` };
+}
 
-const SERVICE_IMAGES = [
+const DEFAULT_IMAGES = [
   '/assets/work/window-light-portraits.jpg',
   '/assets/work/chrome-and-glass.jpg',
   '/assets/work/studio-fashion-editorial.jpg',
-  '/frames/ezgif-frame-110.jpg',
+  '/assets/environments/hero-studio-backdrop.jpg',
+  '/frames/ezgif-frame-045.jpg',
+  '/frames/ezgif-frame-130.jpg',
 ];
 
-export default function ServicesPage() {
+const DEFAULT_BGS = [
+  'linear-gradient(135deg,#2a1e12,#0c0a0e)',
+  'linear-gradient(135deg,#1d2430,#090b10)',
+  'linear-gradient(135deg,#262017,#0a0a0d)',
+  'linear-gradient(135deg,#332414,#09080c)',
+  'linear-gradient(135deg,#211b29,#09090d)',
+  'linear-gradient(135deg,#2d1f18,#08080b)',
+];
+
+export default async function ServicesPage() {
+  const cmsServices = await getServices();
+  const blocks = cmsServices.map((s, idx) => ({
+    title: s.title,
+    items: s.deliverables?.length ? s.deliverables : [s.text],
+    bg: DEFAULT_BGS[idx % DEFAULT_BGS.length],
+    img: s.image || DEFAULT_IMAGES[idx % DEFAULT_IMAGES.length],
+  }));
+
   return (
-    <div className="nf-page">
-      <section className="nf-hero">
-        <h1 className="nf-hl">
-          <span className="l"><i style={{ '--i': 0 }}>Area of</i></span>
-          <span className="l"><i style={{ '--i': 1 }}>expertise</i></span>
-        </h1>
-        <p className="nf-intro">
-          Focused disciplines where lighting, art direction, and post-production work as one.
-        </p>
+    <StudioPackShell>
+      <section className="hero">
+        <canvas className="gl" />
+        <div className="blob" />
+        <h1 data-split="">Studio services</h1>
       </section>
 
-      <section className="nf-wrap nf-exp">
-        <ul className="nf-sidel">
-          {SERVICES.map((s, idx) => (
-            <li key={s.slug}>
-              <a href={`#s${idx}`}>{s.title}</a>
-            </li>
-          ))}
-        </ul>
+      <LightSculptor3D />
+
+      <div className="sw"><span>Portrait — Fashion —</span></div>
+      <div className="sw"><span>Still Life — Campaigns —</span></div>
+
+      <div className="mq">
         <div>
-          <Link className="pill" href="/projects">View our projects</Link>
+          Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦{' '}
         </div>
-      </section>
-
-      {SERVICES.map((s, idx) => (
-        <article key={s.slug} className="nf-sv" id={`s${idx}`}>
-          <div className="nf-art">
-            <img src={SERVICE_IMAGES[idx % SERVICE_IMAGES.length]} alt={s.title} />
-          </div>
-          <div>
-            <p className="nf-m">{s.stage} · {s.n}</p>
-            <h2>{s.title}</h2>
-            <p>{s.text}</p>
-            <h3>Core deliverables</h3>
-            <ul>
-              {s.deliverables.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-            <div style={{ marginTop: '28px' }}>
-              <Link className="nf-ul" href={`/services/${s.slug}`}>Explore {s.title} →</Link>
-            </div>
-          </div>
-        </article>
-      ))}
-
-      <section className="nf-wrap">
-        <h2>How we work</h2>
-        <p className="nf-m">One repeatable method, used on every engagement.</p>
-        <div className="nf-steps">
-          {PROCESS.map((p) => (
-            <div key={p.n}>
-              <b>Step {p.n}</b>
-              <h3>{p.title}</h3>
-              <p className="nf-m">{p.detail || p.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <div className="nf-wrap">
-        <Faq />
       </div>
-    </div>
+
+      <ServicesInteractive blocks={blocks} />
+
+      <section style={{ background: 'var(--bg)', position: 'relative' }}>
+        <h2 data-split="">Studio equipment</h2>
+        <div className="stack">
+          <div className="rv">
+            <h3>Cameras &amp; Optics</h3>
+            <ul style={{ marginTop: '12px' }}>
+              <li>100MP Medium Format</li>
+              <li>Cinema &amp; stills</li>
+              <li>Macro &amp; tilt-shift</li>
+            </ul>
+          </div>
+          <div className="rv">
+            <h3>Lighting</h3>
+            <ul style={{ marginTop: '12px' }}>
+              <li>Profoto &amp; Broncolor</li>
+              <li>4K HDR LEDs</li>
+              <li>Octaboxes &amp; scrims</li>
+            </ul>
+          </div>
+          <div className="rv">
+            <h3>Stage</h3>
+            <ul style={{ marginTop: '12px' }}>
+              <li>Cyclorama stage</li>
+              <li>Capture One tethering</li>
+              <li>EIZO monitors</li>
+            </ul>
+          </div>
+          <div className="rv">
+            <h3>Finishing</h3>
+            <ul style={{ marginTop: '12px' }}>
+              <li>16-bit grading</li>
+              <li>Print proofing</li>
+              <li>Same-day selects</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-split="">How a shoot works</h2>
+        <div className="steps">
+          <div className="val rv"><p>01</p><h3>Brief &amp; Light Plan</h3></div>
+          <div className="val rv"><p>02</p><h3>Shoot &amp; Tether</h3></div>
+          <div className="val rv"><p>03</p><h3>Grade &amp; Deliver</h3></div>
+        </div>
+      </section>
+    </StudioPackShell>
   );
 }

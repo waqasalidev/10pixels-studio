@@ -30,8 +30,8 @@ export default async function HomePage() {
   return (
     <>
       <LogoBlast />
-      <ProjectsOrbit title="Selected work" projects={orbitProjects} />
       <Intro />
+      <ProjectsOrbit title="Selected work" projects={orbitProjects} />
       <WorksSection title="Our works" works={worksList} allHref="/projects" />
       <ProcessScroll />
       <ServicesSection title="Our services" services={services} />

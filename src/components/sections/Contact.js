@@ -1,10 +1,12 @@
 import Link from 'next/link';
-import { SITE } from '@/lib/content';
+import { MENU } from '@/lib/content';
+import { getSiteSettings } from '@/lib/cms';
 import Marquee from '@/components/ui/Marquee';
 import EnquiryForm from './EnquiryForm';
 import Newsletter from './Newsletter';
 
-export default function Contact() {
+export default async function Contact() {
+  const { site, studio } = await getSiteSettings();
   return (
     <footer id="contact" className="contact">
       <Marquee />
@@ -17,20 +19,74 @@ export default function Contact() {
           <Newsletter />
           <div>
             <span className="label">Studio</span>
-            <p>{SITE.email}</p>
+            <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
             <p className="label">10Pixels Studio · By appointment</p>
           </div>
         </aside>
       </div>
 
-      <div className="contact__legal label">
-        <span className="contact__brand">
-          <img src="/10pixels Favicon.png" alt="" className="contact__mark" aria-hidden="true" />
-          © {new Date().getFullYear()} {SITE.name}
-        </span>
-        <Link href="/privacy-policy">Privacy</Link>
-        <Link href="/careers">Careers</Link>
-        <span>Serving clients worldwide</span>
+      {/* Full Website Footer */}
+      <div className="studio-footer">
+        <div className="studio-footer__grid">
+          <div className="studio-footer__brand">
+            <Link href="/" aria-label={site.name}>
+              <img src="/10pixels logo.png" alt={site.name} className="studio-footer__logo" />
+            </Link>
+            <p className="studio-footer__desc">
+              {site.description}
+            </p>
+            <a href={`mailto:${site.email}`} className="studio-footer__mail">
+              {site.email} ↗
+            </a>
+          </div>
+
+          <nav className="studio-footer__col" aria-label="Footer navigation">
+            <span className="label">Navigate</span>
+            <ul>
+              {MENU.map((m) => (
+                <li key={m.href}>
+                  <Link href={m.href}>{m.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="studio-footer__col">
+            <span className="label">Services</span>
+            <ul>
+              <li><Link href="/services">Portrait &amp; Editorial</Link></li>
+              <li><Link href="/services">Product &amp; Still Life</Link></li>
+              <li><Link href="/services">Commercial Campaigns</Link></li>
+              <li><Link href="/services">Daylight &amp; Blackout Stage</Link></li>
+              <li><Link href="/contact">Book a Stage</Link></li>
+            </ul>
+          </div>
+
+          <div className="studio-footer__col">
+            <span className="label">Studio &amp; Connect</span>
+            <ul>
+              <li><span>{studio.studioHours}</span></li>
+              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><Link href="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link href="/careers">Join the Crew</Link></li>
+              <li><a href="#">Back to top ↑</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="studio-footer__giant" aria-hidden="true">
+          <span>{site.name}</span>
+        </div>
+
+        <div className="contact__legal label">
+          <span className="contact__brand">
+            <img src="/10pixels Favicon.png" alt="" className="contact__mark" aria-hidden="true" />
+            © {new Date().getFullYear()} {site.name}
+          </span>
+          <Link href="/privacy-policy">Privacy</Link>
+          <Link href="/careers">Careers</Link>
+          <span>Serving clients worldwide</span>
+        </div>
       </div>
     </footer>
   );

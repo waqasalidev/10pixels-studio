@@ -171,8 +171,8 @@ export default function StudioScene() {
       <group name="studio-wall-panels">
         <WallPanel
           position={[-1.45, 2.02, -2.55]}
-          href="/recognition"
-          title="Recognition"
+          href="/work"
+          title="Work"
           topColor="#2b2112"
           midColor="#6c5222"
           botColor="#9a7732"
@@ -180,12 +180,12 @@ export default function StudioScene() {
         />
         <WallPanel
           position={[0.0, 2.02, -2.55]}
-          href="/studio"
+          href="/about"
           title="About"
-          topColor="#260805"
-          midColor="#c82314"
-          botColor="#ff5328"
-          badge="red"
+          topColor="#241b10"
+          midColor="#9b783c"
+          botColor="#d9b27c"
+          badge="gold"
         />
         <WallPanel
           position={[1.45, 2.02, -2.55]}
