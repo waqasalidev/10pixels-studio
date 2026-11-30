@@ -24,9 +24,8 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
       </head>
       <body>
-        <Shell>
+        <Shell footer={<Contact />}>
           <main>{children}</main>
-          <Contact />
         </Shell>
       </body>
     </html>
