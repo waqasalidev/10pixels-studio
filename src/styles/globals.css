@@ -552,7 +552,9 @@ html.has-cursor .cursor-wrap.is-down .cursor__circle {
 }
 
 html[data-theme="light"] .loader__logo,
-html[data-theme="light"] .contact__mark {
+html[data-theme="light"] .contact__mark,
+html[data-theme="light"] .studio-footer__logo,
+html[data-theme="light"] .studio-footer__giant-img {
   filter: invert(1) hue-rotate(180deg);
 }
 
