@@ -2006,8 +2006,10 @@ html[data-theme="light"] .sp-root .sp-loupe__img {
   background: #eae7e0;
 }
 
-html[data-theme="light"] .sp-root .sp-filter {
-  background: rgba(255, 255, 255, 0.85);
+html[data-theme="light"] .sp-root .sp-filter:not(.is-on) {
+  background: rgba(255, 255, 255, 0.9);
+  color: #121110;
+  border-color: rgba(18, 17, 16, 0.18);
 }
 
 html[data-theme="light"] .sp-root .sp-filter.is-on,
@@ -2016,7 +2018,26 @@ html[data-theme="light"] .sp-root .sp-strobe-btn,
 html[data-theme="light"] .sp-root .tabs button.on,
 html[data-theme="light"] .sp-root .btn:hover,
 html[data-theme="light"] .sp-root .tabs button:hover {
-  color: #ffffff;
+  background: var(--ac);
+  border-color: rgba(18, 17, 16, 0.28);
+  color: #121110;
+}
+
+html[data-theme="light"] .sp-root .sp-sculptor__readout span,
+html[data-theme="light"] .sp-root .sp-index__title,
+html[data-theme="light"] .sp-root .sp-print__meta strong,
+html[data-theme="light"] .sp-root .sp-blueprint__item strong {
+  color: #121110;
+}
+
+html[data-theme="light"] .sp-root .eyebrow,
+html[data-theme="light"] .sp-root .val__num,
+html[data-theme="light"] .sp-root .sp-blueprint__item span,
+html[data-theme="light"] .sp-root .sp-print__meta span,
+html[data-theme="light"] .sp-root .sp-index__num,
+html[data-theme="light"] .sp-root .sp-index__tag,
+html[data-theme="light"] .sp-root .sp-index__arrow {
+  color: #8f6729;
 }
 
 html[data-theme="light"] .sp-root .fld select option {

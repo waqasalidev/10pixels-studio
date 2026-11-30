@@ -6,7 +6,7 @@ const LIGHT_MODES = [
   { id: 'gold', label: 'Gold 3800K', accent: '#d9b27c', tint: 'rgba(217, 178, 124, 0.24)' },
   { id: 'daylight', label: 'Daylight 5600K', accent: '#a8d1ff', tint: 'rgba(168, 209, 255, 0.22)' },
   { id: 'tungsten', label: 'Tungsten 3200K', accent: '#ff9b54', tint: 'rgba(255, 155, 84, 0.24)' },
-  { id: 'noir', label: 'Noir', accent: '#f3efe8', tint: 'rgba(243, 239, 232, 0.16)' },
+  { id: 'noir', label: 'Noir', accent: '#c5bfb4', tint: 'rgba(18, 17, 16, 0.28)' },
 ];
 
 export default function ServicesInteractive({ blocks }) {
