@@ -2108,3 +2108,152 @@ html[data-theme="light"] .sp-root .mem span,
 html[data-theme="light"] .sp-root .tile span {
   color: #f7f5f0;
 }
+
+
+/* ---------- Trionn-Inspired Alternating Work Showcase ---------- */
+.sp-root .trionn-hero__words {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-root .trionn-hero .sw {
+  font-size: clamp(2.4rem, 7.5vw, 6.8rem);
+  opacity: 0.45;
+}
+
+.sp-root .trionn-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 9vh, 110px);
+}
+
+.sp-root .trionn-row {
+  display: grid;
+  grid-template-columns: 1.32fr 0.92fr;
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 64px);
+}
+
+.sp-root .trionn-row--flip .trionn-media {
+  order: 2;
+}
+
+.sp-root .trionn-row--flip .trionn-info {
+  order: 1;
+}
+
+.sp-root .trionn-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--g, #141312);
+  border: 1px solid var(--ln);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+  will-change: transform;
+}
+
+.sp-root .trionn-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sp-root .trionn-media:hover img {
+  transform: scale(1.05);
+}
+
+.sp-root .trionn-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: var(--ac);
+  color: #090908;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.sp-root .trionn-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.sp-root .trionn-meta {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ac);
+}
+
+.sp-root .trionn-title {
+  font-size: clamp(2.1rem, 4.4vw, 4.2rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.sp-root .trionn-title a {
+  transition: color 0.3s ease;
+}
+
+.sp-root .trionn-title a:hover {
+  color: var(--ac);
+}
+
+.sp-root .trionn-desc {
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 42ch;
+}
+
+.sp-root .trionn-cta {
+  margin-top: 6px;
+}
+
+html[data-theme="light"] .sp-root .trionn-media {
+  box-shadow: 0 24px 54px rgba(18, 17, 16, 0.12);
+}
+
+html[data-theme="light"] .sp-root .trionn-meta {
+  color: #8f6729;
+}
+
+html[data-theme="light"] .sp-root .trionn-pill {
+  color: #121110;
+}
+
+@media (max-width: 860px) {
+  .sp-root .trionn-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .sp-root .trionn-row--flip .trionn-media,
+  .sp-root .trionn-row--flip .trionn-info {
+    order: initial;
+  }
+
+  .sp-root .trionn-pill {
+    display: none;
+  }
+}

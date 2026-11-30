@@ -19,21 +19,24 @@ export default async function WorkPage() {
 
   return (
     <StudioPackShell>
-      <section className="hero">
+      <section className="hero trionn-hero">
         <canvas className="gl" />
         <div className="blob" />
-        <h1 data-split="">Our work</h1>
+        <div className="trionn-hero__words">
+          <div className="sw" style={{ padding: 0 }}><span>SELECTED — ARCHIVE —</span></div>
+          <h1 data-split="">Our work</h1>
+        </div>
       </section>
 
-      <RawVsFinalStage shots={stageShots} />
+      <WorkFilterGrid projects={projects} />
 
       <div className="mq">
         <div>
-          Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦{' '}
+          Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦{' '}
         </div>
       </div>
 
-      <WorkFilterGrid projects={projects} />
+      <RawVsFinalStage shots={stageShots} />
     </StudioPackShell>
   );
 }
