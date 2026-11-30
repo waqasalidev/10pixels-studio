@@ -546,8 +546,14 @@ html.has-cursor *::after {
     max-width: 0;
   }
   to {
-    max-width: 96px;
+    max-width: 112px;
   }
+}
+
+.header__logo-wordmark {
+  display: block;
+  height: 15px;
+  width: auto;
 }
 
 @keyframes logo-caret {

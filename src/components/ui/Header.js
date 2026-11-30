@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import MenuOverlay from './MenuOverlay';
+import PixelsWordmark from './PixelsWordmark';
 import { SITE } from '@/lib/content';
 import { openBooking } from '@/lib/ui';
 
@@ -66,7 +67,9 @@ export default function Header() {
           <img src="/10pixels logo.png" alt={SITE.name} className="header__logo-img" />
           <span className="header__logo-reveal" aria-hidden="true">
             <img src="/10pixels Favicon.png" alt="" className="header__logo-fav" />
-            <span className="header__logo-type">Pixels</span>
+            <span className="header__logo-type">
+              <PixelsWordmark className="header__logo-wordmark" />
+            </span>
           </span>
         </Link>
         <div className="header__right">
