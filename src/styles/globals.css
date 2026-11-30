@@ -218,6 +218,11 @@ a:hover .arrow-diag {
   color: #090908;
 }
 
+html[data-theme="light"] .pill:hover,
+html[data-theme="light"] .header .pill--ghost:hover {
+  color: #ffffff;
+}
+
 .pill--ghost {
   background: transparent;
   color: var(--fg);

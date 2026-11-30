@@ -2000,8 +2000,28 @@ html[data-theme="light"] .sp-root .sp-filter {
 
 html[data-theme="light"] .sp-root .sp-filter.is-on,
 html[data-theme="light"] .sp-root .sp-view-btn.is-on,
-html[data-theme="light"] .sp-root .sp-strobe-btn {
+html[data-theme="light"] .sp-root .sp-strobe-btn,
+html[data-theme="light"] .sp-root .tabs button.on,
+html[data-theme="light"] .sp-root .btn:hover,
+html[data-theme="light"] .sp-root .tabs button:hover {
   color: #ffffff;
+}
+
+html[data-theme="light"] .sp-root .fld select option {
+  background: #ffffff;
+  color: #121110;
+}
+
+html[data-theme="light"] .sp-root .sp-loupe__box {
+  background: #ffffff;
+  border-color: rgba(18, 17, 16, 0.16);
+}
+
+html[data-theme="light"] .sp-root .sp-loupe__top,
+html[data-theme="light"] .sp-root .sp-loupe__foot,
+html[data-theme="light"] .sp-root .sp-loupe__top button,
+html[data-theme="light"] .sp-root .sp-loupe__nav button {
+  color: #121110;
 }
 
 html[data-theme="light"] .sp-root .sp-light-bar {
