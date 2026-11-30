@@ -33,6 +33,7 @@ export default function LogoBlast({ className = '' }) {
   const flash = useRef(null);
   const count = useRef(null);
   const hud = useRef(null);
+  const wordmark = useRef(null);
 
   useEffect(() => {
     const c = canvas.current;
@@ -43,10 +44,16 @@ export default function LogoBlast({ className = '' }) {
       w: 0, h: 0, cx: 0, cy: 0, size: 0, px: -9999, py: -9999, over: false,
       holding: false, charge: 0, shock: null, blasts: 0, last: 0, tick: 0, visible: true,
       dpr: 0, level: 0, lowRes: false, ema: 16, active: 0, lastDrop: 0, running: false, idle: 0,
-      pctShown: -1, holdShown: false, rect: null, rb: 0,
+      pctShown: -1, holdShown: false, wordShown: false, rect: null, rb: 0,
       gold: GOLD_FALLBACK, goldSampled: false, goldCss: '', goldRgb: '',
     };
     let field = null, img = null, raf = 0, alive = true, bmp = null, bmpDirty = true;
+
+    const setWordShown = (show) => {
+      if (st.wordShown === show) return;
+      st.wordShown = show;
+      wordmark.current?.classList.toggle('is-on', show);
+    };
 
     const setGold = (rgb) => {
       st.gold = rgb;
@@ -157,6 +164,9 @@ export default function LogoBlast({ className = '' }) {
       st.cx = st.w / 2;
       st.cy = oy + size / 2;
       st.size = size;
+      if (wordmark.current) {
+        wordmark.current.style.top = `${Math.round(st.cy + size * 0.54)}px`;
+      }
       bmpDirty = true;
       draw();
     };
@@ -269,6 +279,7 @@ export default function LogoBlast({ className = '' }) {
       if (st.holding) {
         st.charge = Math.min(1, st.charge + dt / 1.25);
         st.tick += dt;
+        setWordShown(false);
         if (st.tick > 0.12) { st.tick = 0; audio.tick?.(260 + st.charge * 900, 0.03); }
       } else {
         st.charge = Math.max(0, st.charge - dt * 3);
@@ -316,6 +327,7 @@ export default function LogoBlast({ className = '' }) {
           applyDpr(wantDpr());
           draw();
         }
+        if (st.blasts > 0) setWordShown(true);
         cancelAnimationFrame(raf);
         st.running = false;
         st.active = 0;
@@ -324,6 +336,7 @@ export default function LogoBlast({ className = '' }) {
 
     const fire = () => {
       if (!field || st.charge < 0.25) return;
+      setWordShown(false);
       const power = 0.55 + st.charge * 0.95;
       blastField(field, st.cx, st.cy, power);
       st.shock = { t0: field.time };
@@ -405,6 +418,7 @@ export default function LogoBlast({ className = '' }) {
         aria-label="Interactive 10PIXELS logo. Hold to blast it apart, touch the pixels to push them."
       />
       <div ref={flash} className="lb__flash" aria-hidden="true" />
+      <div ref={wordmark} className="lb__wordmark" aria-hidden="true" data-no-blast>PIXELS</div>
 
       <div className="lb__top">
         <span className="lb__tag" data-blast>✦ Interactive Studio</span>
