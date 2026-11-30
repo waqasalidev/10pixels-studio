@@ -89,7 +89,7 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
       const r = el.getBoundingClientRect();
       const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
       const p = clamp(-r.top / scrollable, 0, 1);
-      return smooth(clamp((p - 0.38) / 0.44, 0, 1));
+      return smooth(clamp((p - 0.34) / 0.44, 0, 1));
     };
 
     const paint = () => {
