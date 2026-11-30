@@ -17,7 +17,7 @@ const DEMO = ['Aurora Bank', 'Northwind', 'Kaito Studio', 'Pulse Fitness', 'Lume
     src: '',
   }));
 
-export default function WorksSection({ works = DEMO, title = 'Our works', allHref = '/projects', className = '' }) {
+export default function WorksSection({ works = DEMO, title = 'Our works', allHref = '/projects', allLabel = 'All work ↗', className = '' }) {
   const wrap = useRef(null);
   const pv = useRef(null);
 
@@ -78,7 +78,7 @@ export default function WorksSection({ works = DEMO, title = 'Our works', allHre
     <section ref={wrap} id="work" className={`ws ${className}`} aria-label={title}>
       <header className="ws__head">
         <h2 className="ws__title">{title}<sup>({String(works.length).padStart(2, '0')})</sup></h2>
-        <Link className="ws__all" href={allHref}>All work ↗</Link>
+        <Link className="ws__all" href={allHref}>{allLabel}</Link>
       </header>
       <ul className="ws__list">
         {works.map((w, i) => (
