@@ -227,17 +227,13 @@ export default function LogoBlast({ className = '' }) {
       }
 
       if (st.charge > 0.01) {
-        const r = st.size * 0.6;
-        g.lineWidth = 2;
-        g.strokeStyle = 'rgba(243,239,232,0.18)';
-        g.beginPath();
-        g.arc(st.cx, st.cy, r, 0, Math.PI * 2);
-        g.stroke();
-        g.strokeStyle = st.goldCss;
-        g.lineWidth = 3;
-        g.beginPath();
-        g.arc(st.cx, st.cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * st.charge);
-        g.stroke();
+        const r = st.size * (0.45 + st.charge * 0.35);
+        const gr = g.createRadialGradient(st.cx, st.cy, 0, st.cx, st.cy, r);
+        gr.addColorStop(0, `rgba(${st.goldRgb},${0.22 * st.charge})`);
+        gr.addColorStop(0.6, `rgba(${st.goldRgb},${0.08 * st.charge})`);
+        gr.addColorStop(1, `rgba(${st.goldRgb},0)`);
+        g.fillStyle = gr;
+        g.fillRect(st.cx - r, st.cy - r, r * 2, r * 2);
       }
 
       if (st.shock) {

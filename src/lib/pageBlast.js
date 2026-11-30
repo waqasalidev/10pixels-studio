@@ -49,7 +49,14 @@ export function blastPage(o = {}) {
     if (r.width * r.height > 0.55 * vw * vh) continue;
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.display === 'none' || cs.opacity === '0') continue;
-    vis.push({ el, cx: r.left + r.width / 2, cy: r.top + r.height / 2, inline: cs.display === 'inline' });
+    vis.push({
+      el,
+      cx: r.left + r.width / 2,
+      cy: r.top + r.height / 2,
+      w: r.width,
+      h: r.height,
+      inline: cs.display === 'inline',
+    });
   }
   const set = new Set(vis.map((v) => v.el));
   let picked = vis.filter((v) => { for (let p = v.el.parentElement; p; p = p.parentElement) if (set.has(p)) return false; return true; });
@@ -58,20 +65,31 @@ export function blastPage(o = {}) {
   const root = document.documentElement;
   root.classList.add('lb-blasting');
   running++;
-  const far = Math.max(vw, vh) * 0.6;
+  const margin = 16;
   const done = [];
+  const clampRange = (val, min, maxVal) => Math.max(min, Math.min(maxVal, val));
+
   for (const v of picked) {
     const dist = Math.hypot(v.cx - x, v.cy - y);
-    const ang = Math.atan2(v.cy - y, v.cx - x) + (Math.random() - 0.5) * 1.1;
-    const mag = power * (0.75 + 0.5 * Math.min(1, dist / far)) * (170 + Math.random() * 380);
-    const dx = Math.cos(ang) * mag, dy = Math.sin(ang) * mag;
-    const rot = (Math.random() - 0.5) * 2 * (25 + Math.random() * 35) * power;
-    const sc = 0.8 + Math.random() * 0.5;
+    // Scatter sideways away from blast center and drop downward like gravity, staying inside viewport
+    const dirX = v.cx >= x ? 1 : -1;
+    const rawDx = dirX * (40 + Math.random() * 140) * power + (Math.random() - 0.5) * 80;
+    const rawDy = (70 + Math.random() * 180) * power * (v.cy < vh * 0.72 ? 1 : -0.45);
+
+    const minDx = margin + v.w / 2 - v.cx;
+    const maxDx = vw - margin - v.w / 2 - v.cx;
+    const minDy = margin + v.h / 2 - v.cy;
+    const maxDy = vh - margin - v.h / 2 - v.cy;
+
+    const dx = clampRange(rawDx, Math.min(minDx, 0), Math.max(maxDx, 0));
+    const dy = clampRange(rawDy, Math.min(minDy, 0), Math.max(maxDy, 0));
+    const rot = (Math.random() - 0.5) * 2 * (14 + Math.random() * 24) * power;
+    const sc = 0.88 + Math.random() * 0.16;
     const T = (a, b, c, d) => `translate3d(${a.toFixed(1)}px,${b.toFixed(1)}px,0) rotate(${c.toFixed(1)}deg) scale(${d.toFixed(3)})`;
     const frames = [
-      { transform: T(0, 0, 0, 1), offset: 0, easing: 'cubic-bezier(.08,.82,.17,1)' },
-      { transform: T(dx, dy, rot, sc), offset: 0.22, easing: 'ease-in-out' },
-      { transform: T(dx * 1.12, dy * 1.12 + 26, rot * 1.12, sc), offset: 0.52, easing: 'cubic-bezier(.5,0,.25,1.2)' },
+      { transform: T(0, 0, 0, 1), offset: 0, easing: 'cubic-bezier(.16,.88,.3,1)' },
+      { transform: T(dx, dy, rot, sc), offset: 0.28, easing: 'ease-out' },
+      { transform: T(dx * 0.96, clampRange(dy + 14, Math.min(minDy, 0), Math.max(maxDy, 0)), rot * 1.05, sc), offset: 0.58, easing: 'cubic-bezier(.45,0,.2,1.15)' },
       { transform: T(0, 0, 0, 1), offset: 1 },
     ];
 
