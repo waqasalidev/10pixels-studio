@@ -29,9 +29,7 @@ const LEVELS = [
 export default function LogoBlast({ className = '' }) {
   const wrap = useRef(null);
   const canvas = useRef(null);
-  const pct = useRef(null);
   const flash = useRef(null);
-  const count = useRef(null);
   const hud = useRef(null);
   const wordmark = useRef(null);
 
@@ -44,7 +42,7 @@ export default function LogoBlast({ className = '' }) {
       w: 0, h: 0, cx: 0, cy: 0, size: 0, px: -9999, py: -9999, over: false,
       holding: false, charge: 0, shock: null, blasts: 0, last: 0, tick: 0, visible: true,
       dpr: 0, level: 0, lowRes: false, ema: 16, active: 0, lastDrop: 0, running: false, idle: 0,
-      pctShown: -1, holdShown: false, wordShown: false, rect: null, rb: 0,
+      holdShown: false, wordShown: false, rect: null, rb: 0,
       gold: GOLD_FALLBACK, goldSampled: false, goldCss: '', goldRgb: '',
     };
     let field = null, img = null, raf = 0, alive = true, bmp = null, bmpDirty = true;
@@ -302,11 +300,6 @@ export default function LogoBlast({ className = '' }) {
       });
       draw();
 
-      const p = st.holding ? Math.round(st.charge * 100) : -1;
-      if (p !== st.pctShown && pct.current) {
-        st.pctShown = p;
-        pct.current.textContent = p < 0 ? '' : `${p}%`;
-      }
       if (st.holding !== st.holdShown) {
         st.holdShown = st.holding;
         hud.current?.classList.toggle('is-hold', st.holding);
@@ -345,7 +338,6 @@ export default function LogoBlast({ className = '' }) {
       blastField(field, st.cx, st.cy, power);
       st.shock = { t0: field.time };
       st.blasts += 1;
-      if (count.current) count.current.textContent = String(st.blasts).padStart(2, '0');
       if (audio.blast) audio.blast(power); else audio.glass?.();
       flash.current?.animate([{ opacity: 0.5 }, { opacity: 0 }], { duration: 750, easing: 'ease-out' });
       const r = c.getBoundingClientRect();
@@ -441,11 +433,6 @@ export default function LogoBlast({ className = '' }) {
         </svg>
       </div>
 
-      <div className="lb__top">
-        <span className="lb__tag" data-blast>✦ Interactive Studio</span>
-        <span className="lb__count label" data-blast>Blasts <b ref={count}>00</b></span>
-      </div>
-
       <div className="lb__content">
         <div className="lb__copy">
           <h1 className="lb__title" data-blast>
@@ -472,7 +459,7 @@ export default function LogoBlast({ className = '' }) {
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor" />
           </svg>
-          blast <b ref={pct} className="lb__pct" />
+          blast
         </span>
         <span className="t-hand lb__dare" data-blast>Dare to touch the pixels.</span>
       </div>
