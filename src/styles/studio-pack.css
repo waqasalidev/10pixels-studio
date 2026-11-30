@@ -1987,6 +1987,18 @@ html[data-theme="light"] .sp-root {
   --surface: #ffffff;
 }
 
+html[data-theme="light"] .sp-root .hero {
+  --fg: #121110;
+  --mut: rgba(18, 17, 16, 0.62);
+  --ln: rgba(18, 17, 16, 0.14);
+  color: #121110;
+}
+
+html[data-theme="light"] .sp-root .hero h1,
+html[data-theme="light"] .sp-root .hero p {
+  color: #121110;
+}
+
 html[data-theme="light"] .sp-root .thumb,
 html[data-theme="light"] .sp-root .pj,
 html[data-theme="light"] .sp-root .sp-pass-view,
