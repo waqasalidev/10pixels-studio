@@ -302,6 +302,10 @@ export default function StudioPackShell({ children }) {
     if (sw.length) {
       const sc = () => {
         sw.forEach((e, i) => {
+          if (e.closest('.trionn-hero')) {
+            e.style.transform = `translateX(${(window.scrollY * 0.22).toFixed(1)}px)`;
+            return;
+          }
           const r = e.parentElement.getBoundingClientRect();
           e.style.transform = `translateX(${(r.top - window.innerHeight / 2) * (i % 2 ? -0.6 : 0.6)}px)`;
         });

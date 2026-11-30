@@ -925,13 +925,13 @@
 
   .sp-root .hs {
     height: auto;
-    padding: 48px 0;
+    padding: 36px var(--pad, 20px);
   }
 
   .sp-root .hs-pin {
     position: static;
     height: auto;
-    overflow-x: auto;
+    overflow: visible;
   }
 
   .sp-root .tile:nth-child(even) {
@@ -2119,8 +2119,10 @@ html[data-theme="light"] .sp-root .tile span {
 }
 
 .sp-root .trionn-hero .sw {
-  font-size: clamp(2.4rem, 7.5vw, 6.8rem);
-  opacity: 0.45;
+  font-size: clamp(1.35rem, 3.8vw, 3.5rem);
+  opacity: 0.55;
+  white-space: normal;
+  overflow: visible;
 }
 
 .sp-root .trionn-list {
@@ -2281,4 +2283,141 @@ html[data-theme="light"] .sp-root .trionn-pill {
 .sp-root .trionn-deliverables li:hover {
   border-color: var(--ac);
   color: var(--fg);
+}
+
+
+/* ---------- Comprehensive Mobile Responsive Polish (<= 640px) ---------- */
+@media (max-width: 640px) {
+  .sp-root section {
+    padding: 36px 18px;
+  }
+
+  .sp-root .hero {
+    padding: 88px 18px 24px;
+    gap: 12px;
+  }
+
+  .sp-root h1 {
+    font-size: clamp(2.15rem, 9.5vw, 3.1rem);
+  }
+
+  .sp-root h2 {
+    font-size: clamp(1.65rem, 7vw, 2.3rem);
+  }
+
+  .sp-root .trionn-hero .sw {
+    font-size: clamp(1rem, 4.4vw, 1.4rem);
+  }
+
+  .sp-root .trionn-list {
+    gap: 42px;
+  }
+
+  .sp-root .trionn-media {
+    border-radius: 14px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .sp-root .trionn-title {
+    font-size: clamp(1.55rem, 6.8vw, 2.1rem);
+  }
+
+  .sp-root .sp-work-bar {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .sp-root .sp-filters {
+    gap: 8px;
+  }
+
+  .sp-root .sp-filter {
+    padding: 8px 13px;
+    font-size: 10px;
+  }
+
+  .sp-root .sp-stage,
+  .sp-root .sp-sculptor__stage {
+    height: 290px;
+    border-radius: 12px;
+  }
+
+  .sp-root .sp-stage__reticle {
+    display: none;
+  }
+
+  .sp-root .sp-iris {
+    width: 48px;
+    height: 48px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .sp-root .sp-table {
+    height: 360px;
+    border-radius: 12px;
+  }
+
+  .sp-root .sp-print {
+    width: 136px;
+    padding: 7px 7px 10px;
+  }
+
+  .sp-root .sp-print__meta strong {
+    font-size: 0.75rem;
+  }
+
+  .sp-root .strips {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    height: auto;
+    min-height: 0;
+    gap: 8px;
+  }
+
+  .sp-root .strip {
+    aspect-ratio: 4 / 3;
+    flex: none;
+  }
+
+  .sp-root .strip span {
+    opacity: 1;
+    font-size: 0.95rem;
+  }
+
+  .sp-root .mem {
+    flex: 0 0 175px;
+    transform: none !important;
+  }
+
+  .sp-root .stack {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .sp-root .hs-track {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .sp-root .tile {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+
+  .sp-root .sp-pass-view {
+    max-height: 300px;
+  }
+
+  .sp-root .sp-loupe__top,
+  .sp-root .sp-loupe__foot {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    font-size: 10px;
+  }
+
+  .sp-root .faq button {
+    font-size: 1.05rem;
+    padding: 20px 0;
+  }
 }
