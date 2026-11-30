@@ -4309,7 +4309,7 @@ html:not([data-loading]) .w {
   }
 }
 
-/* ---------- Logo Blast Hero (Trionn-style collective responsive) ---------- */
+/* ---------- Logo Blast Hero v2 (Gold accent + Page scatter + Trionn responsive) ---------- */
 .lb {
   position: relative;
   height: 100svh;
@@ -4318,6 +4318,8 @@ html:not([data-loading]) .w {
   background: #07070a;
   color: #f3efe8;
   --muted: rgba(243, 239, 232, 0.62);
+  --lb-gold: #d9b27c;
+  --lb-gold-rgb: 217, 178, 124;
 }
 
 .lb__canvas {
@@ -4332,7 +4334,7 @@ html:not([data-loading]) .w {
 }
 
 .lb__canvas:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--accent);
+  box-shadow: inset 0 0 0 2px var(--lb-gold);
 }
 
 .lb__flash {
@@ -4340,7 +4342,8 @@ html:not([data-loading]) .w {
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.95), rgba(230, 50, 31, 0.55) 40%, transparent 70%);
+  background: radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.95), rgba(var(--lb-gold-rgb), 0.55) 40%, transparent 70%);
+  will-change: opacity;
 }
 
 .lb__top {
@@ -4436,12 +4439,12 @@ html:not([data-loading]) .w {
 }
 
 .lb__hold svg {
-  color: var(--accent);
+  color: var(--lb-gold);
   transition: transform 0.3s;
 }
 
 .lb__hud.is-hold .lb__hold {
-  color: var(--accent);
+  color: var(--lb-gold);
 }
 
 .lb__hud.is-hold .lb__hold svg {
@@ -4518,4 +4521,8 @@ html:not([data-loading]) .w {
   .lb__flash {
     display: none;
   }
+}
+
+html.lb-blasting {
+  overflow-x: hidden;
 }

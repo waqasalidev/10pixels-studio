@@ -14,6 +14,7 @@ export function createField(pts) {
     vx: new Float32Array(n), vy: new Float32Array(n),
     heat: new Float32Array(n), delay: new Float32Array(n), seed: new Float32Array(n),
     col: new Uint8Array(n), size: new Float32Array(n),
+    mov: new Uint32Array(n), nMov: 0,
   };
   for (let i = 0; i < n; i++) {
     const p = pts[i];
@@ -52,6 +53,8 @@ export function stepField(f, dt, o) {
   const compress = 1 - 0.08 * charge;
   const jit = charge * 3.2;
   const K = 22, DAMP = 8, RETURN = 1.7;
+  const jitter = jit > 0;
+  let m = 0;
 
   for (let i = 0; i < f.n; i++) {
     let g = 1;
@@ -59,8 +62,8 @@ export function stepField(f, dt, o) {
       g = clamp((f.time - f.tb - f.delay[i]) / RETURN, 0, 1);
       g = g * g * (3 - 2 * g);
     }
-    const hxE = cx + (f.hx[i] - cx) * compress + (jit ? (Math.random() - 0.5) * jit : 0);
-    const hyE = cy + (f.hy[i] - cy) * compress + (jit ? (Math.random() - 0.5) * jit : 0);
+    const hxE = cx + (f.hx[i] - cx) * compress + (jitter ? (Math.random() - 0.5) * jit : 0);
+    const hyE = cy + (f.hy[i] - cy) * compress + (jitter ? (Math.random() - 0.5) * jit : 0);
     const kk = 0.4 + K * g;
     const damp = DAMP * (0.22 + 0.78 * g);
 
@@ -86,6 +89,9 @@ export function stepField(f, dt, o) {
 
     const floor = charge * (0.35 + 0.65 * f.seed[i]) * 0.95;
     f.heat[i] = Math.max(floor, f.heat[i] - dt * 1.5);
+
+    if (f.heat[i] > 0.01 || Math.abs(f.x[i] - f.hx[i]) + Math.abs(f.y[i] - f.hy[i]) > 0.25 || Math.abs(vx) + Math.abs(vy) > 1.5) f.mov[m++] = i;
   }
+  f.nMov = m;
   if (f.tb >= 0 && f.time - f.tb > 3.2) f.tb = -1;
 }
