@@ -1,7 +1,11 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '@/styles/studio-pack.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Isolated runtime for the uploaded Studio pack pages (/work, /services, /about, /contact).
@@ -363,6 +367,110 @@ export default function StudioPackShell({ children }) {
       el.addEventListener('pointermove', mv, { passive: true });
       cleanups.push(() => el.removeEventListener('pointermove', mv));
     });
+
+    // Trionn-grade GSAP + ScrollTrigger choreography across sub-pages
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      const ctx = gsap.context(() => {
+        // 1. Hero scroll-out parallax depth
+        const heroEl = $('.hero');
+        const heroH1 = $('.hero h1');
+        const heroBlob = $('.hero .blob');
+        if (heroEl && heroH1) {
+          gsap.to(heroH1, {
+            y: -48,
+            opacity: 0.25,
+            ease: 'none',
+            scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: 1 },
+          });
+        }
+        if (heroEl && heroBlob) {
+          gsap.to(heroBlob, {
+            y: 90,
+            scale: 1.25,
+            ease: 'none',
+            scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: 1.2 },
+          });
+        }
+
+        // 2. Continuous lens-depth image parallax scrub inside frames
+        $$('.thumb b img, .pj img, .svc .img img').forEach((img) => {
+          gsap.fromTo(
+            img,
+            { yPercent: -6, scale: 1.12 },
+            {
+              yPercent: 6,
+              scale: 1.02,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: img.closest('.thumb, .pj, .svc') || img,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.1,
+              },
+            }
+          );
+        });
+
+        // 3. Staggered 3D perspective reveal on cards, values, equipment, FAQs, blueprints & insights
+        $$('.val, .stack > div, .faq, .sp-blueprint__item, .sp-insight-row').forEach((el, idx) => {
+          gsap.fromTo(
+            el,
+            { y: 36, opacity: 0, rotateX: 8, transformPerspective: 900 },
+            {
+              y: 0,
+              opacity: 1,
+              rotateX: 0,
+              duration: 0.85,
+              delay: (idx % 3) * 0.06,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+            }
+          );
+        });
+
+        // 4. Trionn-style alternating slide & aperture ring spin on /services
+        $$('.svc').forEach((row) => {
+          const textCol = row.firstElementChild;
+          const imgCol = $('.img', row);
+          const ring = $('.ring', row);
+          if (textCol) {
+            gsap.fromTo(
+              textCol,
+              { x: -36, opacity: 0 },
+              {
+                x: 0,
+                opacity: 1,
+                duration: 0.9,
+                ease: 'power3.out',
+                scrollTrigger: { trigger: row, start: 'top 84%', once: true },
+              }
+            );
+          }
+          if (imgCol) {
+            gsap.fromTo(
+              imgCol,
+              { scale: 0.9, opacity: 0 },
+              {
+                scale: 1,
+                opacity: 1,
+                duration: 0.95,
+                ease: 'power3.out',
+                scrollTrigger: { trigger: row, start: 'top 84%', once: true },
+              }
+            );
+          }
+          if (ring) {
+            gsap.to(ring, {
+              rotation: 180,
+              ease: 'none',
+              scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: 1 },
+            });
+          }
+        });
+      }, root);
+      cleanups.push(() => ctx.revert());
+    }
 
     return () => {
       cleanups.forEach((fn) => fn());

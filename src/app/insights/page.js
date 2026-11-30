@@ -1,35 +1,30 @@
-import Link from 'next/link';
-import { getInsights } from '@/lib/cms';
+import StudioPackShell from '@/components/studio-pack/StudioPackShell';
+import InsightsInteractive from '@/components/studio-pack/InsightsInteractive';
+import { getInsights, getSiteSettings } from '@/lib/cms';
 
-export const metadata = { title: 'Insights — 10PIXELS' };
+export async function generateMetadata() {
+  const { site } = await getSiteSettings();
+  return { title: `Insights · ${site.name}` };
+}
 
 export default async function InsightsPage() {
   const insights = await getInsights();
+
   return (
-    <div className="nf-page">
-      <section className="nf-hero">
-        <h1 className="nf-hl">
-          <span className="l"><i style={{ '--i': 0 }}>What we’re</i></span>
-          <span className="l"><i style={{ '--i': 1 }}>learning.</i></span>
-        </h1>
-        <p className="nf-intro">
-          Notes on lighting, production, and running studio shoots well.
-        </p>
+    <StudioPackShell>
+      <section className="hero">
+        <canvas className="gl" />
+        <div className="blob" />
+        <h1 data-split="">Studio notes &amp; insights.</h1>
       </section>
 
-      <section className="nf-wrap">
-        <ul className="nf-posts">
-          {insights.map((a) => (
-            <li key={a.slug}>
-              <Link href={`/insights/${a.slug}`} data-cursor="Read">
-                <h2>{a.title}</h2>
-                <span className="nf-m">{a.tag}</span>
-                <em className="nf-m">{a.read} read</em>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+      <div className="mq">
+        <div>
+          Light ✦ Craft ✦ Field Notes ✦ Light ✦ Craft ✦ Field Notes ✦ Light ✦ Craft ✦ Field Notes ✦ Light ✦ Craft ✦ Field Notes ✦{' '}
+        </div>
+      </div>
+
+      <InsightsInteractive insights={insights} />
+    </StudioPackShell>
   );
 }
