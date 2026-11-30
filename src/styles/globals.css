@@ -4554,18 +4554,24 @@ html.lb-blasting {
   transform: translateX(-50%) translateY(0) scale(1);
 }
 
-/* ---------- Projects Orbit 3D Ring ---------- */
+/* ---------- Projects Orbit 3D Ring -> 3x2 Showcase Grid ---------- */
 .po {
   position: relative;
-  height: 100svh;
-  min-height: 600px;
-  overflow: hidden;
+  height: 220vh;
   background: #07070a;
   color: #f3efe8;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
   --gold: var(--lb-gold, #d9b27c);
+}
+
+.po__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 580px;
+  overflow: hidden;
 }
 
 .po.is-drag {
