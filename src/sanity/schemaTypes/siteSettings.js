@@ -6,7 +6,7 @@ export const siteSettingsType = {
     { name: 'general', title: 'General & SEO', default: true },
     { name: 'homepage', title: 'Homepage' },
     { name: 'about', title: 'About Page' },
-    { name: 'contact', title: 'Contact & Stage' },
+    { name: 'contact', title: 'Contact & Studio' },
   ],
   fields: [
     {
@@ -37,13 +37,6 @@ export const siteSettingsType = {
       group: 'general',
     },
     {
-      name: 'currency',
-      title: 'Budget Currency',
-      type: 'string',
-      initialValue: 'USD',
-      group: 'general',
-    },
-    {
       name: 'headline',
       title: 'Hero Headline Lines',
       type: 'array',
@@ -67,7 +60,7 @@ export const siteSettingsType = {
       name: 'aboutHeadline',
       title: 'About Page Headline',
       type: 'string',
-      initialValue: 'Built around light and craft.',
+      initialValue: 'Built for brands, motion and craft.',
       group: 'about',
     },
     {
@@ -93,7 +86,7 @@ export const siteSettingsType = {
     },
     {
       name: 'aboutTestimonials',
-      title: 'Client Quotes (Words from set)',
+      title: 'Client Quotes (Words from clients)',
       type: 'array',
       group: 'about',
       of: [
@@ -107,8 +100,30 @@ export const siteSettingsType = {
       ],
     },
     {
+      name: 'founderImage',
+      title: 'Founder Photo (Optional)',
+      type: 'image',
+      options: { hotspot: true },
+      description: 'Upload founder portrait here. Falls back to 10PIXELS mark until uploaded.',
+      group: 'about',
+    },
+    {
+      name: 'founderHeadline',
+      title: 'Founder Section Headline',
+      type: 'string',
+      initialValue: 'Built to unite strategy, design & production.',
+      group: 'about',
+    },
+    {
+      name: 'founderBio',
+      title: 'Founder Bio',
+      type: 'text',
+      rows: 4,
+      group: 'about',
+    },
+    {
       name: 'darkroomPrints',
-      title: 'Darkroom Proof Table Prints',
+      title: 'Showcase Table Prints',
       type: 'array',
       group: 'about',
       of: [
@@ -123,7 +138,7 @@ export const siteSettingsType = {
     },
     {
       name: 'aboutGallery',
-      title: 'Behind the Lens Contact Sheet',
+      title: 'Studio Contact Sheet',
       type: 'array',
       group: 'about',
       of: [
@@ -138,9 +153,9 @@ export const siteSettingsType = {
     },
     {
       name: 'studioLocation',
-      title: 'Studio Stage Location',
+      title: 'Studio Location',
       type: 'string',
-      initialValue: '10PIXELS Daylight & Blackout Stage',
+      initialValue: '10PIXELS Creative & Production Studio',
       group: 'contact',
     },
     {

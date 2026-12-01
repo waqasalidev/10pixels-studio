@@ -92,6 +92,9 @@ export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"][0] {
   aboutValues,
   aboutBrands,
   aboutTestimonials,
+  "founderImage": founderImage.asset->url,
+  founderHeadline,
+  founderBio,
   darkroomPrints[]{
     title,
     "image": image.asset->url

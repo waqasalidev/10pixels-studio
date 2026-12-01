@@ -20,7 +20,7 @@ export const projectType = {
       name: 'tag',
       title: 'Primary Category Tag',
       type: 'string',
-      description: 'e.g. Portrait, Fashion, Product, Campaign, Film, Still life',
+      description: 'e.g. Branding, Motion, Film, Photography, Digital, Content',
       validation: (Rule) => Rule.required(),
     },
     {
@@ -67,13 +67,23 @@ export const projectType = {
       name: 'role',
       title: 'Studio Role',
       type: 'string',
-      description: 'e.g. Photography, lighting, retouch',
+      description: 'e.g. Brand strategy, motion design, production',
     },
     {
       name: 'services',
       title: 'Services',
       type: 'array',
       of: [{ type: 'string' }],
+      options: {
+        list: [
+          { title: 'Brand Identity & Strategy', value: 'Brand Identity & Strategy' },
+          { title: 'Motion Design & Animation', value: 'Motion Design & Animation' },
+          { title: 'Film & Video Production', value: 'Film & Video Production' },
+          { title: 'Photography & Studio Production', value: 'Photography & Studio Production' },
+          { title: 'Digital & Graphic Design', value: 'Digital & Graphic Design' },
+          { title: 'Content Creation & Editing', value: 'Content Creation & Editing' },
+        ],
+      },
     },
     {
       name: 'summary',

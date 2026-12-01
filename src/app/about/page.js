@@ -79,21 +79,31 @@ export default async function AboutPage() {
 
       <section>
         <div className="founder rv">
-          <div className="founder__media">
-            <img src="/10pixels Favicon.png" alt="10PIXELS Founder" className="founder__img" />
+          <div className={`founder__media${studio.founderImage ? ' is-photo' : ''}`}>
+            <img
+              src={studio.founderImage || '/10pixels Favicon.png'}
+              alt="10PIXELS Founder"
+              className="founder__img"
+            />
             <span className="founder__badge">Founder · 10PIXELS</span>
           </div>
           <div className="founder__body">
             <span className="founder__kicker">Meet the founder</span>
-            <h2 data-split="">Built to unite strategy, design &amp; production.</h2>
-            <p>
-              10PIXELS was founded with a simple idea: brands shouldn&apos;t have to split their vision across
-              separate agencies for identity, motion, film, photography, digital design, and content editing.
-            </p>
-            <p>
-              Every project is guided from first strategy session to final frame under one creative direction —
-              keeping the craft sharp, consistent, and built for modern launches.
-            </p>
+            <h2 data-split="">{studio.founderHeadline || 'Built to unite strategy, design & production.'}</h2>
+            {studio.founderBio ? (
+              <p>{studio.founderBio}</p>
+            ) : (
+              <>
+                <p>
+                  10PIXELS was founded with a simple idea: brands shouldn&apos;t have to split their vision across
+                  separate agencies for identity, motion, film, photography, digital design, and content editing.
+                </p>
+                <p>
+                  Every project is guided from first strategy session to final frame under one creative direction —
+                  keeping the craft sharp, consistent, and built for modern launches.
+                </p>
+              </>
+            )}
           </div>
         </div>
       </section>

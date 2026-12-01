@@ -7,7 +7,7 @@ export const serviceType = {
       name: 'n',
       title: 'Number',
       type: 'string',
-      description: 'e.g. 01, 02, 03, 04',
+      description: 'e.g. 01, 02, 03, 04, 05, 06',
       validation: (Rule) => Rule.required(),
     },
     {
@@ -27,7 +27,7 @@ export const serviceType = {
       name: 'stage',
       title: 'Stage / Audience',
       type: 'string',
-      description: 'e.g. People, Products, Brands',
+      description: 'e.g. Brands, Motion, Film, Studio, Digital, Content',
     },
     {
       name: 'text',
