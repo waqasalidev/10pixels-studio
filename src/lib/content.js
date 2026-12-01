@@ -5,25 +5,25 @@
  */
 export const SITE = {
   name: '10PIXELS',
-  title: '10PIXELS — Photography Studio',
+  title: '10PIXELS — Creative & Production Studio',
   description:
-    'A photography studio built around light. Portrait, fashion, product and campaign photography, plus studio hire.',
+    'A full-service creative and production studio. Brand identity & strategy, motion design, film & video production, photography, digital design, and content editing.',
   email: 'info@10pixels.studio',
-  currency: 'USD', // PLACEHOLDER: used for the budget ranges on the enquiry form
-  headline: ['Images', 'that move', 'people.'],
-  subline: 'A photography studio where light is the first thing we build.',
-  endCaption: 'Step inside the studio',
-  ticker: ['Portrait', 'Fashion & editorial', 'Product & still life', 'Campaigns', 'Studio hire'],
+  currency: 'USD',
+  headline: ['Visuals', 'that move', 'brands.'],
+  subline: 'Brand identity, motion, film, photography, digital design, and content under one roof.',
+  endCaption: 'Inside 10PIXELS Studio',
+  ticker: ['Brand Identity', 'Motion Design', 'Film & Video', 'Photography', 'Digital Design', 'Content Editing'],
 };
 
 export const INTRO = {
   statement:
-    'We are a photography studio built around light. Portraits, products and campaigns, shot on a stage we control and finished with the care you would give a print.',
+    'We are a full-service creative and production studio. Brand strategy, motion design, film, photography, digital design, and content editing — crafted under one roof.',
   // PLACEHOLDER stats: these describe this build. Swap for real studio numbers.
   stats: [
-    { value: 360, suffix: '°', label: 'Studio panorama' },
-    { value: 7, suffix: '', label: 'Lights, props and set pieces' },
-    { value: 4, suffix: 'K', label: 'HDR lighting reference' },
+    { value: 360, suffix: '°', label: 'Creative & production pipeline' },
+    { value: 6, suffix: '', label: 'Core studio disciplines' },
+    { value: 4, suffix: 'K', label: 'Cinema & motion finishing' },
   ],
 };
 
@@ -71,52 +71,87 @@ export const PROJECTS = [
 
 export const SERVICES = [
   {
-    slug: 'portrait-and-fashion', n: '01', stage: 'People', title: 'Portrait & fashion',
-    text: 'Headshots, personal brands, lookbooks and editorials, lit for the person and not for the template.',
-    deliverables: ['Pre-shoot call and mood board', 'Studio or on-location shoot', 'Selects gallery after the shoot', 'Retouched finals, web and print ready']
+    slug: 'brand-identity-and-strategy',
+    n: '01',
+    stage: 'Brands',
+    title: 'Brand Identity & Strategy',
+    text: 'Building distinctive and memorable brands.',
+    deliverables: ['Brand Strategy', 'Logo Design', 'Brand Guidelines', 'Rebranding', 'Visual Identity Design', 'Brand Positioning'],
   },
   {
-    slug: 'product-and-still-life', n: '02', stage: 'Products', title: 'Product & still life',
-    text: 'Clean catalogue shots and expressive hero images, from a single bottle to a whole range.',
-    deliverables: ['Shot list and styling plan', 'Packshots on white or colour', 'Hero and lifestyle set-ups', 'Retouching and colour matching']
+    slug: 'motion-design-and-animation',
+    n: '02',
+    stage: 'Motion',
+    title: 'Motion Design & Animation',
+    text: 'Bringing brands and digital experiences to life.',
+    deliverables: ['Logo Animation', 'Brand Animation', 'UI Animation', '2D Animation', 'Motion Graphics', 'Kinetic Typography'],
   },
   {
-    slug: 'campaigns-and-events', n: '03', stage: 'Brands', title: 'Campaigns & events',
-    text: 'Campaign imagery, launch days and events, covered by a small crew that moves fast and stays calm.',
-    deliverables: ['Creative brief and schedule', 'Photography and optional film crew', 'Same-day previews for social', 'Full edited set and usage-ready cuts']
+    slug: 'film-and-video-production',
+    n: '03',
+    stage: 'Film',
+    title: 'Film & Video Production',
+    text: 'Visual storytelling through cinematic production.',
+    deliverables: ['Brand Films', 'Commercial Films', 'Explainer Videos', 'Promotional Videos', 'Corporate Films', 'Product Videos'],
   },
   {
-    slug: 'studio-hire', n: '04', stage: 'Brands', title: 'Studio hire',
-    text: 'Book the space by the hour or by the day, with lights, backdrops and a technician on call.',
-    deliverables: ['Cyclorama and set pieces', 'Strobes, modifiers and stands', 'Tethered shooting station', 'Optional assistant or producer']
+    slug: 'photography-and-studio-production',
+    n: '04',
+    stage: 'Studio',
+    title: 'Photography & Studio Production',
+    text: 'Creating high-quality visual content for brands.',
+    deliverables: ['Studio Photography', 'E-commerce Shoots', 'Commercial Shoots', 'Product Photography', 'Lifestyle Photography', 'Fashion Photography'],
+  },
+  {
+    slug: 'digital-and-graphic-design',
+    n: '05',
+    stage: 'Digital',
+    title: 'Digital & Graphic Design',
+    text: 'Designing visuals that communicate and connect.',
+    deliverables: ['Social Media Design', 'Advertising Creatives', 'Packaging Design', 'Print Design', 'Marketing Collateral', 'Digital Illustrations'],
+  },
+  {
+    slug: 'content-creation-and-editing',
+    n: '06',
+    stage: 'Content',
+    title: 'Content Creation & Editing',
+    text: 'Turning ideas and footage into engaging content.',
+    deliverables: ['Product Reels', 'Social Media Reels', 'Video Editing', 'Color Grading', 'Short-form Content', 'UGC Content Editing'],
   },
 ];
 
 export const PROCESS = [
   {
-    n: '01', title: 'Brief', text: 'We talk through the idea, the audience and where the images will live.',
-    detail: 'A short call and a shared mood board. By the end we agree what a great result looks like.'
+    n: '01',
+    title: 'Strategy',
+    text: 'We align on brand positioning, audience, and where every asset will live.',
+    detail: 'A focused discovery call, creative brief, and visual mood board so the direction is locked early.',
   },
   {
-    n: '02', title: 'Plan', text: 'Lighting plan, shot list, casting, styling and a clear schedule.',
-    detail: 'Every set-up is sketched before the day, so shoot time goes into making images, not deciding them.'
+    n: '02',
+    title: 'Design',
+    text: 'Identity systems, storyboards, lighting plans, and digital layouts.',
+    detail: 'Every frame, graphic system, and motion cue is designed before production day.',
   },
   {
-    n: '03', title: 'Shoot', text: 'A calm set, tethered to a screen, with you in the room if you like.',
-    detail: 'We review frames live, adjust the light together and keep moving until the brief is covered.'
+    n: '03',
+    title: 'Produce',
+    text: 'Studio photography, cinema video, and 2D/3D motion under one roof.',
+    detail: 'One cohesive crew executes shoots, sets, and animation with consistent visual craft.',
   },
   {
-    n: '04', title: 'Deliver', text: 'Selects, retouching and files, ready for web, print and social.',
-    detail: 'You choose the selects, we finish them by hand and send organised, correctly sized files.'
+    n: '04',
+    title: 'Deliver',
+    text: 'Editing, colour grading, sound finishing, and launch-ready files.',
+    detail: 'Multi-format cutdowns, print masters, and web-ready assets delivered on schedule.',
   },
 ];
 
-// PLACEHOLDER terms: confirm turnaround times and inclusions before publishing.
 export const FAQ = [
-  { q: 'How soon can we shoot?', a: 'Portrait and product sessions can often be booked within one to two weeks. Larger campaigns need a little more planning time.' },
-  { q: 'What is included in a session?', a: 'The studio, lighting, a photographer, tethered review and a selects gallery. Retouching, styling and assistants are added per project.' },
-  { q: 'Can we hire the studio without a photographer?', a: 'Yes. Studio hire includes lights, backdrops and a technician on call. Bring your own crew.' },
-  { q: 'How do we start?', a: 'Book a call or send the enquiry form. We reply with a short proposal and available dates.' },
+  { q: 'What services does 10PIXELS provide?', a: 'We cover Brand Identity & Strategy, Motion Design & Animation, Film & Video Production, Photography & Studio Production, Digital & Graphic Design, and Content Creation & Editing.' },
+  { q: 'Can we book a single service or a full campaign?', a: 'Both. You can book a standalone project like logo design or product photography, or partner with us end-to-end from brand strategy through launch content.' },
+  { q: 'How soon can we start a project?', a: 'Design, motion, and studio sessions typically kick off within one week. Larger brand and commercial film productions are scheduled around your launch timeline.' },
+  { q: 'How do we get started?', a: 'Use the enquiry form or click Book an appointment. We will review your brief and reply with next steps and timelines.' },
 ];
 
 export const RECOGNITION = [
@@ -196,7 +231,15 @@ export const ON_SET = [
   { n: '07', name: 'Typography sculpture', kind: 'Prop', note: 'Letterforms treated as objects, lit from one side.' },
 ];
 
-export const SHOOT_TYPES = ['Portrait & fashion', 'Product & still life', 'Campaigns & events', 'Studio hire', 'Other'];
+export const SHOOT_TYPES = [
+  'Brand Identity & Strategy',
+  'Motion Design & Animation',
+  'Film & Video Production',
+  'Photography & Studio Production',
+  'Digital & Graphic Design',
+  'Content Creation & Editing',
+  'Other',
+];
 export const BUDGETS = ['Under 500', '500 to 1,500', '1,500 to 5,000', '5,000+', 'Not sure yet'];
 
 export const MENU = [

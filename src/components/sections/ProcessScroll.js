@@ -37,8 +37,8 @@ export default function ProcessScroll() {
         <div className="pscroll__bar"><i ref={bar} /></div>
         <div ref={track} className="pscroll__track">
           <div className="pscroll__intro">
-            <span className="label">How a session runs</span>
-            <h2 className="h2">From idea<br />to <span className="t-slant">final frame</span>.</h2>
+            <span className="label">How we work</span>
+            <h2 className="h2">From brief<br />to <span className="t-slant">final launch</span>.</h2>
             <span className="t-hand">keep scrolling →</span>
           </div>
           {PROCESS.map((p) => (

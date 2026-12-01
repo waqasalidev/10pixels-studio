@@ -17,8 +17,8 @@ export default async function ContactPage() {
         <div className="vbg" />
         <div className="lion" />
         <div className="trionn-hero__words">
-          <div className="sw" style={{ padding: 0 }}><span>BOOKINGS — STAGE 01 —</span></div>
-          <h1 data-split="">Book a shoot.</h1>
+          <div className="sw" style={{ padding: 0 }}><span>BOOKINGS — 10PIXELS STUDIO —</span></div>
+          <h1 data-split="">Start a project.</h1>
         </div>
       </section>
 
@@ -35,9 +35,9 @@ export default async function ContactPage() {
             </p>
           </div>
           <div>
-            <h2 data-split="">Crew</h2>
+            <h2 data-split="">Team</h2>
             <p className="rv" style={{ marginTop: '2.5vh' }}>
-              Lighting assistants, stylists &amp; retouchers: <a href={`mailto:${site.email}`} style={{ color: 'var(--ac)' }}>{site.email}</a>
+              Brand strategists, motion designers, directors &amp; editors: <a href={`mailto:${site.email}`} style={{ color: 'var(--ac)' }}>{site.email}</a>
             </p>
           </div>
         </div>

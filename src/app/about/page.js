@@ -9,12 +9,12 @@ export async function generateMetadata() {
 }
 
 const STRIPS = [
-  { label: 'Window Light', bg: 'linear-gradient(135deg,#332414,#0b090d)', img: '/assets/work/window-light-portraits.jpg' },
-  { label: 'Editorial Set', bg: 'linear-gradient(135deg,#1d2430,#090b10)', img: '/assets/work/studio-fashion-editorial.jpg' },
-  { label: 'Chrome & Glass', bg: 'linear-gradient(135deg,#2a1e12,#0c0a0e)', img: '/assets/work/chrome-and-glass.jpg' },
-  { label: 'Stage 01', bg: 'linear-gradient(135deg,#262017,#0a0a0d)', img: '/assets/environments/hero-studio-backdrop.jpg' },
-  { label: 'Motion Rig', bg: 'linear-gradient(135deg,#211b29,#09090d)', img: '/frames/ezgif-frame-045.jpg' },
-  { label: 'Colour Proof', bg: 'linear-gradient(135deg,#2d1f18,#08080b)', img: '/frames/ezgif-frame-130.jpg' },
+  { label: 'Brand Identity', bg: 'linear-gradient(135deg,#332414,#0b090d)', img: '/assets/work/window-light-portraits.jpg' },
+  { label: 'Motion Design', bg: 'linear-gradient(135deg,#1d2430,#090b10)', img: '/assets/work/studio-fashion-editorial.jpg' },
+  { label: 'Film & Video', bg: 'linear-gradient(135deg,#2a1e12,#0c0a0e)', img: '/assets/work/chrome-and-glass.jpg' },
+  { label: 'Studio Production', bg: 'linear-gradient(135deg,#262017,#0a0a0d)', img: '/assets/environments/hero-studio-backdrop.jpg' },
+  { label: 'Digital Design', bg: 'linear-gradient(135deg,#211b29,#09090d)', img: '/frames/ezgif-frame-045.jpg' },
+  { label: 'Content & Edits', bg: 'linear-gradient(135deg,#2d1f18,#08080b)', img: '/frames/ezgif-frame-130.jpg' },
 ];
 
 const DEFAULT_GALLERY = [
@@ -43,17 +43,17 @@ export default async function AboutPage() {
         <canvas className="gl" />
         <div className="blob" />
         <div className="trionn-hero__words">
-          <div className="sw" style={{ padding: 0 }}><span>STUDIO — CRAFT — LIGHT —</span></div>
+          <div className="sw" style={{ padding: 0 }}><span>10PIXELS — BRAND — MOTION — FILM —</span></div>
           <h1 data-split="">{studio.aboutHeadline}</h1>
         </div>
       </section>
 
       <DarkroomTable prints={studio.darkroomPrints} />
 
-      <div className="sw"><span>14+ YEARS — BEHIND THE LENS —</span></div>
+      <div className="sw"><span>14+ YEARS — CREATIVE &amp; PRODUCTION —</span></div>
 
       <section>
-        <h2 data-split="">{studio.aboutYears}+ years behind the lens.</h2>
+        <h2 data-split="">{studio.aboutYears}+ years of visual craft.</h2>
         <div className="stat" data-count={studio.aboutYears}>0</div>
         <div className="strips">
           {STRIPS.map((s, idx) => (
@@ -78,7 +78,28 @@ export default async function AboutPage() {
       </section>
 
       <section>
-        <h2 data-split="">Words from set</h2>
+        <div className="founder rv">
+          <div className="founder__media">
+            <img src="/10pixels Favicon.png" alt="10PIXELS Founder" className="founder__img" />
+            <span className="founder__badge">Founder · 10PIXELS</span>
+          </div>
+          <div className="founder__body">
+            <span className="founder__kicker">Meet the founder</span>
+            <h2 data-split="">Built to unite strategy, design &amp; production.</h2>
+            <p>
+              10PIXELS was founded with a simple idea: brands shouldn&apos;t have to split their vision across
+              separate agencies for identity, motion, film, photography, digital design, and content editing.
+            </p>
+            <p>
+              Every project is guided from first strategy session to final frame under one creative direction —
+              keeping the craft sharp, consistent, and built for modern launches.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-split="">Words from clients</h2>
         <div className="sp-wave" aria-hidden="true">
           <i /><i /><i /><i /><i /><i /><i /><i /><i />
         </div>
@@ -109,7 +130,7 @@ export default async function AboutPage() {
       <section>
         <div className="vid rv">
           <img src="/assets/environments/hero-studio-backdrop.jpg" alt="10PIXELS Studio Stage" />
-          <h2>Light shapes the subject.</h2>
+          <h2>Every pixel moves the brand.</h2>
         </div>
       </section>
 

@@ -111,17 +111,17 @@ export async function getWorkProjectBySlug(slug) {
 export async function getSiteSettings() {
   const data = await safeFetch(SITE_SETTINGS_QUERY);
   const defaults = {
-    studioLocation: `${SITE.name} Daylight & Blackout Stage`,
+    studioLocation: `${SITE.name} Creative & Production Studio`,
     studioHours: 'Mon – Sat · 09:00 – 19:00',
-    aboutHeadline: 'Built around light and craft.',
+    aboutHeadline: 'Built for brands, motion and craft.',
     aboutYears: 14,
     aboutValues: [
-      'Light comes first',
-      'Honest textures',
-      'Images that endure',
-      'Calm on set',
-      'Precision retouching',
-      'Print-level care',
+      'Strategy first',
+      'Craft in every pixel',
+      'Motion with purpose',
+      'Cinema-grade production',
+      'Unified visual systems',
+      'Fast, clean delivery',
     ],
     aboutBrands: [
       'Atelier Horology',
@@ -134,9 +134,9 @@ export async function getSiteSettings() {
       'Acoustic Objects',
     ],
     aboutTestimonials: [
-      { quote: '“The lighting plan was dialled in before we even unpacked.”', author: 'Fashion Director' },
-      { quote: '“Every chrome and glass frame came back tack-sharp.”', author: 'Head of Brand' },
-      { quote: '“Calibrated monitors on set and colour-matched finals.”', author: 'Creative Producer' },
+      { quote: '“From brand identity to launch reels, every frame felt cohesive.”', author: 'Brand Director' },
+      { quote: '“Their motion design and studio production elevated our entire campaign.”', author: 'Head of Marketing' },
+      { quote: '“One studio handling strategy, shoots, and edits saved us weeks.”', author: 'Creative Producer' },
     ],
   };
 

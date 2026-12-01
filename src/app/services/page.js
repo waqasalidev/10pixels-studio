@@ -51,8 +51,8 @@ export default async function ServicesPage() {
 
       <ServicesInteractive blocks={blocks} />
 
-      <div className="sw"><span>Portrait — Fashion —</span></div>
-      <div className="sw"><span>Still Life — Campaigns —</span></div>
+      <div className="sw"><span>Brand Identity — Motion — Film —</span></div>
+      <div className="sw"><span>Photography — Digital — Content —</span></div>
 
       <LightSculptor3D />
 

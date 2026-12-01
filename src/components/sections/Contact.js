@@ -1,17 +1,18 @@
 import Link from 'next/link';
 import { MENU } from '@/lib/content';
-import { getSiteSettings } from '@/lib/cms';
+import { getServices, getSiteSettings } from '@/lib/cms';
 import Marquee from '@/components/ui/Marquee';
 import EnquiryForm from './EnquiryForm';
 import Newsletter from './Newsletter';
+import FooterAnimatedLogo from '@/components/ui/FooterAnimatedLogo';
 
 export default async function Contact() {
-  const { site, studio } = await getSiteSettings();
+  const [services, { site, studio }] = await Promise.all([getServices(), getSiteSettings()]);
   return (
     <footer id="contact" className="contact">
       <Marquee />
       <p className="label">Let’s work together</p>
-      <h2 className="contact__title">Step in front<br />of the <span className="t-slant">lens</span>.</h2>
+      <h2 className="contact__title">Let’s build<br />something <span className="t-slant">iconic</span>.</h2>
 
       <div className="contact__grid">
         <EnquiryForm />
@@ -54,11 +55,11 @@ export default async function Contact() {
           <div className="studio-footer__col">
             <span className="label">Services</span>
             <ul>
-              <li><Link href="/services">Portrait &amp; Editorial</Link></li>
-              <li><Link href="/services">Product &amp; Still Life</Link></li>
-              <li><Link href="/services">Commercial Campaigns</Link></li>
-              <li><Link href="/services">Daylight &amp; Blackout Stage</Link></li>
-              <li><Link href="/contact">Book a Stage</Link></li>
+              {services.slice(0, 6).map((s) => (
+                <li key={s.slug || s.title}>
+                  <Link href="/services">{s.title}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -67,16 +68,15 @@ export default async function Contact() {
             <ul>
               <li><span>{studio.studioHours}</span></li>
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><Link href="/studio">About the Studio</Link></li>
               <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-              <li><Link href="/careers">Join the Crew</Link></li>
+              <li><Link href="/careers">Careers</Link></li>
               <li><a href="#">Back to top ↑</a></li>
             </ul>
           </div>
         </div>
 
-        <div className="studio-footer__giant" aria-hidden="true">
-          <img src="/10pixels logo.png" alt="" className="studio-footer__giant-img" />
-        </div>
+        <FooterAnimatedLogo />
 
         <div className="contact__legal label">
           <span className="contact__brand">

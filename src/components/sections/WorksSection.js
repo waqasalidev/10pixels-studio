@@ -61,7 +61,21 @@ export default function WorksSection({ works = DEMO, title = 'Our works', allHre
     const enter = (i) => () => { st.on = true; box.classList.add('is-on'); imgs.forEach((m, k) => m.classList.toggle('is-on', k === i)); kick(); };
     const leave = () => { st.on = false; box.classList.remove('is-on'); };
     const list = el.querySelector('.ws__list');
-    const ls = rows.map((r, i) => { const f = enter(i); r.addEventListener('pointerenter', f); r.addEventListener('focusin', f); return f; });
+    const rowCleanups = rows.map((r, i) => {
+      const f = enter(i);
+      const textTarget = r.querySelector('.ws__name') || r;
+      const linkTarget = r.querySelector('a') || r;
+      textTarget.addEventListener('pointerenter', f);
+      textTarget.addEventListener('pointerleave', leave);
+      linkTarget.addEventListener('focusin', f);
+      linkTarget.addEventListener('focusout', leave);
+      return () => {
+        textTarget.removeEventListener('pointerenter', f);
+        textTarget.removeEventListener('pointerleave', leave);
+        linkTarget.removeEventListener('focusin', f);
+        linkTarget.removeEventListener('focusout', leave);
+      };
+    });
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerleave', leave);
     list?.addEventListener('pointerleave', leave);
@@ -71,10 +85,7 @@ export default function WorksSection({ works = DEMO, title = 'Our works', allHre
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerleave', leave);
       list?.removeEventListener('pointerleave', leave);
-      rows.forEach((r, i) => {
-        r.removeEventListener('pointerenter', ls[i]);
-        r.removeEventListener('focusin', ls[i]);
-      });
+      rowCleanups.forEach((fn) => fn());
     };
   }, [works]);
 
