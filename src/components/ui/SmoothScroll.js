@@ -13,6 +13,7 @@ export default function SmoothScroll({ children }) {
   const path = usePathname();
 
   useEffect(() => {
+    if (path?.startsWith('/admin')) return;
     ScrollTrigger.config({ ignoreMobileResize: true });
     const lenis = new Lenis({ lerp: 0.12, smoothWheel: true });
     window.__lenis = lenis;
