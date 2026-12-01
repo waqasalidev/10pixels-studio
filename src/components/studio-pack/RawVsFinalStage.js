@@ -38,7 +38,7 @@ export default function RawVsFinalStage({ shots }) {
   return (
     <section className="sp-lab">
       <div className="sp-lab__head">
-        <h2 data-split="">Light shapes the frame.</h2>
+        <h2 data-split="">Craft in every frame.</h2>
 
         <div className="sp-lab__controls">
           <div className="sp-view-toggle" role="tablist" aria-label="Interactive mode">

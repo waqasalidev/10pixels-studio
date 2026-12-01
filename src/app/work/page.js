@@ -23,7 +23,7 @@ export default async function WorkPage() {
         <canvas className="gl" />
         <div className="blob" />
         <div className="trionn-hero__words">
-          <div className="sw" style={{ padding: 0 }}><span>SELECTED — ARCHIVE —</span></div>
+          <div className="sw" style={{ padding: 0 }}><span>10PIXELS — SELECTED WORK —</span></div>
           <h1 data-split="">Our work</h1>
         </div>
       </section>
@@ -32,7 +32,7 @@ export default async function WorkPage() {
 
       <div className="mq">
         <div>
-          Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦ Light ✦ Frame ✦ Focus ✦{' '}
+          Brand ✦ Motion ✦ Film ✦ Studio ✦ Digital ✦ Content ✦ Brand ✦ Motion ✦ Film ✦ Studio ✦ Digital ✦ Content ✦{' '}
         </div>
       </div>
 

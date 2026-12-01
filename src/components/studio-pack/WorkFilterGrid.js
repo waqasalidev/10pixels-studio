@@ -8,7 +8,16 @@ import { STUDIO_PACK_PROJECTS, studioPackGrad } from '@/lib/studioPackProjects';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FILTERS = ['All', 'Portrait', 'Fashion', 'Product', 'Still Life', 'Campaign', 'Film'];
+const FILTERS = ['All', 'Branding', 'Motion', 'Film', 'Photography', 'Digital', 'Content'];
+
+const FILTER_ALIASES = {
+  branding: ['brand', 'branding', 'identity', 'strategy', 'logo'],
+  motion: ['motion', 'animation', 'kinetic'],
+  film: ['film', 'video', 'commercial', 'cinema'],
+  photography: ['photo', 'photography', 'portrait', 'fashion', 'product', 'still life', 'studio'],
+  digital: ['digital', 'graphic', 'packaging', 'print', 'social'],
+  content: ['content', 'reel', 'edit', 'ugc', 'short-form'],
+};
 
 export default function WorkFilterGrid({ projects = STUDIO_PACK_PROJECTS }) {
   const [active, setActive] = useState('All');
@@ -19,9 +28,12 @@ export default function WorkFilterGrid({ projects = STUDIO_PACK_PROJECTS }) {
 
   const filtered = useMemo(() => {
     if (active === 'All') return projects;
-    return projects.filter(([, , , tag]) =>
-      tag.toLowerCase().includes(active.toLowerCase())
-    );
+    const key = active.toLowerCase();
+    const terms = FILTER_ALIASES[key] || [key];
+    return projects.filter(([, title = '', summary = '', tag = '']) => {
+      const hay = `${tag} ${title} ${summary}`.toLowerCase();
+      return terms.some((t) => hay.includes(t));
+    });
   }, [active, projects]);
 
   useEffect(() => {
