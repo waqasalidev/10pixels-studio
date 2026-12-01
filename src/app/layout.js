@@ -11,6 +11,15 @@ export const metadata = {
     shortcut: '/10pixels Favicon.png',
     apple: '/10pixels Favicon.png',
   },
+  // Temporary indexing restriction — set index/follow to true when launching SEO.
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
 };
 export const viewport = { themeColor: '#0c0b0a', width: 'device-width', initialScale: 1 };
 
