@@ -1,69 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { SITE, SHOOT_TYPES } from '@/lib/content';
 import { openBooking } from '@/lib/ui';
-import { audio } from '@/lib/audio';
-
-function CustomSelect({ label, value, placeholder, options, onChange, error }) {
-  const [open, setOpen] = useState(false);
-  const wrap = useRef(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDoc = (e) => {
-      if (wrap.current && !wrap.current.contains(e.target)) setOpen(false);
-    };
-    const onEsc = (e) => { if (e.key === 'Escape') setOpen(false); };
-    window.addEventListener('pointerdown', onDoc);
-    window.addEventListener('keydown', onEsc);
-    return () => {
-      window.removeEventListener('pointerdown', onDoc);
-      window.removeEventListener('keydown', onEsc);
-    };
-  }, [open]);
-
-  return (
-    <div ref={wrap} className="field">
-      <span className="label">{label}</span>
-      <div className={`cselect${open ? ' is-open' : ''}`}>
-        <button
-          type="button"
-          className={`cselect__btn${value ? ' has-val' : ''}`}
-          aria-expanded={open}
-          aria-haspopup="listbox"
-          onClick={() => { setOpen((o) => !o); audio.tick(820, 0.025); }}
-        >
-          <span>{value || placeholder}</span>
-          <span className="cselect__chev" aria-hidden="true">▾</span>
-        </button>
-        {open && (
-          <ul className="cselect__menu" role="listbox" data-lenis-prevent>
-            {options.map((opt) => (
-              <li key={opt}>
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={value === opt}
-                  className={`cselect__opt${value === opt ? ' is-on' : ''}`}
-                  onClick={() => {
-                    onChange(opt);
-                    setOpen(false);
-                    audio.tick(980, 0.03);
-                  }}
-                >
-                  <span>{opt}</span>
-                  {value === opt && <span aria-hidden="true">✓</span>}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-      {error && <em>{error}</em>}
-    </div>
-  );
-}
+import CustomSelect from '@/components/ui/CustomSelect';
 
 /**
  * Enquiry form. There is no backend, so a valid form opens a pre-filled email.
@@ -158,7 +98,7 @@ export default function EnquiryForm() {
           {sending ? 'Sending…' : 'Send enquiry'} <span className="arrow-diag" aria-hidden="true">↗</span>
         </button>
         <span className="label">or</span>
-        <button className="pill pill--ghost pill--big" type="button" onClick={openBooking}>Book a 30-minute call</button>
+        <button className="pill pill--ghost pill--big" type="button" onClick={openBooking}>Book an appointment</button>
       </div>
       {sent === 'api' && (
         <p className="enq__done">We receive your message, contact you soon.</p>

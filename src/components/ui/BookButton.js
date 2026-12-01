@@ -7,7 +7,7 @@ export default function BookButton({ className = 'pill', children }) {
     <button className={className} onClick={openBooking} data-cursor="Book">
       {children || (
         <>
-          <span>Book a call</span>
+          <span>Book an appointment</span>
           <span className="arrow-diag" aria-hidden="true">↗</span>
         </>
       )}

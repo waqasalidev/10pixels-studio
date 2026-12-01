@@ -57,7 +57,7 @@ export default function MenuOverlay({ open, onClose }) {
         <ThemeSwitch />
         <a className="label" href={`mailto:${SITE.email}`}>{SITE.email}</a>
         <button className="pill" onClick={() => { onClose(); setTimeout(openBooking, 500); }}>
-          <span>Book a call</span>
+          <span>Book an appointment</span>
           <span className="arrow-diag" aria-hidden="true">↗</span>
         </button>
       </div>

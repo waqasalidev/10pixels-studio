@@ -28,13 +28,13 @@ export default async function HomePage() {
     href: `/projects/${p.slug}`,
   }));
 
-  const servicesList = services.map((s, i) => ({
+  const servicesList = services.slice(0, 4).map((s, i) => ({
     slug: s.slug || String(i),
     title: s.title,
     tag: s.stage || s.deliverables?.[0] || 'Studio',
     year: s.n || String(i + 1).padStart(2, '0'),
     src: s.image || SERVICE_IMAGES[i % SERVICE_IMAGES.length],
-    href: s.slug ? `/services/${s.slug}` : '/services',
+    href: '/contact',
   }));
 
   return (

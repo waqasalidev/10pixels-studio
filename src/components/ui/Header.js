@@ -75,7 +75,7 @@ export default function Header() {
             onClick={() => { setOpen(false); openBooking(); }}
             data-cursor="Say hi"
           >
-            <span>Book a call</span>
+            <span>Book an appointment</span>
             <span className="arrow-diag" aria-hidden="true">↗</span>
           </button>
           <button

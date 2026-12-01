@@ -43,12 +43,16 @@ export default function WorksSection({ works = DEMO, title = 'Our works', allHre
     const loop = (t) => {
       const dt = Math.min(0.05, (t - st.last) / 1000 || 0.016);
       st.last = t;
-      const k = 1 - Math.exp(-12 * dt);
+      const k = 1 - Math.exp(-10 * dt);
       const vx = (st.tx - st.x) * k;
       st.x += vx;
       st.y += (st.ty - st.y) * k;
-      const tilt = Math.max(-14, Math.min(14, vx * 0.9));
-      box.style.transform = `translate3d(${st.x + 28}px,${st.y - box.offsetHeight / 2}px,0) rotate(${tilt}deg)`;
+      const tilt = Math.max(-6, Math.min(6, vx * 0.35));
+      const maxX = Math.max(16, window.innerWidth - box.offsetWidth - 24);
+      const maxY = Math.max(16, window.innerHeight - box.offsetHeight - 16);
+      const px = Math.min(maxX, st.x + 32);
+      const py = Math.max(16, Math.min(maxY, st.y - box.offsetHeight / 2));
+      box.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${tilt.toFixed(2)}deg)`;
       if (st.on || Math.abs(vx) > 0.05) st.raf = requestAnimationFrame(loop);
       else st.raf = 0;
     };
@@ -56,19 +60,20 @@ export default function WorksSection({ works = DEMO, title = 'Our works', allHre
     const move = (e) => { st.tx = e.clientX; st.ty = e.clientY; if (!st.on) { st.x = st.tx; st.y = st.ty; } kick(); };
     const enter = (i) => () => { st.on = true; box.classList.add('is-on'); imgs.forEach((m, k) => m.classList.toggle('is-on', k === i)); kick(); };
     const leave = () => { st.on = false; box.classList.remove('is-on'); };
+    const list = el.querySelector('.ws__list');
     const ls = rows.map((r, i) => { const f = enter(i); r.addEventListener('pointerenter', f); r.addEventListener('focusin', f); return f; });
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerleave', leave);
-    rows.forEach((r) => r.addEventListener('pointerleave', leave));
+    list?.addEventListener('pointerleave', leave);
     return () => {
       io.disconnect();
       cancelAnimationFrame(st.raf);
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerleave', leave);
+      list?.removeEventListener('pointerleave', leave);
       rows.forEach((r, i) => {
         r.removeEventListener('pointerenter', ls[i]);
         r.removeEventListener('focusin', ls[i]);
-        r.removeEventListener('pointerleave', leave);
       });
     };
   }, [works]);

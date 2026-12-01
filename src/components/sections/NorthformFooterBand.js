@@ -113,7 +113,7 @@ export function InquirySection({ first = false, heading = 'Let’s build somethi
             style={{ background: 'none', border: 0, color: 'inherit', font: 'inherit', cursor: 'pointer' }}
             onClick={openBooking}
           >
-            Book a 30-minute call
+            Book an appointment
           </button>
         </div>
         {status && <p className="nf-ok full pop" role="status">{status}</p>}

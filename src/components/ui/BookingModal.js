@@ -1,42 +1,38 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { SITE } from '@/lib/content';
+import { useEffect, useState } from 'react';
+import { SITE, SHOOT_TYPES } from '@/lib/content';
 import { audio } from '@/lib/audio';
+import CustomSelect from '@/components/ui/CustomSelect';
 
-const SLOTS = Array.from({ length: 15 }, (_, i) => 10 * 60 + i * 30); // 10:00 to 17:00
-
-const fmt = (m, h24) => {
-  const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0');
-  if (h24) return `${String(h).padStart(2, '0')}:${mm}`;
-  return `${((h + 11) % 12) + 1}:${mm} ${h < 12 ? 'AM' : 'PM'}`;
-};
+const INITIAL = { name: '', email: '', service: '', otherService: '', msg: '' };
 
 /**
- * 30-minute call scheduler. There is no booking backend, so "Request this time"
- * opens a pre-filled email. Swap submit() for Cal.com / Calendly when ready.
+ * Appointment booking modal.
+ * Sends appointment enquiries via /api/enquiry with mailto fallback.
  */
 export default function BookingModal() {
   const [open, setOpen] = useState(false);
-  const [h24, setH24] = useState(false);
-  const [day, setDay] = useState(0);
-  const [slot, setSlot] = useState(null);
-  const [form, setForm] = useState({ name: '', email: '', note: '' });
+  const [form, setForm] = useState(INITIAL);
+  const [err, setErr] = useState({});
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
 
-  const days = useMemo(() => {
-    const out = [];
-    const d = new Date();
-    while (out.length < 7) {
-      d.setDate(d.getDate() + 1);
-      if (d.getDay() !== 0 && d.getDay() !== 6) out.push(new Date(d));
-    }
-    return out;
-  }, []);
+  const set = (k) => (e) => setForm((prev) => ({ ...prev, [k]: e.target.value }));
+  const setVal = (k) => (val) =>
+    setForm((prev) => ({
+      ...prev,
+      [k]: val,
+      ...(k === 'service' && val !== 'Other' ? { otherService: '' } : {}),
+    }));
 
   useEffect(() => {
-    const show = () => { setOpen(true); setSent(false); audio.whoosh(true); };
+    const show = () => {
+      setOpen(true);
+      setSent(false);
+      setErr({});
+      audio.whoosh(true);
+    };
     window.addEventListener('tp:book', show);
     return () => window.removeEventListener('tp:book', show);
   }, []);
@@ -53,13 +49,24 @@ export default function BookingModal() {
   }, [open]);
 
   if (!open) return null;
-  const valid = slot !== null && form.name.trim() && /\S+@\S+\.\S+/.test(form.email);
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!valid || sending) return;
-    const when = `${days[day].toDateString()} at ${fmt(slot, true)} (${Intl.DateTimeFormat().resolvedOptions().timeZone})`;
-    const msg = `30-minute call requested for: ${when}.${form.note.trim() ? `\n\nProject note:\n${form.note.trim()}` : ''}`;
+    if (sending) return;
+
+    const x = {};
+    if (!form.name.trim()) x.name = 'Please enter your name';
+    if (!/\S+@\S+\.\S+/.test(form.email)) x.email = 'Enter a valid email';
+    if (!form.service) x.service = 'Choose a service';
+    if (form.service === 'Other' && !form.otherService.trim()) {
+      x.otherService = 'Please describe the service you need';
+    }
+    if (!form.msg.trim()) x.msg = 'Please enter a message';
+    setErr(x);
+    if (Object.keys(x).length) return;
+
+    const chosenService =
+      form.service === 'Other' ? `Other: ${form.otherService.trim()}` : form.service;
 
     setSending(true);
     try {
@@ -69,14 +76,15 @@ export default function BookingModal() {
         body: JSON.stringify({
           name: form.name,
           email: form.email,
-          type: '30-minute call request',
-          msg,
+          type: `Appointment — ${chosenService}`,
+          msg: form.msg,
         }),
       });
       const data = await res.json();
       if (res.ok && data.delivered) {
         setSent('api');
-        setForm({ name: '', email: '', note: '' });
+        setErr({});
+        setForm(INITIAL);
         return;
       }
     } catch {
@@ -85,60 +93,108 @@ export default function BookingModal() {
       setSending(false);
     }
 
-    const body = `Hi,\n\nI'd like a 30-minute call: ${when}.\n\nName: ${form.name}\nEmail: ${form.email}\n\n${form.note}`;
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Call request: ' + form.name)}&body=${encodeURIComponent(body)}`;
+    const body = `Name: ${form.name}\nEmail: ${form.email}\nService: ${chosenService}\n\n${form.msg}`;
+    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(
+      'Appointment: ' + chosenService
+    )}&body=${encodeURIComponent(body)}`;
     setSent('mailto');
   };
 
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label="Book a call" data-lenis-prevent onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
-      <div className="modal__panel" data-lenis-prevent>
-        <button type="button" className="modal__close label" onClick={() => setOpen(false)}>Close ✕</button>
+    <div
+      className="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Book an appointment"
+      data-lenis-prevent
+      onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+    >
+      <div className="modal__panel modal__panel--appt" data-lenis-prevent>
+        <button type="button" className="modal__close label" onClick={() => setOpen(false)}>
+          Close ✕
+        </button>
         {sent ? (
           <div className="modal__done">
-            <h2 className="h2">{sent === 'api' ? 'Request sent.' : 'Almost there.'}</h2>
+            <span className="modal__kicker">Appointment</span>
+            <h2 className="h2">{sent === 'api' ? 'Request received.' : 'Almost there.'}</h2>
             <p>
               {sent === 'api'
-                ? `Your call request has been sent to ${SITE.email}. We will confirm the time shortly.`
-                : 'Your email app should have opened with the request. Send it and we will confirm the time.'}
+                ? 'We receive your message, contact you soon.'
+                : 'Your email app should have opened with the request. Send it and we will reply shortly.'}
             </p>
           </div>
         ) : (
-          <form onSubmit={submit}>
-            <h2 className="modal__title">Let’s start with your idea?</h2>
-            <p className="modal__sub">Pick a time for a 30-minute call.</p>
-
-            <div className="modal__row">
-              <div className="chips" role="tablist">
-                {days.map((d, i) => (
-                  <button type="button" key={i} className={`chip${day === i ? ' is-on' : ''}`} onClick={() => setDay(i)}>
-                    <span className="label">{d.toLocaleDateString([], { weekday: 'short' })}</span>
-                    <b>{d.getDate()}</b>
-                  </button>
-                ))}
-              </div>
-              <div className="seg">
-                <button type="button" className={!h24 ? 'is-on' : ''} onClick={() => setH24(false)}>12h</button>
-                <button type="button" className={h24 ? 'is-on' : ''} onClick={() => setH24(true)}>24h</button>
-              </div>
+          <form className="enq" onSubmit={submit} noValidate>
+            <div className="modal__head">
+              <span className="modal__kicker">10PIXELS Studio</span>
+              <h2 className="modal__title">Book an appointment</h2>
+              <p className="modal__sub">Share your project details and we will get back to you shortly.</p>
             </div>
 
-            <div className="slots">
-              {SLOTS.map((m) => (
-                <button type="button" key={m} className={`slot${slot === m ? ' is-on' : ''}`} onClick={() => setSlot(m)}>
-                  {fmt(m, h24)}
-                </button>
-              ))}
+            <div className="enq__row">
+              <label className="field">
+                <span className="label">Your name</span>
+                <input
+                  value={form.name}
+                  onChange={set('name')}
+                  placeholder="Enter your name"
+                />
+                {err.name && <em>{err.name}</em>}
+              </label>
+              <label className="field">
+                <span className="label">Email</span>
+                <input
+                  type="email"
+                  value={form.email}
+                  onChange={set('email')}
+                  placeholder="you@example.com"
+                />
+                {err.email && <em>{err.email}</em>}
+              </label>
             </div>
 
-            <div className="fields">
-              <input placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-              <input type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-              <textarea rows={3} placeholder="Tell us about the project (optional)" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
+            <div className={`enq__row${form.service !== 'Other' ? ' enq__row--single' : ''}`}>
+              <CustomSelect
+                label="Services"
+                value={form.service}
+                placeholder="Select a service"
+                options={SHOOT_TYPES}
+                onChange={setVal('service')}
+                error={err.service}
+              />
+              {form.service === 'Other' && (
+                <label className="field">
+                  <span className="label">Specify your service</span>
+                  <input
+                    value={form.otherService}
+                    onChange={set('otherService')}
+                    placeholder="Describe the service you need"
+                  />
+                  {err.otherService && <em>{err.otherService}</em>}
+                </label>
+              )}
             </div>
-            <button className="pill pill--big" disabled={!valid || sending}>
-              {sending ? 'Sending…' : 'Request this time'}
-            </button>
+
+            <label className="field">
+              <span className="label">Message</span>
+              <textarea
+                rows={3}
+                value={form.msg}
+                onChange={set('msg')}
+                placeholder="Tell us about your project, timeline, and goals."
+              />
+              {err.msg && <em>{err.msg}</em>}
+            </label>
+
+            <div className="modal__actions">
+              <button className="pill pill--big" type="submit" disabled={sending}>
+                {sending ? 'Sending…' : 'Book appointment'}{' '}
+                <span className="arrow-diag" aria-hidden="true">↗</span>
+              </button>
+              <span className="label">
+                Or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </span>
+            </div>
           </form>
         )}
       </div>
