@@ -4,7 +4,7 @@ import Intro from '@/components/sections/Intro';
 import WorksSection from '@/components/sections/WorksSection';
 import ProcessScroll from '@/components/sections/ProcessScroll';
 import NextPage from '@/components/sections/NextPage';
-import { getProjects, getServices } from '@/lib/cms';
+import { getProjects, getServices, getSiteSettings } from '@/lib/cms';
 
 const SERVICE_IMAGES = [
   '/assets/work/window-light-portraits.jpg',
@@ -14,7 +14,11 @@ const SERVICE_IMAGES = [
 ];
 
 export default async function HomePage() {
-  const [projects, services] = await Promise.all([getProjects(), getServices()]);
+  const [projects, services, { site, intro }] = await Promise.all([
+    getProjects(),
+    getServices(),
+    getSiteSettings(),
+  ]);
 
   const orbitProjects = projects.map((p) => ({
     slug: p.slug,
@@ -35,8 +39,8 @@ export default async function HomePage() {
 
   return (
     <>
-      <LogoBlast />
-      <Intro />
+      <LogoBlast headline={site.headline} subline={site.subline} />
+      <Intro statement={intro.statement} />
       <ProjectsOrbit title="Selected work" projects={orbitProjects} />
       <WorksSection title="Our services" works={servicesList} allHref="/services" allLabel="All services ↗" />
       <ProcessScroll />

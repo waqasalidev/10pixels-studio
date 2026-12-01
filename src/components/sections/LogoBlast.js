@@ -27,7 +27,7 @@ const LEVELS = [
  *  - Cached resting bitmap + opaque canvas + quality ladder + 0% CPU when idle.
  *  - On release, both the logo pixels and visible page elements scatter and re-assemble.
  */
-export default function LogoBlast({ className = '' }) {
+export default function LogoBlast({ className = '', headline = SITE.headline, subline = SITE.subline }) {
   const wrap = useRef(null);
   const canvas = useRef(null);
   const flash = useRef(null);
@@ -422,15 +422,15 @@ export default function LogoBlast({ className = '' }) {
       <div className="lb__content">
         <div className="lb__copy">
           <h1 className="lb__title" data-blast>
-            {SITE.headline.map((line, i) => (
+            {headline.map((line, i) => (
               <span key={i} className="lb__line">{line}</span>
             ))}
           </h1>
-          <p className="lb__sub" data-blast>{SITE.subline}</p>
+          <p className="lb__sub" data-blast>{subline}</p>
         </div>
 
         <div className="lb__actions">
-          <Link className="pill" href="/projects" data-blast>
+          <Link className="pill" href="/work" data-blast>
             Explore work <span className="arrow-diag" aria-hidden="true">↗</span>
           </Link>
           <button type="button" className="pill pill--ghost" onClick={openBooking} data-blast>

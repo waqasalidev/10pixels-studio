@@ -7,7 +7,7 @@ import { INTRO } from '@/lib/content';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Intro() {
+export default function Intro({ statement = INTRO.statement }) {
   const root = useRef(null);
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export default function Intro() {
     <section ref={root} className="intro">
       <span className="label">About</span>
       <p className="intro__statement">
-        {INTRO.statement.split(' ').map((w, i) => (
+        {statement.split(' ').map((w, i) => (
           <span key={i} className="intro__word">{w} </span>
         ))}
       </p>
