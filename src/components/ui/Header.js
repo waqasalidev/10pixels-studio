@@ -47,6 +47,8 @@ export default function Header() {
     };
   }, [pathname]);
 
+  if (pathname?.startsWith('/admin')) return null;
+
   const cls = [
     'header',
     (!overHero || open) && scrolled && 'is-glass',
