@@ -29,8 +29,11 @@ const DEFAULT_BGS = [
 export default async function ServicesPage() {
   const cmsServices = await getServices();
   const blocks = cmsServices.map((s, idx) => ({
+    n: s.n || String(idx + 1).padStart(2, '0'),
+    stage: s.stage || '',
     title: s.title,
-    items: s.deliverables?.length ? s.deliverables : [s.text],
+    text: s.text || '',
+    items: s.deliverables?.length ? s.deliverables : [],
     bg: DEFAULT_BGS[idx % DEFAULT_BGS.length],
     img: s.image || DEFAULT_IMAGES[idx % DEFAULT_IMAGES.length],
   }));

@@ -64,15 +64,22 @@ export default function ServicesInteractive({ blocks }) {
                 </Link>
 
                 <div className="trionn-info">
-                  <span className="trionn-meta">{String(idx + 1).padStart(2, '0')} · {mode.label}</span>
+                  <span className="trionn-meta">
+                    {s.n || String(idx + 1).padStart(2, '0')}
+                    {s.stage ? ` · ${s.stage}` : ''}
+                    {` · ${mode.label}`}
+                  </span>
                   <h2 className="trionn-title">{s.title}</h2>
-                  <ul className="trionn-deliverables">
-                    {s.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                  {s.text ? <p className="trionn-desc">{s.text}</p> : null}
+                  {s.items?.length > 0 && (
+                    <ul className="trionn-deliverables">
+                      {s.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
                   <Link href="/contact" className="btn trionn-cta">
-                    Book this unit ↗
+                    Book this service ↗
                   </Link>
                 </div>
               </article>
