@@ -22,7 +22,7 @@ import {
 } from '@/lib/content';
 import { STUDIO_PACK_PROJECTS } from '@/lib/studioPackProjects';
 
-const FETCH_OPTS = { next: { tags: ['cms'], revalidate: 3600 } };
+const FETCH_OPTS = { next: { tags: ['cms'], revalidate: 60 } };
 
 async function safeFetch(query, params = {}) {
   if (!client) return null;
