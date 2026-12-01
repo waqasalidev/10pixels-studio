@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { SITE, SHOOT_TYPES, BUDGETS } from '@/lib/content';
+import { SITE, SHOOT_TYPES } from '@/lib/content';
 import { openBooking } from '@/lib/ui';
 import { audio } from '@/lib/audio';
 
@@ -70,35 +70,42 @@ function CustomSelect({ label, value, placeholder, options, onChange, error }) {
  * Swap send() for a fetch() to your form service when you have one.
  */
 export default function EnquiryForm() {
-  const [f, setF] = useState({ name: '', email: '', type: '', budget: '', msg: '' });
+  const [f, setF] = useState({ name: '', email: '', type: '', otherService: '', msg: '' });
   const [err, setErr] = useState({});
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
-  const setVal = (k) => (val) => setF((prev) => ({ ...prev, [k]: val }));
+  const setVal = (k) => (val) => setF((prev) => ({
+    ...prev,
+    [k]: val,
+    ...(k === 'type' && val !== 'Other' ? { otherService: '' } : {}),
+  }));
 
   const send = async (e) => {
     e.preventDefault();
     const x = {};
     if (!f.name.trim()) x.name = 'Please enter your name';
     if (!/\S+@\S+\.\S+/.test(f.email)) x.email = 'Enter a valid email';
-    if (!f.type) x.type = 'Choose a type of shoot';
-    if (!f.budget) x.budget = 'Choose a budget range';
-    if (f.msg.trim().length < 20) x.msg = 'Minimum 20 characters';
+    if (!f.type) x.type = 'Choose a service';
+    if (f.type === 'Other' && !f.otherService.trim()) x.otherService = 'Please describe the service you need';
+    if (!f.msg.trim()) x.msg = 'Please enter a message';
     setErr(x);
     if (Object.keys(x).length) return;
+
+    const service = f.type === 'Other' ? `Other: ${f.otherService.trim()}` : f.type;
 
     setSending(true);
     try {
       const res = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(f),
+        body: JSON.stringify({ name: f.name, email: f.email, type: service, msg: f.msg }),
       });
       const data = await res.json();
       if (res.ok && data.delivered) {
-        setSent(true);
-        setF({ name: '', email: '', type: '', budget: '', msg: '' });
+        setSent('api');
+        setErr({});
+        setF({ name: '', email: '', type: '', otherService: '', msg: '' });
         return;
       }
     } catch {
@@ -107,9 +114,9 @@ export default function EnquiryForm() {
       setSending(false);
     }
 
-    const body = `Name: ${f.name}\nEmail: ${f.email}\nShoot: ${f.type}\nBudget (${SITE.currency}): ${f.budget}\n\n${f.msg}`;
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Enquiry: ' + f.type)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    const body = `Name: ${f.name}\nEmail: ${f.email}\nService: ${service}\n\n${f.msg}`;
+    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Enquiry: ' + service)}&body=${encodeURIComponent(body)}`;
+    setSent('mailto');
   };
 
   return (
@@ -122,23 +129,26 @@ export default function EnquiryForm() {
           <input type="email" value={f.email} onChange={set('email')} placeholder="you@example.com" />
           {err.email && <em>{err.email}</em>}</label>
       </div>
-      <div className="enq__row">
+      <div className={`enq__row${f.type !== 'Other' ? ' enq__row--single' : ''}`}>
         <CustomSelect
-          label="Type of shoot"
+          label="Services"
           value={f.type}
           placeholder="Select one"
           options={SHOOT_TYPES}
           onChange={setVal('type')}
           error={err.type}
         />
-        <CustomSelect
-          label={`Budget (${SITE.currency})`}
-          value={f.budget}
-          placeholder="Select a range"
-          options={BUDGETS}
-          onChange={setVal('budget')}
-          error={err.budget}
-        />
+        {f.type === 'Other' && (
+          <label className="field">
+            <span className="label">Specify your service</span>
+            <input
+              value={f.otherService}
+              onChange={set('otherService')}
+              placeholder="Describe the service you need"
+            />
+            {err.otherService && <em>{err.otherService}</em>}
+          </label>
+        )}
       </div>
       <label className="field"><span className="label">About the project</span>
         <textarea rows={4} value={f.msg} onChange={set('msg')} placeholder="Tell us what you want to shoot, where it will be used and when." />
@@ -150,7 +160,12 @@ export default function EnquiryForm() {
         <span className="label">or</span>
         <button className="pill pill--ghost pill--big" type="button" onClick={openBooking}>Book a 30-minute call</button>
       </div>
-      {sent && <p className="enq__done">Your email app should have opened with the enquiry. Send it and we will reply with dates.</p>}
+      {sent === 'api' && (
+        <p className="enq__done">We receive your message, contact you soon.</p>
+      )}
+      {sent === 'mailto' && (
+        <p className="enq__done">Your email app should have opened with the enquiry. Send it and we will reply with dates.</p>
+      )}
       <p className="label">Prefer email? <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
     </form>
   );

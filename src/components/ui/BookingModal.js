@@ -23,6 +23,7 @@ export default function BookingModal() {
   const [slot, setSlot] = useState(null);
   const [form, setForm] = useState({ name: '', email: '', note: '' });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
 
   const days = useMemo(() => {
     const out = [];
@@ -54,13 +55,39 @@ export default function BookingModal() {
   if (!open) return null;
   const valid = slot !== null && form.name.trim() && /\S+@\S+\.\S+/.test(form.email);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    if (!valid) return;
+    if (!valid || sending) return;
     const when = `${days[day].toDateString()} at ${fmt(slot, true)} (${Intl.DateTimeFormat().resolvedOptions().timeZone})`;
+    const msg = `30-minute call requested for: ${when}.${form.note.trim() ? `\n\nProject note:\n${form.note.trim()}` : ''}`;
+
+    setSending(true);
+    try {
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          type: '30-minute call request',
+          msg,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.delivered) {
+        setSent('api');
+        setForm({ name: '', email: '', note: '' });
+        return;
+      }
+    } catch {
+      // Fall back to mailto when email delivery is not configured
+    } finally {
+      setSending(false);
+    }
+
     const body = `Hi,\n\nI'd like a 30-minute call: ${when}.\n\nName: ${form.name}\nEmail: ${form.email}\n\n${form.note}`;
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Call request: ' + form.name)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setSent('mailto');
   };
 
   return (
@@ -69,8 +96,12 @@ export default function BookingModal() {
         <button type="button" className="modal__close label" onClick={() => setOpen(false)}>Close ✕</button>
         {sent ? (
           <div className="modal__done">
-            <h2 className="h2">Almost there.</h2>
-            <p>Your email app should have opened with the request. Send it and we will confirm the time.</p>
+            <h2 className="h2">{sent === 'api' ? 'Request sent.' : 'Almost there.'}</h2>
+            <p>
+              {sent === 'api'
+                ? `Your call request has been sent to ${SITE.email}. We will confirm the time shortly.`
+                : 'Your email app should have opened with the request. Send it and we will confirm the time.'}
+            </p>
           </div>
         ) : (
           <form onSubmit={submit}>
@@ -105,7 +136,9 @@ export default function BookingModal() {
               <input type="email" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
               <textarea rows={3} placeholder="Tell us about the project (optional)" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
             </div>
-            <button className="pill pill--big" disabled={!valid}>Request this time</button>
+            <button className="pill pill--big" disabled={!valid || sending}>
+              {sending ? 'Sending…' : 'Request this time'}
+            </button>
           </form>
         )}
       </div>

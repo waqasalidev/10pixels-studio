@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
+import nodemailer from 'nodemailer';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Contact enquiry handler.
- * Validates input server-side and forwards to Resend when RESEND_API_KEY is set.
+ * Validates input server-side and sends via Hostinger SMTP when SMTP_USER and SMTP_PASS are set.
  */
 export async function POST(request) {
   let body;
@@ -32,35 +33,44 @@ export async function POST(request) {
     );
   }
 
-  const resendKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL;
-  const fromEmail = process.env.CONTACT_FROM_EMAIL || '10PIXELS <onboarding@resend.dev>';
+  const smtpHost = process.env.SMTP_HOST || 'smtp.hostinger.com';
+  const smtpPort = Number(process.env.SMTP_PORT || 465);
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPass = process.env.SMTP_PASS;
+  const toEmail = process.env.CONTACT_TO_EMAIL || smtpUser || 'info@10pixels.studio';
+  const fromEmail = process.env.CONTACT_FROM_EMAIL || (smtpUser ? `10PIXELS <${smtpUser}>` : '10PIXELS <info@10pixels.studio>');
 
-  if (resendKey && toEmail) {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
+  if (smtpUser && smtpPass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host: smtpHost,
+        port: smtpPort,
+        secure: smtpPort === 465,
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+      });
+
+      await transporter.sendMail({
         from: fromEmail,
-        to: [toEmail],
-        reply_to: email,
+        to: toEmail,
+        replyTo: email,
         subject: `New Studio Enquiry: ${type || 'General'} — ${name}`,
         text: [
           `Name: ${name}`,
           `Email: ${email}`,
-          `Shoot Type: ${type || 'Not specified'}`,
-          `Budget: ${budget || 'Not specified'}`,
+          `Service: ${type || 'Not specified'}`,
+          ...(budget ? [`Budget: ${budget}`] : []),
           '',
           'Message:',
           msg,
         ].join('\n'),
-      }),
-    });
+      });
 
-    if (!res.ok) {
+      return NextResponse.json({ ok: true, delivered: true });
+    } catch (err) {
+      console.error('SMTP send error:', err);
       return NextResponse.json(
         { error: 'Failed to send email. Please try again later.' },
         { status: 502 }
@@ -68,5 +78,5 @@ export async function POST(request) {
     }
   }
 
-  return NextResponse.json({ ok: true, delivered: Boolean(resendKey && toEmail) });
+  return NextResponse.json({ ok: true, delivered: false });
 }

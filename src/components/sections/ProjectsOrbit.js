@@ -20,11 +20,18 @@ const DEMO = Array.from({ length: 6 }, (_, i) => ({
  *  - Phase 1: Projects enter in a clean diagonal line from the right side of the screen as you scroll.
  *  - Phase 2: All 6 projects smoothly align into a crisp 3x2 showcase grid (2x3 on mobile).
  */
-export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work', className = '' }) {
+export default function ProjectsOrbit({
+  projects = DEMO,
+  title = 'Selected work',
+  allHref = '/work',
+  allLabel = 'All works ↗',
+  className = '',
+}) {
   const wrap = useRef(null);
   const bg = useRef(null);
   const ring = useRef(null);
   const label = useRef(null);
+  const cta = useRef(null);
 
   const items = useMemo(() => {
     const list = projects?.length ? projects : DEMO;
@@ -91,6 +98,13 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
 
       if (bg.current) bg.current.style.opacity = String(1 - t);
       if (label.current) label.current.style.opacity = String(1 - t);
+      if (cta.current) {
+        const ctaP = smooth(clamp((p - 0.86) / 0.1, 0, 1));
+        cta.current.style.opacity = String(ctaP);
+        cta.current.style.transform = `translateY(${((1 - ctaP) * 14).toFixed(1)}px)`;
+        cta.current.style.pointerEvents = ctaP > 0.5 ? 'auto' : 'none';
+        cta.current.style.visibility = ctaP > 0.02 ? 'visible' : 'hidden';
+      }
 
       const arcR = Math.max(st.w * 0.68, 520);
       const stepAng = 0.44; // radians between cards along the arc
@@ -202,6 +216,13 @@ export default function ProjectsOrbit({ projects = DEMO, title = 'Selected work'
           </div>
         </div>
         <p ref={label} className="po__label label" aria-live="off" />
+        {allHref ? (
+          <div ref={cta} className="po__cta">
+            <Link className="po__all" href={allHref}>
+              {allLabel}
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );

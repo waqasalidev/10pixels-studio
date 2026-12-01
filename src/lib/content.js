@@ -196,7 +196,7 @@ export const ON_SET = [
   { n: '07', name: 'Typography sculpture', kind: 'Prop', note: 'Letterforms treated as objects, lit from one side.' },
 ];
 
-export const SHOOT_TYPES = ['Portrait', 'Fashion & editorial', 'Product & still life', 'Campaign or event', 'Studio hire', 'Something else'];
+export const SHOOT_TYPES = ['Portrait & fashion', 'Product & still life', 'Campaigns & events', 'Studio hire', 'Other'];
 export const BUDGETS = ['Under 500', '500 to 1,500', '1,500 to 5,000', '5,000+', 'Not sure yet'];
 
 export const MENU = [

@@ -41,7 +41,7 @@ export default async function HomePage() {
     <>
       <LogoBlast headline={site.headline} subline={site.subline} />
       <Intro statement={intro.statement} />
-      <ProjectsOrbit title="Selected work" projects={orbitProjects} />
+      <ProjectsOrbit title="Selected work" projects={orbitProjects} allHref="/work" allLabel="All works ↗" />
       <WorksSection title="Our services" works={servicesList} allHref="/services" allLabel="All services ↗" />
       <ProcessScroll />
       <NextPage />

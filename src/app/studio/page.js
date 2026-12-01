@@ -1,138 +1,161 @@
-import StudioSection from '@/components/sections/StudioSection';
-import { TEAM, INTRO, VALUES } from '@/lib/content';
+import Link from 'next/link';
+import StudioPackShell from '@/components/studio-pack/StudioPackShell';
+import { getSiteSettings } from '@/lib/cms';
 
-export const metadata = { title: 'About — 10PIXELS' };
+export async function generateMetadata() {
+  const { site } = await getSiteSettings();
+  return { title: `Studio · ${site.name}` };
+}
 
-const GRADIENTS = [
-  'linear-gradient(135deg,#2a3a8c,#9da8ff)',
-  'linear-gradient(135deg,#1f4d3a,#c8e6b0)',
-  'linear-gradient(135deg,#5a2a1f,#ffb08a)',
-  'linear-gradient(135deg,#3a1f5a,#d8a8ff)',
+const STUDIO_SERVICES = [
+  {
+    n: '01',
+    title: 'Brand Identity & Strategy',
+    text: 'Positioning, visual identity systems, art direction, and brand guidelines built to stand apart.',
+  },
+  {
+    n: '02',
+    title: 'Motion Design & Animation',
+    text: '2D/3D motion graphics, title sequences, product reveals, and kinetic brand systems.',
+  },
+  {
+    n: '03',
+    title: 'Film & Video Production',
+    text: 'Commercials, brand films, campaign reels, and full-crew studio or on-location shoots.',
+  },
+  {
+    n: '04',
+    title: 'Photography & Studio Production',
+    text: 'Editorial, portrait, fashion, and product still-life photography lit and captured in-house.',
+  },
+  {
+    n: '05',
+    title: 'Digital & Graphic Design',
+    text: 'Campaign key visuals, packaging, web interfaces, and print-ready design systems.',
+  },
+  {
+    n: '06',
+    title: 'Content Creation & Editing',
+    text: 'Social-first video edits, colour grading, sound finishing, and multi-format campaign cutdowns.',
+  },
 ];
 
-const EXTRA_VALUES = [
-  ...VALUES,
-  { title: 'Purposeful decisions', text: 'As an independent studio we put craft ahead of volume, even when it takes longer.' },
-  { title: 'Clarity over noise', text: 'Every light, modifier, and frame is placed for a reason — nothing decorative without purpose.' },
-  { title: 'Built to last', text: 'Images graded and retouched by hand so they hold up in print, web, and campaign.' },
+const STUDIO_PILLARS = [
+  {
+    n: '01',
+    title: 'One roof, six disciplines',
+    text: 'Strategy, design, film, photography, motion, and post-production under a single creative direction.',
+  },
+  {
+    n: '02',
+    title: 'Consistent visual craft',
+    text: 'Every frame, layout, and motion cut shares one unified look so your brand never feels fragmented.',
+  },
+  {
+    n: '03',
+    title: 'Built for modern launches',
+    text: 'From hero campaign films to fast-turnaround social edits, deliverables arrive ready for every platform.',
+  },
 ];
 
-export default function StudioPage() {
+export default async function StudioPage() {
+  const { site, studio } = await getSiteSettings();
+
   return (
-    <div className="nf-page">
-      <section className="nf-hero">
-        <h1 className="nf-hl">
-          <span className="l"><i style={{ '--i': 0 }}>We are an independent</i></span>
-          <span className="l"><i style={{ '--i': 1 }}>photography studio</i></span>
-          <span className="l"><i style={{ '--i': 2 }}>built around light.</i></span>
-        </h1>
-        <p className="nf-intro">{INTRO.statement}</p>
-      </section>
-
-      <section className="nf-wrap nf-split">
-        <p className="nf-lead">
-          We build productions around ideas. Every shoot is led by the photographers, lighting directors, and retouchers the brief actually needs.
-        </p>
-        <div>
-          <p className="nf-m">10Pixels Studio</p>
-          <p className="nf-stat">360° controlled stage.</p>
-          <p className="nf-m">
-            From portraits in window light to high-spec chrome and glass still life, we control every reflection, colour profile, and final print from one roof.
-          </p>
+    <StudioPackShell>
+      <section className="hero trionn-hero">
+        <canvas className="gl" />
+        <div className="blob" />
+        <div className="trionn-hero__words">
+          <div className="sw" style={{ padding: 0 }}><span>10PIXELS — CREATIVE &amp; PRODUCTION STUDIO —</span></div>
+          <h1 data-split="">Inside {site.name}.</h1>
         </div>
       </section>
 
-      <section className="nf-wrap">
-        <div className="nf-cnt">
-          {INTRO.stats.map((s) => (
-            <div key={s.label}>
-              <strong>{s.value}{s.suffix}</strong>
-              <span className="nf-m">{s.label}</span>
+      <div className="sw"><span>BRAND IDENTITY — MOTION — FILM — PHOTOGRAPHY — DIGITAL — CONTENT —</span></div>
+
+      <section>
+        <div className="two">
+          <div>
+            <h2 data-split="">A full-service visual studio.</h2>
+          </div>
+          <div>
+            <p className="rv">
+              {site.name} is a multidisciplinary creative studio combining brand strategy, design, film, photography,
+              motion, and post-production. We partner with brands and founders to take ideas from first brief to
+              launch-ready visuals under one roof.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-split="">What we do</h2>
+        <div className="vals">
+          {STUDIO_SERVICES.map((item) => (
+            <div key={item.n} className="val rv">
+              <span className="val__num">{item.n}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="nf-wrap">
-        <h2>Our values</h2>
-        <div className="nf-vg">
-          {EXTRA_VALUES.map((v) => (
-            <div key={v.title}>
-              <h3>{v.title}</h3>
-              <p className="nf-m">{v.text}</p>
+      <section>
+        <h2 data-split="">How a project moves</h2>
+        <div className="steps">
+          <div className="val rv">
+            <span className="val__num">01</span>
+            <h3>Strategy &amp; Direction</h3>
+            <p>Research, creative brief, mood boards, and a clear visual direction before production begins.</p>
+          </div>
+          <div className="val rv">
+            <span className="val__num">02</span>
+            <h3>Production &amp; Design</h3>
+            <p>Studio shoots, film sets, 2D/3D motion, and digital design executed by one cohesive team.</p>
+          </div>
+          <div className="val rv">
+            <span className="val__num">03</span>
+            <h3>Edit, Grade &amp; Launch</h3>
+            <p>Retouching, colour grading, sound design, and cutdowns formatted for web, print, and social.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-split="">Why {site.name}</h2>
+        <div className="vals">
+          {STUDIO_PILLARS.map((pillar) => (
+            <div key={pillar.n} className="val rv">
+              <span className="val__num">{pillar.n}</span>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="nf-wrap">
-        <h2>How we work</h2>
-        <p className="nf-m">One repeatable method, used on every shoot.</p>
-        <div className="nf-steps">
+      <section>
+        <div className="two">
           <div>
-            <b>Step 1</b>
-            <h3>Understand</h3>
-            <p className="nf-m">We listen first. Knowing your brief, audience, and usage lets us design the lighting before shoot day.</p>
+            <h2 data-split="">Start a project</h2>
+            <p className="rv" style={{ marginTop: '2.5vh' }}>
+              {studio.studioLocation}<br />
+              {studio.studioHours}<br />
+              <a href={`mailto:${site.email}`} style={{ color: 'var(--ac)' }}>{site.email}</a>
+            </p>
           </div>
-          <div>
-            <b>Step 2</b>
-            <h3>Light & shoot</h3>
-            <p className="nf-m">Every set-up is tethered live so we refine expression, styling, and highlights together on set.</p>
-          </div>
-          <div>
-            <b>Step 3</b>
-            <h3>Finish by hand</h3>
-            <p className="nf-m">Selected frames are colour-graded and retouched in-house for print, web, and campaign delivery.</p>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '14px', flexWrap: 'wrap' }}>
+            <Link href="/contact" className="btn">
+              Start a project ↗
+            </Link>
+            <Link href="/services" className="btn">
+              Explore services ↗
+            </Link>
           </div>
         </div>
       </section>
-
-      <StudioSection />
-
-      <section className="nf-wrap nf-split">
-        <div>
-          <h2>{TEAM[0].name}</h2>
-          <p className="nf-m">{TEAM[0].role}</p>
-        </div>
-        <p className="nf-lead">
-          “A great frame is never an accident. You build the room, shape the light, and wait for the moment to land.”
-        </p>
-      </section>
-
-      <section className="nf-wrap">
-        <h2>Different skills. One standard.</h2>
-        <p className="nf-m">A team defined by shared standards, not job titles.</p>
-        <ul className="nf-team">
-          {TEAM.map((m, i) => (
-            <li key={m.name}>
-              <div className="nf-av" style={{ background: GRADIENTS[i % GRADIENTS.length] }}>
-                {m.name[0]}
-              </div>
-              <h3>{m.name}</h3>
-              <span className="nf-m">{m.role}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="nf-wrap">
-        <h2>Client stories</h2>
-        <p className="nf-m">Great work comes from partnership. Here is what clients say.</p>
-        <div className="nf-qs">
-          <blockquote>
-            <p>“The 10Pixels crew handled a three-day lookbook calmly and with extraordinary attention to lighting. Every frame matched.”</p>
-            <cite>Fashion Lookbook<br /><span className="nf-m">Creative Director · London</span></cite>
-          </blockquote>
-          <blockquote>
-            <p>“Shooting chrome bottles usually takes days of retouching. Their set-up nailed the reflections straight out of camera.”</p>
-            <cite>Product Campaign<br /><span className="nf-m">Brand Founder · Dubai</span></cite>
-          </blockquote>
-          <blockquote>
-            <p>“Reliable, calm on set, and razor-sharp on colour. We book the studio before anything else on our calendar.”</p>
-            <cite>Editorial Portrait<br /><span className="nf-m">Art Director · New York</span></cite>
-          </blockquote>
-        </div>
-      </section>
-    </div>
+    </StudioPackShell>
   );
 }
