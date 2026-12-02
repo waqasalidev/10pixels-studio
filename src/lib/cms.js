@@ -22,13 +22,14 @@ import {
 } from '@/lib/content';
 import { STUDIO_PACK_PROJECTS } from '@/lib/studioPackProjects';
 
-const FETCH_OPTS = { next: { tags: ['cms'], revalidate: 60 } };
+const FETCH_OPTS = { cache: 'no-store' };
 
 async function safeFetch(query, params = {}) {
   if (!client) return null;
   try {
     return await client.fetch(query, params, FETCH_OPTS);
   } catch (err) {
+    if (err?.digest === 'DYNAMIC_SERVER_USAGE') throw err;
     console.error('[CMS fetch error]', err);
     return null;
   }
