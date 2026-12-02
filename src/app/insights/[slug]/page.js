@@ -12,6 +12,93 @@ const DEFAULT_COVERS = [
   '/assets/environments/hero-studio-backdrop.jpg',
 ];
 
+function renderSpans(block) {
+  const defs = block.markDefs || [];
+  return (block.children || []).map((child, idx) => {
+    let node = child.text || '';
+    const marks = child.marks || [];
+    for (const mark of marks) {
+      if (mark === 'strong') node = <strong key={`${idx}-s`}>{node}</strong>;
+      else if (mark === 'em') node = <em key={`${idx}-e`}>{node}</em>;
+      else if (mark === 'underline') node = <u key={`${idx}-u`}>{node}</u>;
+      else if (mark === 'code') node = <code key={`${idx}-c`}>{node}</code>;
+      else {
+        const def = defs.find((d) => d._key === mark);
+        if (def?.href) {
+          node = (
+            <a key={`${idx}-l`} href={def.href} target="_blank" rel="noreferrer">
+              {node}
+            </a>
+          );
+        }
+      }
+    }
+    return <span key={child._key || idx}>{node}</span>;
+  });
+}
+
+function renderRichBody(body = []) {
+  const out = [];
+  let listBuf = null;
+  let listType = null;
+
+  const flushList = (key) => {
+    if (!listBuf) return;
+    const Tag = listType === 'number' ? 'ol' : 'ul';
+    out.push(
+      <Tag key={`list-${key}`} className="insight-body__list rv">
+        {listBuf}
+      </Tag>
+    );
+    listBuf = null;
+    listType = null;
+  };
+
+  body.forEach((item, i) => {
+    if (typeof item === 'string') {
+      flushList(i);
+      out.push(<p key={i} className="rv">{item}</p>);
+      return;
+    }
+
+    if (item?._type === 'image' && item.url) {
+      flushList(i);
+      out.push(
+        <figure key={item._key || i} className="insight-body__fig rv">
+          <img src={item.url} alt={item.alt || ''} loading="lazy" />
+          {item.caption && <figcaption>{item.caption}</figcaption>}
+        </figure>
+      );
+      return;
+    }
+
+    if (item?._type === 'block') {
+      if (item.listItem) {
+        const nextType = item.listItem === 'number' ? 'number' : 'bullet';
+        if (listBuf && listType !== nextType) flushList(i);
+        if (!listBuf) {
+          listBuf = [];
+          listType = nextType;
+        }
+        listBuf.push(<li key={item._key || i}>{renderSpans(item)}</li>);
+        return;
+      }
+
+      flushList(i);
+      const content = renderSpans(item);
+      const key = item._key || i;
+      if (item.style === 'h2') out.push(<h2 key={key} className="rv">{content}</h2>);
+      else if (item.style === 'h3') out.push(<h3 key={key} className="rv">{content}</h3>);
+      else if (item.style === 'h4') out.push(<h4 key={key} className="rv">{content}</h4>);
+      else if (item.style === 'blockquote') out.push(<blockquote key={key} className="rv">{content}</blockquote>);
+      else out.push(<p key={key} className="rv">{content}</p>);
+    }
+  });
+
+  flushList('end');
+  return out;
+}
+
 export async function generateStaticParams() {
   const insights = await getInsights();
   return insights.map((a) => ({ slug: a.slug }));
@@ -53,12 +140,8 @@ export default async function InsightDetailPage({ params }) {
         <div className="pj pj--hero clip">
           <img src={cover} alt={article.title} />
         </div>
-        <div style={{ maxWidth: '68ch', marginTop: '5vh', display: 'grid', gap: '20px' }}>
-          {(article.body || []).map((para, i) => (
-            <p key={i} className="rv" style={{ fontSize: '1.08rem', lineHeight: 1.75 }}>
-              {para}
-            </p>
-          ))}
+        <div className="insight-body">
+          {renderRichBody(article.body || [])}
         </div>
       </section>
 

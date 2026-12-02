@@ -36,7 +36,13 @@ export const INSIGHTS_QUERY = `*[_type == "insight"] | order(publishedAt desc, _
   title,
   excerpt,
   "image": coverImage.asset->url,
-  body
+  body[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "url": asset->url
+    }
+  }
 }`;
 
 export const INSIGHT_BY_SLUG_QUERY = `*[_type == "insight" && slug.current == $slug][0] {
@@ -47,7 +53,13 @@ export const INSIGHT_BY_SLUG_QUERY = `*[_type == "insight" && slug.current == $s
   title,
   excerpt,
   "image": coverImage.asset->url,
-  body
+  body[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "url": asset->url
+    }
+  }
 }`;
 
 export const SERVICES_QUERY = `*[_type == "service"] | order(sortOrder asc, n asc) {
