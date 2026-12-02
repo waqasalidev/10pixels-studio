@@ -2734,3 +2734,21 @@ html[data-theme="light"] .sp-root .trionn-pill {
   font-size: 0.85rem;
   color: var(--mu);
 }
+
+.sp-root .faq__q-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sp-root .faq__cat {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ac);
+  border: 1px solid rgba(217, 178, 124, 0.35);
+  border-radius: 999px;
+  padding: 4px 10px;
+}

@@ -1,5 +1,6 @@
 import StudioPackShell from '@/components/studio-pack/StudioPackShell';
 import ContactStagePlanner from '@/components/studio-pack/ContactStagePlanner';
+import ContactFaqSection from '@/components/studio-pack/ContactFaqSection';
 import BookButton from '@/components/ui/BookButton';
 import { getFaqs, getProjects, getServices, getSiteSettings } from '@/lib/cms';
 
@@ -52,21 +53,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section>
-        <h2 data-split="">Frequently asked questions</h2>
-        <div style={{ marginTop: '3vh' }}>
-          {faqs.map((item) => (
-            <div key={item.q} className="faq">
-              <button type="button">
-                <span>{item.q}</span>
-              </button>
-              <div>
-                <p>{item.a}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <ContactFaqSection faqs={faqs} />
     </StudioPackShell>
   );
 }

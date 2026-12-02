@@ -223,6 +223,7 @@ export default function StudioPackShell({ children }) {
 
     // FAQ accordion
     $$('.faq').forEach((f) => {
+      if (f.dataset.managed === '1') return;
       const btn = f.firstElementChild;
       if (!btn) return;
       const onClick = () => {
