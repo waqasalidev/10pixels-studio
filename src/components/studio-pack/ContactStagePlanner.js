@@ -4,39 +4,57 @@ import { useState } from 'react';
 
 const SETUPS = [
   {
-    id: 'portrait',
-    label: 'Portrait & Editorial',
-    stage: 'Stage 01 · Cyclorama',
-    rig: '100MP · 150cm Octabox',
-    crew: 'Photographer · Tech · Stylist',
-    turnaround: '3 days graded',
+    id: 'branding',
+    label: 'Brand Identity & Strategy',
+    stage: 'Discovery · Identity · Guidelines',
+    rig: 'Logo · Typography · Brand Book',
+    crew: 'Brand Strategist · Art Director',
+    turnaround: '2 – 3 weeks launch-ready',
     img: '/assets/work/window-light-portraits.jpg',
   },
   {
-    id: 'product',
-    label: 'Product & Still Life',
-    stage: 'Stage 02 · Blackout Bay',
-    rig: 'Macro · Strip Boxes · Scrims',
+    id: 'motion',
+    label: 'Motion Design & Animation',
+    stage: 'Storyboard · Styleframes · Motion',
+    rig: '2D/3D Animation · Logo Reveal',
+    crew: 'Motion Director · Animator',
+    turnaround: '7 – 14 days final render',
+    img: '/frames/ezgif-frame-045.jpg',
+  },
+  {
+    id: 'film',
+    label: 'Film & Video Production',
+    stage: 'Treatment · Shoot · Post-Grade',
+    rig: 'Brand Film · Commercial · Reels',
+    crew: 'Director · DP · Production Crew',
+    turnaround: '1 – 2 weeks master',
+    img: '/frames/ezgif-frame-130.jpg',
+  },
+  {
+    id: 'photo',
+    label: 'Photography & Studio',
+    stage: 'Moodboard · Shoot · Retouch',
+    rig: 'Product · Editorial · E-commerce',
     crew: 'Photographer · Stylist · Retouch',
-    turnaround: '4 days graded',
+    turnaround: '5 – 7 days graded',
     img: '/assets/work/chrome-and-glass.jpg',
   },
   {
-    id: 'campaign',
-    label: 'Campaign',
-    stage: 'Full Studio',
-    rig: 'Profoto Strobes · Cinema Unit',
-    crew: 'Full Production Crew',
-    turnaround: '5 days campaign pack',
+    id: 'digital',
+    label: 'Digital & Graphic Design',
+    stage: 'Concept · Layout · Export',
+    rig: 'Packaging · Ad Creatives · Social',
+    crew: 'Graphic Designer · Art Director',
+    turnaround: '5 – 10 days source files',
     img: '/assets/work/studio-fashion-editorial.jpg',
   },
   {
-    id: 'hire',
-    label: 'Stage Hire',
-    stage: 'Cyclorama + Prep Suite',
-    rig: 'Strobe Kit · Tether Cart',
-    crew: 'Studio Manager',
-    turnaround: 'Half or Full day',
+    id: 'content',
+    label: 'Content Creation & Editing',
+    stage: 'Hook · Edit · Grade & Sound',
+    rig: 'Reels · Short-form · UGC Edits',
+    crew: 'Video Editor · Colorist',
+    turnaround: '3 – 5 days multi-format',
     img: '/assets/environments/hero-studio-backdrop.jpg',
   },
 ];
@@ -60,10 +78,10 @@ export default function ContactStagePlanner() {
   return (
     <section>
       <div className="sp-lab__head">
-        <h2 data-split="">Build your stage pass.</h2>
+        <h2 data-split="">Plan your project scope.</h2>
 
         <button type="button" className="sp-strobe-btn" onClick={fireShutter}>
-          Release Shutter ◎
+          Preview Frame ◎
         </button>
       </div>
 
@@ -105,19 +123,19 @@ export default function ContactStagePlanner() {
 
         <div className="sp-blueprint" style={{ marginTop: 0 }}>
           <div className="sp-blueprint__item">
-            <span>Stage</span>
+            <span>Workflow</span>
             <strong>{sel.stage}</strong>
           </div>
           <div className="sp-blueprint__item">
-            <span>Lighting</span>
+            <span>Deliverables</span>
             <strong>{sel.rig}</strong>
           </div>
           <div className="sp-blueprint__item">
-            <span>Crew</span>
+            <span>Team</span>
             <strong>{sel.crew}</strong>
           </div>
           <div className="sp-blueprint__item">
-            <span>Delivery</span>
+            <span>Timeline</span>
             <strong>{sel.turnaround}</strong>
           </div>
         </div>

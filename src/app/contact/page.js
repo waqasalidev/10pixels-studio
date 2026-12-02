@@ -1,5 +1,6 @@
 import StudioPackShell from '@/components/studio-pack/StudioPackShell';
 import ContactStagePlanner from '@/components/studio-pack/ContactStagePlanner';
+import BookButton from '@/components/ui/BookButton';
 import { getFaqs, getSiteSettings } from '@/lib/cms';
 
 export async function generateMetadata() {
@@ -19,6 +20,9 @@ export default async function ContactPage() {
         <div className="trionn-hero__words">
           <div className="sw" style={{ padding: 0 }}><span>BOOKINGS — 10PIXELS STUDIO —</span></div>
           <h1 data-split="">Start a project.</h1>
+          <div style={{ marginTop: '28px' }}>
+            <BookButton className="pill pill--big" />
+          </div>
         </div>
       </section>
 
