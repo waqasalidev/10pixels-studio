@@ -18,14 +18,14 @@ const STRIPS = [
 ];
 
 const DEFAULT_GALLERY = [
-  { label: 'Portrait session', img: '/assets/work/window-light-portraits.jpg' },
-  { label: 'Editorial lookbook', img: '/assets/work/studio-fashion-editorial.jpg' },
-  { label: 'Reflection test', img: '/assets/work/chrome-and-glass.jpg' },
-  { label: 'Cyclorama setup', img: '/assets/environments/hero-studio-backdrop.jpg' },
-  { label: 'Light check', img: '/frames/ezgif-frame-015.jpg' },
-  { label: 'Tethered review', img: '/frames/ezgif-frame-080.jpg' },
-  { label: 'Strobe test', img: '/frames/ezgif-frame-130.jpg' },
-  { label: 'Print proof', img: '/frames/ezgif-frame-180.jpg' },
+  { label: 'Brand identity system', img: '/assets/work/window-light-portraits.jpg' },
+  { label: 'Motion & 3D frame', img: '/frames/ezgif-frame-045.jpg' },
+  { label: 'Commercial film set', img: '/frames/ezgif-frame-130.jpg' },
+  { label: 'Studio product shoot', img: '/assets/work/chrome-and-glass.jpg' },
+  { label: 'Digital key visual', img: '/assets/work/studio-fashion-editorial.jpg' },
+  { label: 'Social launch reel', img: '/frames/ezgif-frame-015.jpg' },
+  { label: 'Packaging & print', img: '/assets/environments/hero-studio-backdrop.jpg' },
+  { label: 'Colour & post grade', img: '/frames/ezgif-frame-180.jpg' },
 ];
 
 export default async function AboutPage() {

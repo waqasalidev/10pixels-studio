@@ -21,7 +21,7 @@ export default function AboutContactSheet({ gallery }) {
   return (
     <section className="hs">
       <div className="hs-pin">
-        <h2 data-split="">Behind the lens.</h2>
+        <h2 data-split="">Inside the studio.</h2>
         <div className="hs-track">
           {gallery.map((g, idx) => (
             <button

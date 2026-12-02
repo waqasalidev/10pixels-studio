@@ -3,12 +3,12 @@
 import { useRef, useState } from 'react';
 
 const DEFAULT_PRINTS = [
-  { id: '01', title: 'Window Light 85mm', exif: 'f/1.4 · 1/250s', img: '/assets/work/window-light-portraits.jpg', x: 10, y: 14, r: -7 },
-  { id: '02', title: 'Editorial Lookbook', exif: 'f/2.8 · 1/200s', img: '/assets/work/studio-fashion-editorial.jpg', x: 34, y: 8, r: 4 },
-  { id: '03', title: 'Chrome & Octabox', exif: 'f/11 · 1/160s', img: '/assets/work/chrome-and-glass.jpg', x: 60, y: 16, r: -4 },
-  { id: '04', title: 'Stage 01 Cyclorama', exif: '3800K · 100MP', img: '/assets/environments/hero-studio-backdrop.jpg', x: 20, y: 48, r: 6 },
-  { id: '05', title: 'Tether Frame 080', exif: 'ISO 64 · RAW', img: '/frames/ezgif-frame-080.jpg', x: 48, y: 46, r: -5 },
-  { id: '06', title: 'Print Proof 130', exif: 'ICC · 16-BIT', img: '/frames/ezgif-frame-130.jpg', x: 72, y: 42, r: 7 },
+  { id: '01', title: 'Brand Identity', exif: 'Strategy · Logo', img: '/assets/work/window-light-portraits.jpg', x: 10, y: 14, r: -7 },
+  { id: '02', title: 'Motion Design', exif: '2D · 3D Animation', img: '/frames/ezgif-frame-045.jpg', x: 34, y: 8, r: 4 },
+  { id: '03', title: 'Film Production', exif: 'Commercial · Cinema', img: '/frames/ezgif-frame-130.jpg', x: 60, y: 16, r: -4 },
+  { id: '04', title: 'Studio Shoot', exif: 'Product · Editorial', img: '/assets/work/chrome-and-glass.jpg', x: 20, y: 48, r: 6 },
+  { id: '05', title: 'Digital Design', exif: 'Packaging · Social', img: '/assets/work/studio-fashion-editorial.jpg', x: 48, y: 46, r: -5 },
+  { id: '06', title: 'Content & Edits', exif: 'Reels · Grade', img: '/assets/environments/hero-studio-backdrop.jpg', x: 72, y: 42, r: 7 },
 ];
 
 export default function DarkroomTable({ prints }) {
@@ -108,7 +108,7 @@ export default function DarkroomTable({ prints }) {
   return (
     <section className="sp-darkroom">
       <div className="sp-lab__head">
-        <h2 data-split="">Touch the proof table.</h2>
+        <h2 data-split="">Explore the studio desk.</h2>
 
         <div className="sp-view-toggle">
           <button type="button" className="sp-view-btn" onClick={() => arrange('scatter')}>
