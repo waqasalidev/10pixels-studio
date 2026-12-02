@@ -16,14 +16,14 @@ export default async function InsightsPage() {
         <canvas className="gl" />
         <div className="blob" />
         <div className="trionn-hero__words">
-          <div className="sw" style={{ padding: 0 }}><span>FIELD NOTES — LIGHT —</span></div>
+          <div className="sw" style={{ padding: 0 }}><span>10PIXELS — STUDIO NOTES —</span></div>
           <h1 data-split="">Studio notes &amp; insights.</h1>
         </div>
       </section>
 
       <div className="mq">
         <div>
-          Light ✦ Craft ✦ Field Notes ✦ Light ✦ Craft ✦ Field Notes ✦ Light ✦ Craft ✦ Field Notes ✦ Light ✦ Craft ✦ Field Notes ✦{' '}
+          Strategy ✦ Motion ✦ Film ✦ Craft ✦ Design ✦ Content ✦ Strategy ✦ Motion ✦ Film ✦ Craft ✦ Design ✦ Content ✦{' '}
         </div>
       </div>
 

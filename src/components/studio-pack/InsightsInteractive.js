@@ -27,7 +27,12 @@ export default function InsightsInteractive({ insights }) {
   const moveFloat = (e) => {
     const el = floatRef.current;
     if (!el) return;
-    el.style.transform = `translate3d(${e.clientX + 26}px, ${e.clientY - 120}px, 0) rotate(${((e.movementX || 0) * 0.25).toFixed(1)}deg)`;
+    const maxX = Math.max(16, window.innerWidth - el.offsetWidth - 24);
+    const maxY = Math.max(16, window.innerHeight - el.offsetHeight - 16);
+    const px = Math.min(maxX, e.clientX + 28);
+    const py = Math.max(16, Math.min(maxY, e.clientY - el.offsetHeight / 2));
+    const tilt = Math.max(-6, Math.min(6, (e.movementX || 0) * 0.25));
+    el.style.transform = `translate3d(${px}px, ${py}px, 0) rotate(${tilt.toFixed(1)}deg)`;
   };
 
   return (
@@ -55,11 +60,16 @@ export default function InsightsInteractive({ insights }) {
             key={a.slug}
             href={`/insights/${a.slug}`}
             className={`sp-index__row sp-index__row--compact sp-insight-row${hoverIdx === i ? ' is-hot' : ''}`}
-            onMouseEnter={() => setHoverIdx(i)}
             data-cursor="Read"
           >
             <span className="sp-index__num">{String(i + 1).padStart(2, '0')}</span>
-            <span className="sp-index__title">{a.title}</span>
+            <span
+              className="sp-index__title"
+              onMouseEnter={() => setHoverIdx(i)}
+              onMouseLeave={() => setHoverIdx(null)}
+            >
+              {a.title}
+            </span>
             <span className="sp-index__tag">{a.tag} · {a.read}</span>
             <span className="sp-index__arrow">↗</span>
           </Link>
