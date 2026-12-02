@@ -11,11 +11,11 @@ gsap.registerPlugin(ScrollTrigger);
 const FILTERS = ['All', 'Branding', 'Motion', 'Film', 'Photography', 'Digital', 'Content'];
 
 const FILTER_ALIASES = {
-  branding: ['brand', 'branding', 'identity', 'strategy', 'logo'],
+  branding: ['brand', 'branding', 'identity', 'strategy'],
   motion: ['motion', 'animation', 'kinetic'],
   film: ['film', 'video', 'commercial', 'cinema'],
   photography: ['photo', 'photography', 'portrait', 'fashion', 'product', 'still life', 'studio'],
-  digital: ['digital', 'graphic', 'packaging', 'print', 'social'],
+  digital: ['digital', 'graphic', 'packaging', 'print', 'design'],
   content: ['content', 'reel', 'edit', 'ugc', 'short-form'],
 };
 
@@ -30,9 +30,9 @@ export default function WorkFilterGrid({ projects = STUDIO_PACK_PROJECTS }) {
     if (active === 'All') return projects;
     const key = active.toLowerCase();
     const terms = FILTER_ALIASES[key] || [key];
-    return projects.filter(([, title = '', summary = '', tag = '']) => {
-      const hay = `${tag} ${title} ${summary}`.toLowerCase();
-      return terms.some((t) => hay.includes(t));
+    return projects.filter(([, , , tag = '']) => {
+      const t = tag.toLowerCase();
+      return terms.some((term) => t.includes(term));
     });
   }, [active, projects]);
 
