@@ -34,26 +34,28 @@ export default async function ProjectPage({ params }) {
       </div>
 
       <dl className="case__meta">
-        <div><dt className="label">Studio</dt><dd>10Pixels Studio</dd></div>
-        <div><dt className="label">Role</dt><dd>{p.role}</dd></div>
-        <div><dt className="label">Services</dt><dd>{p.services.join(', ')}</dd></div>
-        <div><dt className="label">Year</dt><dd>{p.year}</dd></div>
+        <div><dt className="label">Studio</dt><dd>10PIXELS Studio</dd></div>
+        <div><dt className="label">Role</dt><dd>{p.role || 'Creative & Production'}</dd></div>
+        <div><dt className="label">Services</dt><dd>{p.services?.length ? p.services.join(', ') : p.tag}</dd></div>
+        <div><dt className="label">Year</dt><dd>{p.year || '2026'}</dd></div>
       </dl>
 
       <div className="case__body">
         <h2 className="case__h">The approach</h2>
         <p>
-          {p.summary} Every frame in this production was pre-lit, tethered live for colour accuracy, and finished by hand in-house to keep tone and texture consistent across print and digital.
+          {p.summary} Crafted end-to-end at 10PIXELS Studio with unified direction across strategy, design, production, and finishing.
         </p>
       </div>
 
-      <div className="case__gallery">
-        {p.gallery.map((g, k) => (
-          <figure key={k} className={`case__fig${g.endsWith('.svg') ? ' case__fig--poster' : ''}${k === 0 ? ' case__fig--wide' : ''}`}>
-            <img src={g} alt="" loading="lazy" />
-          </figure>
-        ))}
-      </div>
+      {(p.gallery || []).length > 0 && (
+        <div className="case__gallery">
+          {(p.gallery || []).map((g, k) => (
+            <figure key={k} className={`case__fig${g.endsWith('.svg') ? ' case__fig--poster' : ''}${k === 0 ? ' case__fig--wide' : ''}`}>
+              <img src={g} alt={`${p.title} frame ${k + 1}`} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      )}
 
       <Link href={`/projects/${next.slug}`} className="case__next" data-cursor="Next">
         <span className="label">Next project</span>
