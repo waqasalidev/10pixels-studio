@@ -44,12 +44,16 @@ export default async function ContactPage() {
       </section>
 
       <section>
-        <h2 data-split="">Questions</h2>
+        <h2 data-split="">Frequently asked questions</h2>
         <div style={{ marginTop: '3vh' }}>
           {faqs.map((item) => (
             <div key={item.q} className="faq">
-              <button type="button">{item.q}</button>
-              <div><p>{item.a}</p></div>
+              <button type="button">
+                <span>{item.q}</span>
+              </button>
+              <div>
+                <p>{item.a}</p>
+              </div>
             </div>
           ))}
         </div>

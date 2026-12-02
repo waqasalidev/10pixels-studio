@@ -148,10 +148,30 @@ export const PROCESS = [
 ];
 
 export const FAQ = [
-  { q: 'What services does 10PIXELS provide?', a: 'We cover Brand Identity & Strategy, Motion Design & Animation, Film & Video Production, Photography & Studio Production, Digital & Graphic Design, and Content Creation & Editing.' },
-  { q: 'Can we book a single service or a full campaign?', a: 'Both. You can book a standalone project like logo design or product photography, or partner with us end-to-end from brand strategy through launch content.' },
-  { q: 'How soon can we start a project?', a: 'Design, motion, and studio sessions typically kick off within one week. Larger brand and commercial film productions are scheduled around your launch timeline.' },
-  { q: 'How do we get started?', a: 'Use the enquiry form or click Book an appointment. We will review your brief and reply with next steps and timelines.' },
+  {
+    q: 'What services does 10PIXELS provide?',
+    a: 'We are a full-service creative and production studio covering Brand Identity & Strategy, Motion Design & Animation, Film & Video Production, Photography & Studio Production, Digital & Graphic Design, and Content Creation & Editing.',
+  },
+  {
+    q: 'Can we book a single service or an end-to-end campaign?',
+    a: 'Both. You can book a focused project such as logo design, product photography, or social reels — or partner with us end-to-end from brand strategy through launch content.',
+  },
+  {
+    q: 'How do pricing and custom quotes work?',
+    a: 'Every project is scoped around your deliverables, timeline, and production needs. Share your requirements in the enquiry form or click Book an appointment, and we will send a tailored proposal.',
+  },
+  {
+    q: 'What is the typical turnaround time?',
+    a: 'Content edits, digital creatives, and studio shoots typically deliver within 5 to 10 business days. Full brand identity systems, motion packages, and commercial films generally take 2 to 4 weeks depending on scope.',
+  },
+  {
+    q: 'Are revisions and source files included?',
+    a: 'Yes. Every project includes structured review rounds so we refine colour, typography, pacing, and retouching before final delivery. Final masters are exported for web, print, and social platforms.',
+  },
+  {
+    q: 'How do we start a project with 10PIXELS?',
+    a: 'Fill out the contact form below or click Book an appointment anywhere on the site, select your service (or choose Other to describe your need), and our team will reply within one business day.',
+  },
 ];
 
 export const RECOGNITION = [

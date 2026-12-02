@@ -17,6 +17,20 @@ export const faqType = {
       validation: (Rule) => Rule.required(),
     },
     {
+      name: 'category',
+      title: 'Category (Optional)',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'General', value: 'General' },
+          { title: 'Branding & Design', value: 'Branding & Design' },
+          { title: 'Motion & Film', value: 'Motion & Film' },
+          { title: 'Photography & Studio', value: 'Photography & Studio' },
+          { title: 'Content & Pricing', value: 'Content & Pricing' },
+        ],
+      },
+    },
+    {
       name: 'sortOrder',
       title: 'Display Order',
       type: 'number',
@@ -24,6 +38,6 @@ export const faqType = {
     },
   ],
   preview: {
-    select: { title: 'q' },
+    select: { title: 'q', subtitle: 'category' },
   },
 };

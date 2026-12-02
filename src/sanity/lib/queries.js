@@ -81,7 +81,8 @@ export const RECOGNITION_QUERY = `*[_type == "recognition"] | order(year desc, _
 
 export const FAQ_QUERY = `*[_type == "faq"] | order(sortOrder asc) {
   q,
-  a
+  a,
+  category
 }`;
 
 export const TEAM_QUERY = `*[_type == "teamMember"] | order(sortOrder asc) {
