@@ -71,7 +71,7 @@ export default async function AboutPage() {
 
       <DarkroomTable prints={studio.darkroomPrints || servicePrints} />
 
-      <div className="sw"><span>14+ YEARS — CREATIVE &amp; PRODUCTION —</span></div>
+      <div className="sw"><span>{studio.aboutYears}+ YEARS — CREATIVE &amp; PRODUCTION —</span></div>
 
       <section>
         <h2 data-split="">{studio.aboutYears}+ years of visual craft.</h2>
