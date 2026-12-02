@@ -1,41 +1,62 @@
 import StudioPackShell from '@/components/studio-pack/StudioPackShell';
 import DarkroomTable from '@/components/studio-pack/DarkroomTable';
 import AboutContactSheet from '@/components/studio-pack/AboutContactSheet';
-import { getSiteSettings } from '@/lib/cms';
+import { getProjects, getServices, getSiteSettings } from '@/lib/cms';
 
 export async function generateMetadata() {
   const { site } = await getSiteSettings();
   return { title: `About · ${site.name}` };
 }
 
-const STRIPS = [
-  { label: 'Brand Identity', bg: 'linear-gradient(135deg,#332414,#0b090d)', img: '/assets/work/window-light-portraits.jpg' },
-  { label: 'Motion Design', bg: 'linear-gradient(135deg,#1d2430,#090b10)', img: '/assets/work/studio-fashion-editorial.jpg' },
-  { label: 'Film & Video', bg: 'linear-gradient(135deg,#2a1e12,#0c0a0e)', img: '/assets/work/chrome-and-glass.jpg' },
-  { label: 'Studio Production', bg: 'linear-gradient(135deg,#262017,#0a0a0d)', img: '/assets/environments/hero-studio-backdrop.jpg' },
-  { label: 'Digital Design', bg: 'linear-gradient(135deg,#211b29,#09090d)', img: '/frames/ezgif-frame-045.jpg' },
-  { label: 'Content & Edits', bg: 'linear-gradient(135deg,#2d1f18,#08080b)', img: '/frames/ezgif-frame-130.jpg' },
+const STRIP_BGS = [
+  'linear-gradient(135deg,#332414,#0b090d)',
+  'linear-gradient(135deg,#1d2430,#090b10)',
+  'linear-gradient(135deg,#2a1e12,#0c0a0e)',
+  'linear-gradient(135deg,#262017,#0a0a0d)',
+  'linear-gradient(135deg,#211b29,#09090d)',
+  'linear-gradient(135deg,#2d1f18,#08080b)',
 ];
 
-const DEFAULT_GALLERY = [
-  { label: 'Brand identity system', img: '/assets/work/window-light-portraits.jpg' },
-  { label: 'Motion & 3D frame', img: '/frames/ezgif-frame-045.jpg' },
-  { label: 'Commercial film set', img: '/frames/ezgif-frame-130.jpg' },
-  { label: 'Studio product shoot', img: '/assets/work/chrome-and-glass.jpg' },
-  { label: 'Digital key visual', img: '/assets/work/studio-fashion-editorial.jpg' },
-  { label: 'Social launch reel', img: '/frames/ezgif-frame-015.jpg' },
-  { label: 'Packaging & print', img: '/assets/environments/hero-studio-backdrop.jpg' },
-  { label: 'Colour & post grade', img: '/frames/ezgif-frame-180.jpg' },
+const FALLBACK_IMAGES = [
+  '/assets/work/window-light-portraits.jpg',
+  '/frames/ezgif-frame-045.jpg',
+  '/frames/ezgif-frame-130.jpg',
+  '/assets/work/chrome-and-glass.jpg',
+  '/assets/work/studio-fashion-editorial.jpg',
+  '/assets/environments/hero-studio-backdrop.jpg',
 ];
 
 export default async function AboutPage() {
-  const { studio } = await getSiteSettings();
+  const [{ studio }, services, projects] = await Promise.all([
+    getSiteSettings(),
+    getServices(),
+    getProjects(),
+  ]);
+
+  const servicePrints = services.slice(0, 6).map((s, i) => ({
+    title: s.title,
+    image: s.image || projects[i]?.image || FALLBACK_IMAGES[i % FALLBACK_IMAGES.length],
+  }));
+
+  const strips = services.slice(0, 6).map((s, i) => ({
+    label: s.title,
+    bg: STRIP_BGS[i % STRIP_BGS.length],
+    img: s.image || projects[i]?.image || FALLBACK_IMAGES[i % FALLBACK_IMAGES.length],
+  }));
+
+  const projectGallery = projects.slice(0, 8).map((p, i) => ({
+    label: p.title,
+    img: p.image || services[i % Math.max(1, services.length)]?.image || FALLBACK_IMAGES[i % FALLBACK_IMAGES.length],
+  }));
+
   const gallery = studio.aboutGallery
     ? studio.aboutGallery.map((g, i) => ({
-        label: g.label || DEFAULT_GALLERY[i % DEFAULT_GALLERY.length].label,
+        label: g.label || projectGallery[i % Math.max(1, projectGallery.length)]?.label || `Frame ${i + 1}`,
         img: g.image,
       }))
-    : DEFAULT_GALLERY;
+    : projectGallery;
+
+  const bannerImg = projects[0]?.image || services[0]?.image || '/assets/environments/hero-studio-backdrop.jpg';
 
   return (
     <StudioPackShell>
@@ -48,7 +69,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <DarkroomTable prints={studio.darkroomPrints} />
+      <DarkroomTable prints={studio.darkroomPrints || servicePrints} />
 
       <div className="sw"><span>14+ YEARS — CREATIVE &amp; PRODUCTION —</span></div>
 
@@ -56,7 +77,7 @@ export default async function AboutPage() {
         <h2 data-split="">{studio.aboutYears}+ years of visual craft.</h2>
         <div className="stat" data-count={studio.aboutYears}>0</div>
         <div className="strips">
-          {STRIPS.map((s, idx) => (
+          {strips.map((s, idx) => (
             <div key={s.label} className={`strip${idx === 2 ? ' act' : ''}`} style={{ background: s.bg }}>
               <img src={s.img} alt={s.label} />
               <span>{s.label}</span>
@@ -139,7 +160,7 @@ export default async function AboutPage() {
 
       <section>
         <div className="vid rv">
-          <img src="/assets/environments/hero-studio-backdrop.jpg" alt="10PIXELS Studio Stage" />
+          <img src={bannerImg} alt="10PIXELS Studio" />
           <h2>Every pixel moves the brand.</h2>
         </div>
       </section>

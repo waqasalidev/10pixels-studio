@@ -1,5 +1,4 @@
 import StudioPackShell from '@/components/studio-pack/StudioPackShell';
-import LightSculptor3D from '@/components/studio-pack/LightSculptor3D';
 import ServicesInteractive from '@/components/studio-pack/ServicesInteractive';
 import { getServices, getSiteSettings } from '@/lib/cms';
 
@@ -54,52 +53,50 @@ export default async function ServicesPage() {
       <div className="sw"><span>Brand Identity — Motion — Film —</span></div>
       <div className="sw"><span>Photography — Digital — Content —</span></div>
 
-      <LightSculptor3D />
-
       <section style={{ background: 'var(--bg)', position: 'relative' }}>
-        <h2 data-split="">Studio equipment</h2>
+        <h2 data-split="">Studio capabilities</h2>
         <div className="stack">
           <div className="rv">
-            <h3>Cameras &amp; Optics</h3>
+            <h3>Brand &amp; Strategy</h3>
             <ul style={{ marginTop: '12px' }}>
-              <li>100MP Medium Format</li>
-              <li>Cinema &amp; stills</li>
-              <li>Macro &amp; tilt-shift</li>
+              <li>Brand positioning</li>
+              <li>Visual identity systems</li>
+              <li>Guidelines &amp; rebranding</li>
             </ul>
           </div>
           <div className="rv">
-            <h3>Lighting</h3>
+            <h3>Motion &amp; Film</h3>
             <ul style={{ marginTop: '12px' }}>
-              <li>Profoto &amp; Broncolor</li>
-              <li>4K HDR LEDs</li>
-              <li>Octaboxes &amp; scrims</li>
+              <li>2D/3D motion graphics</li>
+              <li>Brand &amp; commercial films</li>
+              <li>Kinetic typography</li>
             </ul>
           </div>
           <div className="rv">
-            <h3>Stage</h3>
+            <h3>Studio &amp; Digital</h3>
             <ul style={{ marginTop: '12px' }}>
-              <li>Cyclorama stage</li>
-              <li>Capture One tethering</li>
-              <li>EIZO monitors</li>
+              <li>Product &amp; editorial shoots</li>
+              <li>Packaging &amp; print design</li>
+              <li>Social &amp; ad creatives</li>
             </ul>
           </div>
           <div className="rv">
-            <h3>Finishing</h3>
+            <h3>Content &amp; Post</h3>
             <ul style={{ marginTop: '12px' }}>
-              <li>16-bit grading</li>
-              <li>Print proofing</li>
-              <li>Same-day selects</li>
+              <li>Short-form &amp; UGC reels</li>
+              <li>16-bit colour grading</li>
+              <li>Multi-format delivery</li>
             </ul>
           </div>
         </div>
       </section>
 
       <section>
-        <h2 data-split="">How a shoot works</h2>
+        <h2 data-split="">How a project moves</h2>
         <div className="steps">
-          <div className="val rv"><p>01</p><h3>Brief &amp; Light Plan</h3></div>
-          <div className="val rv"><p>02</p><h3>Shoot &amp; Tether</h3></div>
-          <div className="val rv"><p>03</p><h3>Grade &amp; Deliver</h3></div>
+          <div className="val rv"><p>01</p><h3>Strategy &amp; Brief</h3></div>
+          <div className="val rv"><p>02</p><h3>Design &amp; Production</h3></div>
+          <div className="val rv"><p>03</p><h3>Edit, Grade &amp; Launch</h3></div>
         </div>
       </section>
     </StudioPackShell>

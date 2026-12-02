@@ -1,7 +1,7 @@
 import StudioPackShell from '@/components/studio-pack/StudioPackShell';
 import ContactStagePlanner from '@/components/studio-pack/ContactStagePlanner';
 import BookButton from '@/components/ui/BookButton';
-import { getFaqs, getSiteSettings } from '@/lib/cms';
+import { getFaqs, getProjects, getServices, getSiteSettings } from '@/lib/cms';
 
 export async function generateMetadata() {
   const { site } = await getSiteSettings();
@@ -9,7 +9,12 @@ export async function generateMetadata() {
 }
 
 export default async function ContactPage() {
-  const [faqs, { site, studio }] = await Promise.all([getFaqs(), getSiteSettings()]);
+  const [faqs, services, projects, { site, studio }] = await Promise.all([
+    getFaqs(),
+    getServices(),
+    getProjects(),
+    getSiteSettings(),
+  ]);
 
   return (
     <StudioPackShell>
@@ -26,7 +31,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <ContactStagePlanner />
+      <ContactStagePlanner services={services} projects={projects} />
 
       <section>
         <div className="two">

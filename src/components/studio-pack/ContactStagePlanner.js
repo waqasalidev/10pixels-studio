@@ -65,8 +65,19 @@ const RATIOS = [
   { label: '1:1', aspect: '1 / 1' },
 ];
 
-export default function ContactStagePlanner() {
-  const [sel, setSel] = useState(SETUPS[0]);
+export default function ContactStagePlanner({ services = [], projects = [] }) {
+  const setups = SETUPS.map((item, idx) => {
+    const matchedService =
+      services.find((s) => s.title?.toLowerCase().includes(item.id)) || services[idx];
+    const matchedProject = projects[idx];
+    return {
+      ...item,
+      img: matchedService?.image || matchedProject?.image || item.img,
+    };
+  });
+
+  const [selIdx, setSelIdx] = useState(0);
+  const sel = setups[selIdx] || setups[0];
   const [ratio, setRatio] = useState(RATIOS[1]);
   const [shutterFired, setShutterFired] = useState(false);
 
@@ -87,12 +98,12 @@ export default function ContactStagePlanner() {
 
       <div className="sp-work-bar" style={{ marginTop: '24px' }}>
         <div className="sp-filters">
-          {SETUPS.map((s) => (
+          {setups.map((s, idx) => (
             <button
               key={s.id}
               type="button"
               className={`sp-filter${sel.id === s.id ? ' is-on' : ''}`}
-              onClick={() => setSel(s)}
+              onClick={() => setSelIdx(idx)}
             >
               <span>{s.label}</span>
             </button>
