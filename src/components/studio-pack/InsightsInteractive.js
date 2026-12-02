@@ -81,7 +81,7 @@ export default function InsightsInteractive({ insights }) {
           aria-hidden="true"
         >
           {hoverIdx !== null && filtered[hoverIdx] && (
-            <img src={DEFAULT_COVERS[hoverIdx % DEFAULT_COVERS.length]} alt="" />
+            <img src={filtered[hoverIdx].image || DEFAULT_COVERS[hoverIdx % DEFAULT_COVERS.length]} alt="" />
           )}
         </div>
       </div>

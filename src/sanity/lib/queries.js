@@ -35,6 +35,7 @@ export const INSIGHTS_QUERY = `*[_type == "insight"] | order(publishedAt desc, _
   read,
   title,
   excerpt,
+  "image": coverImage.asset->url,
   body
 }`;
 
@@ -45,6 +46,7 @@ export const INSIGHT_BY_SLUG_QUERY = `*[_type == "insight" && slug.current == $s
   read,
   title,
   excerpt,
+  "image": coverImage.asset->url,
   body
 }`;
 

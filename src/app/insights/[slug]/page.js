@@ -33,7 +33,7 @@ export default async function InsightDetailPage({ params }) {
 
   const safeIdx = idx >= 0 ? idx : 0;
   const next = insights[(safeIdx + 1) % insights.length] || article;
-  const cover = DEFAULT_COVERS[safeIdx % DEFAULT_COVERS.length];
+  const cover = article.image || DEFAULT_COVERS[safeIdx % DEFAULT_COVERS.length];
 
   return (
     <StudioPackShell>

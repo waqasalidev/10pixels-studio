@@ -20,8 +20,25 @@ export const insightType = {
       name: 'tag',
       title: 'Topic Tag',
       type: 'string',
-      description: 'e.g. Light, Process, Product',
+      description: 'Category shown on /insights filters',
+      options: {
+        list: [
+          { title: 'Branding', value: 'Branding' },
+          { title: 'Motion', value: 'Motion' },
+          { title: 'Film', value: 'Film' },
+          { title: 'Photography', value: 'Photography' },
+          { title: 'Digital', value: 'Digital' },
+          { title: 'Content', value: 'Content' },
+          { title: 'Process', value: 'Process' },
+        ],
+      },
       validation: (Rule) => Rule.required(),
+    },
+    {
+      name: 'coverImage',
+      title: 'Cover Image (Optional)',
+      type: 'image',
+      options: { hotspot: true },
     },
     {
       name: 'date',
@@ -60,6 +77,7 @@ export const insightType = {
     select: {
       title: 'title',
       subtitle: 'tag',
+      media: 'coverImage',
     },
   },
 };
